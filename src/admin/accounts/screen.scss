@@ -1,0 +1,58 @@
+/**
+ * Accounts screen layout; the controls keep WordPress's own look.
+ * DataViews' styles are bundled: core does not load them on plugin screens.
+ */
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-accounts {
+	max-width: 90rem;
+	margin-block-start: 1rem;
+
+	> .components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-outbound-card {
+	margin-block-start: 1rem;
+}
+
+.flaghoist-outbound-card-title {
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.flaghoist-outbound-account {
+	display: flex;
+	flex-direction: column;
+}
+
+.flaghoist-outbound-modal {
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-outbound-secrets {
+	margin-block-start: 1.5rem;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-block-end: 0.5rem;
+		font-weight: 600;
+	}
+}
+
+.flaghoist-outbound-secret {
+	margin-block-end: 1rem;
+}
+
+// The bundled DataViews draws small on and off marks inside its switches, which
+// WordPress 7.2's own stylesheet does not style. Hidden here; this rule can go
+// once WordPress styles the marks.
+.flaghoist-outbound-accounts svg.components-form-toggle__label,
+.flaghoist-outbound-modal svg.components-form-toggle__label {
+	display: none;
+}

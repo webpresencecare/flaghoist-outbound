@@ -1,0 +1,25 @@
+/**
+ * Settings screen layout; the controls keep WordPress's own look.
+ * DataForm's styles are bundled: core does not load them on plugin screens.
+ */
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-settings {
+	max-width: 40rem;
+	margin-block-start: 1rem;
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-outbound-settings-actions {
+	margin-block-start: 1.5rem;
+}
+
+// The bundled DataViews draws small on and off marks inside its switches, which
+// WordPress 7.2's own stylesheet does not style. Hidden here; this rule can go
+// once WordPress styles the marks.
+.flaghoist-outbound-settings svg.components-form-toggle__label {
+	display: none;
+}

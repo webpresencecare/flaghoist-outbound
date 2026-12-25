@@ -1,0 +1,45 @@
+/**
+ * Parts the Posts, Calendar, Accounts and Settings screens share: notice,
+ * buttons, confirmation, project swatch. The controls keep WordPress's look.
+ */
+.flaghoist-outbound-notice {
+	margin: 0 0 1rem;
+}
+
+.flaghoist-outbound-intro {
+	max-width: 50rem;
+}
+
+.flaghoist-outbound-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+	margin-block: 1rem;
+
+	&.is-start {
+		justify-content: flex-start;
+	}
+}
+
+.flaghoist-outbound-confirm {
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-outbound-project {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.flaghoist-outbound-swatch {
+	display: inline-block;
+	flex: none;
+	width: 0.85rem;
+	height: 0.85rem;
+	border: 1px solid currentcolor;
+	border-radius: 50%;
+}

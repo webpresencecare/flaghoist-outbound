@@ -1,0 +1,67 @@
+/**
+ * Other walls: DataViews lists on cards, the form in a dialog; the controls
+ * keep WordPress's own look.
+ */
+
+// DataViews styles, inlined from the package (DataViews is bundled, not
+// provided by WordPress).
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-walls {
+	max-width: 1200px;
+	margin-block-start: 1rem;
+
+	> .components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-outbound-walls-card {
+	margin-block-end: 1rem;
+
+	.components-card__header {
+		gap: 1rem;
+	}
+}
+
+.flaghoist-outbound-walls-card-title {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.flaghoist-outbound-walls-table {
+	padding: 0;
+}
+
+.flaghoist-outbound-walls-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+	margin-block-start: 1.5rem;
+}
+
+.flaghoist-outbound-walls-modal .components-notice,
+.flaghoist-outbound-walls-test .components-notice {
+	margin: 0 0 1rem;
+}
+
+.flaghoist-outbound-walls-test h3 {
+	margin-block: 1rem 0.5rem;
+	font-size: 0.875rem;
+}
+
+.flaghoist-outbound-walls-accounts {
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	list-style: disc;
+}
+
+// The bundled DataViews draws small on and off marks inside its switches, which
+// WordPress 7.2's own stylesheet does not style. Hidden here; this rule can go
+// once WordPress styles the marks.
+.flaghoist-outbound-walls svg.components-form-toggle__label,
+.flaghoist-outbound-walls-modal svg.components-form-toggle__label {
+	display: none;
+}

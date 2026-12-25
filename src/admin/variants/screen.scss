@@ -1,0 +1,29 @@
+/**
+ * Posts screen layout; the controls keep WordPress's own look.
+ * DataViews' styles are bundled: core does not load them on plugin screens.
+ */
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-variants {
+	margin-block-start: 1rem;
+}
+
+.flaghoist-outbound-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	max-width: 40rem;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.flaghoist-outbound-error {
+	color: #cc1818;
+	font-style: italic;
+}
+
+.flaghoist-outbound-links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}

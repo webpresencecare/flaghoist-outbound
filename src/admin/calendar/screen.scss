@@ -1,0 +1,17 @@
+/**
+ * Calendar screen layout. FullCalendar's classic theme draws the calendar;
+ * the admin's colours and fonts are kept around it.
+ */
+.flaghoist-outbound-calendar {
+	max-width: 80rem;
+	margin-block-start: 1rem;
+}
+
+.flaghoist-outbound-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}

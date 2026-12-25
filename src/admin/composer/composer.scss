@@ -1,0 +1,419 @@
+/**
+ * The Write screen: cards, previews, the @ list, pictures and the link
+ * card. Controls keep WordPress's own look; marks never rely on colour
+ * alone (each has a sign or a word).
+ */
+// DataViews styles (DataForm layouts), inlined from the package:
+// DataViews is bundled, not provided by WordPress.
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-composer {
+	max-width: 56rem;
+	margin-block-start: 1rem;
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+
+	.dataforms-layouts-regular__field {
+		margin-block-start: 1rem;
+	}
+}
+
+.flaghoist-outbound-notice {
+
+	ul {
+		margin: 0.25rem 0 0 1.5rem;
+		list-style: disc;
+	}
+}
+
+.flaghoist-outbound-card-panel {
+	margin-block-end: 1rem;
+
+	.components-card__header {
+		gap: 1rem;
+	}
+
+	.components-card__body > * + * {
+		margin-block-start: 1.25rem;
+	}
+}
+
+.flaghoist-outbound-card-title {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.flaghoist-outbound-label {
+	display: block;
+	margin: 0 0 0.5rem;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.flaghoist-outbound-help {
+	margin: 0.5rem 0 0;
+	color: #757575;
+	font-size: 12px;
+	font-style: normal;
+}
+
+.flaghoist-outbound-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+
+	&.is-bottom {
+		align-items: flex-end;
+	}
+}
+
+.flaghoist-outbound-grow {
+	flex: 1 1 14rem;
+	min-width: 0;
+}
+
+.flaghoist-outbound-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+	margin-block-start: 1.5rem;
+}
+
+// Accounts by project.
+.flaghoist-outbound-accounts {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.flaghoist-outbound-project {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+
+	legend {
+		padding: 0 0.25rem;
+		font-weight: 600;
+	}
+
+	.components-checkbox-control + .components-checkbox-control {
+		margin-block-start: 0.5rem;
+	}
+}
+
+// The @ list.
+.flaghoist-outbound-mention-field {
+	position: relative;
+}
+
+.flaghoist-outbound-mention-results {
+	margin-block-start: 0.25rem;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+	ul {
+		margin: 0;
+		padding: 0.25rem;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		align-items: center;
+		margin: 0;
+	}
+}
+
+.flaghoist-outbound-mention-result.components-button {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	height: auto;
+	padding-block: 0.375rem;
+	text-align: start;
+}
+
+.flaghoist-outbound-mention-handles {
+	color: #757575;
+	font-size: 12px;
+}
+
+// Previews.
+.flaghoist-outbound-previews {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.flaghoist-outbound-preview {
+	padding: 0.75rem 1rem;
+	border: 1px solid #ddd;
+	background: #fff;
+}
+
+.flaghoist-outbound-preview-head {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	margin-block-end: 0.5rem;
+}
+
+.flaghoist-outbound-count {
+	color: #757575;
+	font-variant-numeric: tabular-nums;
+
+	&.is-over {
+		color: #cc1818;
+		font-weight: 600;
+	}
+}
+
+.flaghoist-outbound-preview-text,
+.flaghoist-outbound-sent-text {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.flaghoist-outbound-part {
+
+	&.is-mention {
+		padding: 0 0.125rem;
+		border-radius: 2px;
+		background: #e5f1fa;
+		color: #135e96;
+	}
+
+	&.is-missing {
+		color: #cc1818;
+		text-decoration: underline wavy;
+	}
+
+	&.is-new {
+		padding: 0 0.125rem;
+		border-radius: 2px;
+		background: #fcf9e8;
+		color: inherit;
+	}
+}
+
+.flaghoist-outbound-part-tag {
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.flaghoist-outbound-preview-note {
+	margin: 0.5rem 0 0;
+	font-size: 12px;
+
+	&.is-missing {
+		color: #cc1818;
+	}
+}
+
+// Link card.
+.flaghoist-outbound-link {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.flaghoist-outbound-card {
+	display: flex;
+	gap: 0.75rem;
+	max-width: 36rem;
+	margin-block-end: 0.5rem;
+	padding: 0.5rem;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+
+	img {
+		flex: 0 0 auto;
+		width: 120px;
+		height: 80px;
+		object-fit: cover;
+	}
+
+	div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	small {
+		color: #757575;
+	}
+
+	&.is-off {
+		opacity: 0.55;
+	}
+}
+
+// Pictures.
+.flaghoist-outbound-pictures {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.flaghoist-outbound-picture {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	margin-block-end: 0.75rem;
+
+	img,
+	.flaghoist-outbound-picture-empty {
+		flex: 0 0 auto;
+		width: 64px;
+		height: 64px;
+		object-fit: cover;
+		background: #f0f0f0;
+	}
+
+	&.is-not-sent img {
+		opacity: 0.45;
+	}
+}
+
+.flaghoist-outbound-picture-actions {
+	display: flex;
+	gap: 0.25rem;
+}
+
+.flaghoist-outbound-library-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+	gap: 0.5rem;
+	margin: 1rem 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+}
+
+.flaghoist-outbound-library-item.components-button {
+	position: relative;
+	width: 100%;
+	height: auto;
+	padding: 0;
+	aspect-ratio: 1;
+	border: 2px solid transparent;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&.is-picked {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.flaghoist-outbound-library-check {
+	position: absolute;
+	inset-block-start: 4px;
+	inset-inline-end: 4px;
+	border-radius: 50%;
+	background: var(--wp-admin-theme-color, #3858e9);
+	color: #fff;
+	fill: currentcolor;
+	line-height: 0;
+}
+
+// A broadcast.
+.flaghoist-outbound-details {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 1rem;
+	margin: 1rem 0 0;
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.flaghoist-outbound-inline-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+}
+
+.flaghoist-outbound-variant-list {
+	margin-block-end: 1rem;
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+}
+
+.flaghoist-outbound-variant > * + * {
+	margin-block-start: 1.25rem;
+}
+
+.flaghoist-outbound-status {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 0;
+	font-weight: 600;
+}
+
+.flaghoist-outbound-badge {
+	padding: 0 0.375rem;
+	border: 1px solid currentcolor;
+	border-radius: 2px;
+	font-size: 11px;
+	font-weight: 400;
+	text-transform: uppercase;
+}
+
+.flaghoist-outbound-ai {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.flaghoist-outbound-added ul {
+	margin: 0.25rem 0 0 1.5rem;
+	list-style: disc;
+}
+
+.flaghoist-outbound-schedule .components-base-control {
+	min-width: 16rem;
+}

@@ -1,0 +1,157 @@
+/**
+ * Contacts: the list on a card, export and import on another, forms in
+ * dialogs; the controls keep WordPress's own look.
+ */
+
+// DataViews styles, inlined from the package (DataViews is bundled,
+// not provided by WordPress).
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-outbound-contacts {
+	max-width: 1200px;
+	margin-block-start: 1rem;
+}
+
+.flaghoist-outbound-notice {
+	margin: 0 0 1rem;
+}
+
+.flaghoist-outbound-card {
+	margin-block-end: 1rem;
+
+	.components-card__header {
+		gap: 1rem;
+	}
+}
+
+.flaghoist-outbound-card-title {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.flaghoist-outbound-subtitle {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+}
+
+.flaghoist-outbound-table {
+	padding: 0;
+}
+
+.flaghoist-outbound-handle-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	// Each profile link is a 24px target at least (WCAG 2.2, 2.5.8), one per line.
+	a {
+		display: inline-block;
+		min-height: 24px;
+		line-height: 24px;
+	}
+}
+
+.flaghoist-outbound-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+	margin-block-start: 1.5rem;
+}
+
+.flaghoist-outbound-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin-block-end: 0.5rem;
+}
+
+.flaghoist-outbound-grow {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.flaghoist-outbound-label {
+	display: block;
+	margin-block-end: 0.5rem;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.flaghoist-outbound-help {
+	margin-block: 0.5rem 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.flaghoist-outbound-modal .components-notice,
+.flaghoist-outbound-import .components-notice {
+	margin: 0 0 1rem;
+}
+
+.flaghoist-outbound-handles,
+.flaghoist-outbound-choices {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.flaghoist-outbound-handle-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: flex-end;
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+
+	.components-base-control {
+		flex: 1 1 10rem;
+		min-width: 0;
+	}
+}
+
+.flaghoist-outbound-profile {
+	align-self: center;
+}
+
+.flaghoist-outbound-choices .components-checkbox-control {
+	margin-block-end: 0.5rem;
+}
+
+.flaghoist-outbound-find {
+	margin-block-start: 1rem;
+}
+
+.flaghoist-outbound-results {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		padding-block: 0.5rem;
+		border-block-end: 1px solid #f0f0f0;
+	}
+}
+
+.flaghoist-outbound-import {
+	margin-block-start: 1.5rem;
+}
+
+.flaghoist-outbound-report {
+	margin: 0 0 1rem;
+	padding-inline-start: 1.25rem;
+	list-style: disc;
+}
