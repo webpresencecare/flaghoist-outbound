@@ -1,0 +1,2792 @@
+# French translation of Flaghoist Outbound - Social Media Publisher 0.1.8.
+# This file is distributed under the same license as the plugin (GPL-2.0-or-later).
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-26 08:21:18+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: fr_FR\n"
+"Project-Id-Version: Flaghoist Outbound - Social Media Publisher 0.1.8\n"
+"X-Domain: flaghoist-outbound\n"
+
+#: build/admin/settings.js:235
+msgid "When the plugin is deleted, also delete its data on this site: contacts, posts not sent yet, publishing settings, other timelines, settings. What was sent stays on the timeline, and the accounts’ connection details stay with Flaghoist Log. Off: everything else stays in the database. The other timelines’ saved application passwords are always deleted with the plugin."
+msgstr "Quand l’extension est supprimée, supprimer aussi ses données sur ce site : contacts, publications pas encore envoyées, réglages de publication, autres chronologies, réglages. Ce qui a été envoyé reste sur la chronologie, et les informations de connexion des comptes restent dans Flaghoist Log. Désactivé : tout le reste est conservé dans la base de données. Les mots de passe d’application enregistrés des autres chronologies sont toujours supprimés avec l’extension."
+
+#: build/admin/settings.js:235
+msgid "When the plugin is deleted, also delete its data on every site of the network: contacts, posts not sent yet, publishing settings, other timelines, settings. What was sent stays on each timeline. Off: each site’s own setting decides. The other timelines’ saved application passwords are always deleted with the plugin, on every site."
+msgstr "Quand l’extension est supprimée, supprimer aussi ses données sur chaque site du réseau : contacts, publications pas encore envoyées, réglages de publication, autres chronologies, réglages. Ce qui a été envoyé reste sur chaque chronologie. Désactivé : le réglage propre à chaque site décide. Les mots de passe d’application enregistrés des autres chronologies sont toujours supprimés avec l’extension, sur chaque site."
+
+#: build/admin/contacts.js:260
+msgid "Delete contacts"
+msgstr "Supprimer les contacts"
+
+#: build/admin/composer.js:270
+msgid "<strong>Ready to post by hand.</strong> Copy the text, post it on the network, then paste the address of the post here."
+msgstr "<strong>À publier manuellement.</strong> Copiez le texte, publiez-le sur le réseau, puis collez ici l’adresse de la publication."
+
+#: build/admin/composer.js:268
+msgid "There is no account to send to yet. Add one to Flaghoist Log first: <a>Networks and accounts</a>"
+msgstr "Il n’y a encore aucun compte vers lequel envoyer. Ajoutez-en d’abord un dans Flaghoist Log : <a>Réseaux et comptes</a>"
+
+#. translators: <contact/>: the handle and its network, a link to the contact.
+#: build/admin/composer.js:241
+msgid "<contact/> added to an existing contact"
+msgstr "<contact/> ajouté à un contact existant"
+
+#. translators: <contact/>: the handle and its network, a link to the contact.
+#: build/admin/composer.js:238
+msgid "<contact/> new contact: give it the person’s name"
+msgstr "<contact/> nouveau contact : indiquez le nom de la personne"
+
+#. translators: 1: version of the plugin, 2: PHP version it needs, 3: PHP
+#. version of the site.
+#: includes/class-updater.php:352
+msgid "Flaghoist Outbound %1$s needs PHP %2$s or later, and this site runs PHP %3$s. Update stopped: update PHP first."
+msgstr "Flaghoist Outbound %1$s nécessite PHP %2$s ou une version ultérieure, et ce site utilise PHP %3$s. Mise à jour interrompue : mettez d’abord PHP à jour."
+
+#. translators: 1: version of the plugin, 2: WordPress version it needs, 3:
+#. WordPress version of the site.
+#: includes/class-updater.php:340
+msgid "Flaghoist Outbound %1$s needs WordPress %2$s or later, and this site runs WordPress %3$s. Update stopped: update WordPress first."
+msgstr "Flaghoist Outbound %1$s nécessite WordPress %2$s ou une version ultérieure, et ce site utilise WordPress %3$s. Mise à jour interrompue : mettez d’abord WordPress à jour."
+
+#: includes/class-rest.php:130
+msgid "You are not allowed to do this to that post: besides Flaghoist Outbound, it takes the right to do so on the timeline."
+msgstr "Vous n’avez pas l’autorisation de faire cela sur cette publication : en plus de Flaghoist Outbound, il faut avoir le droit de le faire sur la chronologie."
+
+#: includes/class-rest-composer.php:608
+msgid "This broadcast has no variant you can translate from: its accounts are retired, or its variants are not yours to read."
+msgstr "Cette diffusion n’a aucune variante à partir de laquelle vous pouvez traduire : ses comptes sont hors service, ou vous n’avez pas le droit de lire ses variantes."
+
+#. translators: %s: timeline name.
+#: build/admin/walls.js:243
+msgid "Timeline “%s” saved."
+msgstr "Chronologie « %s » enregistrée."
+
+#: build/admin/walls.js:242
+msgid "Nothing failed: every post reached its timelines."
+msgstr "Aucun échec : chaque publication a atteint ses chronologies."
+
+#: build/admin/walls.js:242
+msgid "Search failures"
+msgstr "Rechercher dans les échecs"
+
+#: build/admin/walls.js:242
+msgid "Recent failures"
+msgstr "Échecs récents"
+
+#: build/admin/walls.js:242
+msgid "No other timeline yet."
+msgstr "Aucune autre chronologie pour l’instant."
+
+#: build/admin/walls.js:242
+msgid "Search timelines"
+msgstr "Rechercher des chronologies"
+
+#: build/admin/walls.js:242
+msgid "Other sites with Flaghoist Log 0.2.0 or later. After each send, the post goes to the active timelines of its project too, with its pictures. The other site needs an account with the same network key and handle."
+msgstr "Autres sites avec Flaghoist Log 0.2.0 ou une version ultérieure. Après chaque envoi, la publication va aussi vers les chronologies actives de son projet, avec ses images. L’autre site a besoin d’un compte avec la même clé de réseau et le même identifiant."
+
+#: build/admin/walls.js:242
+msgid "Timelines"
+msgstr "Chronologies"
+
+#: build/admin/walls.js:242
+msgid "None: use Retry"
+msgstr "Aucune : utilisez Réessayer"
+
+#: build/admin/walls.js:242
+msgid "Next try"
+msgstr "Prochaine tentative"
+
+#. translators: 1: date and time, 2: number of tries.
+#: build/admin/walls.js:242
+msgid "%1$s (%2$d try)"
+msgid_plural "%1$s (%2$d tries)"
+msgstr[0] "%1$s (%2$d tentative)"
+msgstr[1] "%1$s (%2$d tentatives)"
+
+#: build/admin/walls.js:241
+msgid "Last try"
+msgstr "Dernière tentative"
+
+#: build/admin/walls.js:241
+msgid "What went wrong"
+msgstr "Ce qui n’a pas fonctionné"
+
+#: build/admin/walls.js:241
+msgid "Timeline"
+msgstr "Chronologie"
+
+#: build/admin/walls.js:241
+msgid "Post"
+msgstr "Publication"
+
+#. translators: %s: timeline name.
+#: build/admin/walls.js:241
+msgid "Timeline “%s” deleted."
+msgstr "Chronologie « %s » supprimée."
+
+#: build/admin/walls.js:240
+msgid "Delete timeline"
+msgstr "Supprimer la chronologie"
+
+#: build/admin/walls.js:240
+msgid "Retry failed posts"
+msgstr "Réessayer les publications en échec"
+
+#: build/admin/walls.js:240
+msgid "Test the timeline"
+msgstr "Tester la chronologie"
+
+#: build/admin/walls.js:240
+msgid "Test"
+msgstr "Tester"
+
+#. translators: %d: number of posts.
+#: build/admin/walls.js:240
+msgid "%d post will be sent again in a moment."
+msgid_plural "%d posts will be sent again in a moment."
+msgstr[0] "%d publication va être renvoyée dans un instant."
+msgstr[1] "%d publications vont être renvoyées dans un instant."
+
+#: build/admin/walls.js:239
+msgid "Missing"
+msgstr "Manquant"
+
+#: build/admin/walls.js:239
+msgid "Saved"
+msgstr "Enregistré"
+
+#: build/admin/walls.js:239
+msgid "Password"
+msgstr "Mot de passe"
+
+#: build/admin/walls.js:239
+msgid "Paused"
+msgstr "En pause"
+
+#: build/admin/walls.js:239
+msgid "Off: nothing new goes to this timeline until it is on again."
+msgstr "Désactivée : rien de nouveau ne va vers cette chronologie tant qu’elle n’est pas réactivée."
+
+#: build/admin/walls.js:239
+msgid "Active"
+msgstr "Active"
+
+#: build/admin/walls.js:239
+msgid "The posts of these projects go to this timeline. None: nothing goes there."
+msgstr "Les publications de ces projets vont vers cette chronologie. Aucun : rien n’y va."
+
+#: build/admin/walls.js:239
+msgid "A new timeline needs its application password."
+msgstr "Une nouvelle chronologie a besoin de son mot de passe d’application."
+
+#: build/admin/walls.js:239
+msgid "Made on the other site in that user’s profile, Application passwords. Stored encrypted in this site’s database and never shown again. When one is saved, leave this empty to keep it; a new address on another host removes it."
+msgstr "Créé sur l’autre site dans le profil de ce compte, Mots de passe d’application. Stocké chiffré dans la base de données de ce site et plus jamais affiché. Quand un mot de passe est enregistré, laissez ce champ vide pour le conserver ; une nouvelle adresse sur un autre hôte le retire."
+
+#: build/admin/walls.js:239
+msgid "A user with the Author role on the other site: never an administrator, since an application password works everywhere its user may go."
+msgstr "Un compte ayant le rôle Auteur sur l’autre site : jamais un compte administrateur, car un mot de passe d’application donne accès à tout ce à quoi son compte a accès."
+
+#: build/admin/walls.js:239
+msgid "The other site’s https address, as in its Settings, General (with its folder for a site of a network, for example https://example.com/social)."
+msgstr "L’adresse https de l’autre site, telle qu’indiquée dans ses Réglages, Général (avec son dossier pour un site d’un réseau, par exemple https://example.com/social)."
+
+#: build/admin/walls.js:239
+msgid "Address"
+msgstr "Adresse"
+
+#: build/admin/walls.js:239
+msgid "e.g. My public site"
+msgstr "p. ex. Mon site public"
+
+#. translators: %s: timeline name.
+#: build/admin/walls.js:239
+msgid "Delete the timeline “%s” and its application password? What was already sent there stays there."
+msgstr "Supprimer la chronologie « %s » et son mot de passe d’application ? Ce qui y a déjà été envoyé y reste."
+
+#: build/admin/walls.js:238
+msgid "Posts from these accounts will fail on this timeline until the other site has an account with the same network key and handle."
+msgstr "Les publications de ces comptes échoueront sur cette chronologie tant que l’autre site n’aura pas de compte avec la même clé de réseau et le même identifiant."
+
+#: build/admin/walls.js:238
+msgid "Accounts missing there"
+msgstr "Comptes absents là-bas"
+
+#: build/admin/walls.js:238
+msgid "None."
+msgstr "Aucun."
+
+#: build/admin/walls.js:238
+msgid "Accounts with a match"
+msgstr "Comptes avec une correspondance"
+
+#. translators: %s: Flaghoist Log version on the other site.
+#: build/admin/walls.js:238
+msgid "The password works. The other site runs Flaghoist Log %s."
+msgstr "Le mot de passe fonctionne. L’autre site utilise Flaghoist Log %s."
+
+#. translators: 1: account name (@handle), 2: network key.
+#: build/admin/walls.js:237
+msgid "%1$s (network %2$s)"
+msgstr "%1$s (réseau %2$s)"
+
+#. translators: 1: number of accounts with a match, 2: number without.
+#: build/admin/walls.js:236
+msgid "The timeline answered: %1$d accounts match, %2$d missing."
+msgstr "La chronologie a répondu : %1$d comptes correspondent, %2$d manquent."
+
+#: build/admin/walls.js:235
+msgid "Save timeline"
+msgstr "Enregistrer la chronologie"
+
+#: build/admin/walls.js:235 build/admin/walls.js:242
+msgid "Add timeline"
+msgstr "Ajouter une chronologie"
+
+#. translators: %d: Number of fields that need attention
+#: build/admin/walls.js:235
+msgid "Edit timeline"
+msgstr "Modifier la chronologie"
+
+#: build/admin/variants.js:231
+msgid "Nothing here. Write a post, or change the filters."
+msgstr "Rien ici. Rédigez une publication, ou modifiez les filtres."
+
+#: build/admin/variants.js:231
+msgid "Search posts"
+msgstr "Rechercher des publications"
+
+#: build/admin/variants.js:231
+msgid "Each post goes to one or more accounts: every row is one of them. Without a status filter the list shows everything not sent yet and what was sent in the last 30 days."
+msgstr "Chaque publication va vers un ou plusieurs comptes : chaque ligne correspond à l’un d’eux. Sans filtre d’état, la liste affiche tout ce qui n’est pas encore envoyé et ce qui a été envoyé au cours des 30 derniers jours."
+
+#: build/admin/variants.js:231
+msgid "Variant deleted."
+msgstr "Variante supprimée."
+
+#. translators: 1: account name, 2: network name.
+#: build/admin/variants.js:231
+msgid "Delete the variant for %1$s on %2$s? It was never sent; the post’s other variants stay."
+msgstr "Supprimer la variante pour %1$s sur %2$s ? Elle n’a jamais été envoyée ; les autres variantes de la publication restent."
+
+#: build/admin/variants.js:230
+msgid "Delete variant"
+msgstr "Supprimer la variante"
+
+#: build/admin/variants.js:230
+msgid "Marked as posted: the variant is on the timeline."
+msgstr "Marquée comme publiée : la variante est sur la chronologie."
+
+#: build/admin/variants.js:230
+msgid "The variant is scheduled again: the queue tries once more."
+msgstr "La variante est de nouveau planifiée : la file d’attente fait une nouvelle tentative."
+
+#: build/admin/variants.js:230 build/admin/walls.js:242
+msgid "Retry"
+msgstr "Réessayer"
+
+#: build/admin/variants.js:230
+msgid "The variant is a draft again: it is not scheduled."
+msgstr "La variante est de nouveau un brouillon : elle n’est pas planifiée."
+
+#: build/admin/variants.js:230
+msgid "Back to draft"
+msgstr "Remettre en brouillon"
+
+#: build/admin/variants.js:230
+msgid "Scheduled for now: the queue takes it on its next run."
+msgstr "Planifiée pour maintenant : la file d’attente la prend à son prochain passage."
+
+#. translators: 1: account name, 2: network name.
+#: build/admin/variants.js:230
+msgid "Send this variant as %1$s on %2$s as soon as possible, instead of at its scheduled time?"
+msgstr "Envoyer cette variante en tant que %1$s sur %2$s dès que possible, au lieu de l’heure planifiée ?"
+
+#: build/admin/variants.js:229
+msgid "View on the timeline"
+msgstr "Voir sur la chronologie"
+
+#: build/admin/variants.js:229
+msgid "On the timeline"
+msgstr "Sur la chronologie"
+
+#. translators: %s: network name.
+#: build/admin/variants.js:229
+msgid "On %s"
+msgstr "Sur %s"
+
+#: build/admin/variants.js:228
+msgid "Where it went"
+msgstr "Destination"
+
+#: build/admin/variants.js:228
+msgid "Not scheduled"
+msgstr "Non planifiée"
+
+#: build/admin/variants.js:228
+msgid "Scheduled or sent"
+msgstr "Planifiée ou envoyée"
+
+#: build/admin/variants.js:227
+msgid "Status"
+msgstr "État"
+
+#: build/admin/variants.js:227
+msgid "(empty)"
+msgstr "(vide)"
+
+#: build/admin/variants.js:227
+msgid "Address of your post"
+msgstr "Adresse de votre publication"
+
+#. translators: 1: account name, 2: network name.
+#: build/admin/variants.js:227
+msgid "Once you have posted it by hand as %1$s on %2$s, paste the address of your post: the variant then goes on the timeline like any other sent post."
+msgstr "Une fois la publication faite manuellement en tant que %1$s sur %2$s, collez l’adresse de votre publication : la variante rejoint alors la chronologie comme toute autre publication envoyée."
+
+#: build/admin/settings.js:235
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: build/admin/settings.js:235
+msgid "That is not an e-mail address: the site’s administration address is used."
+msgstr "Ce n’est pas une adresse e-mail : l’adresse d’administration du site est utilisée."
+
+#: build/admin/settings.js:235
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: build/admin/settings.js:235
+msgid "Delete data on uninstall"
+msgstr "Supprimer les données à la désinstallation"
+
+#: build/admin/settings.js:235
+msgid "Delete data on every site on uninstall"
+msgstr "Supprimer les données sur tous les sites à la désinstallation"
+
+#: build/admin/settings.js:235
+msgid "Where the reminders for manual accounts (the text, ready to post by hand) and the “needs review” notices go. Empty: the site’s administration e-mail address (Settings, General)."
+msgstr "Destination des rappels pour les comptes manuels (le texte, prêt à publier manuellement) et des notifications « À vérifier ». Vide : l’adresse e-mail d’administration du site (Réglages, Général)."
+
+#. translators: %d: Number of fields that need attention
+#: build/admin/settings.js:235
+msgid "E-mail for reminders"
+msgstr "E-mail des rappels"
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:263
+msgid "Contact “%s” added."
+msgstr "Contact « %s » ajouté."
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:262
+msgid "Contact “%s” saved."
+msgstr "Contact « %s » enregistré."
+
+#: build/admin/contacts.js:261
+msgid "No contacts yet."
+msgstr "Aucun contact pour l’instant."
+
+#: build/admin/contacts.js:261
+msgid "No contact matches."
+msgstr "Aucun contact ne correspond."
+
+#: build/admin/contacts.js:261
+msgid "Search names and handles"
+msgstr "Rechercher dans les noms et identifiants"
+
+#: build/admin/contacts.js:261
+msgid "A private list of the people and organizations you mention: their names and their handles on each network. Never public: only people who may use Outbound see it. Each handle links to the profile."
+msgstr "Une liste privée des personnes et organisations que vous mentionnez : leurs noms et leurs identifiants sur chaque réseau. Jamais publique : seules les personnes autorisées à utiliser Outbound la voient. Chaque identifiant renvoie vers le profil."
+
+#. translators: %s: number of contacts.
+#: build/admin/contacts.js:261
+msgid "%s contact"
+msgid_plural "%s contacts"
+msgstr[0] "%s contact"
+msgstr[1] "%s contacts"
+
+#: build/admin/contacts.js:260
+msgid "Delete contact"
+msgstr "Supprimer le contact"
+
+#: build/admin/contacts.js:260
+msgid "Merge contacts"
+msgstr "Fusionner des contacts"
+
+#: build/admin/contacts.js:260
+msgid "Split a contact"
+msgstr "Scinder un contact"
+
+#: build/admin/contacts.js:260
+msgid "Split"
+msgstr "Scinder"
+
+#: build/admin/contacts.js:260
+msgid "Added"
+msgstr "Ajouté"
+
+#. translators: %s: date.
+#: build/admin/contacts.js:260
+msgid "Added from a text on %s, not checked yet"
+msgstr "Ajouté depuis un texte le %s, pas encore vérifié"
+
+#: build/admin/contacts.js:259
+msgid "Not checked yet"
+msgstr "Pas encore vérifié"
+
+#: build/admin/contacts.js:259
+msgid "Added from a text"
+msgstr "Ajouté depuis un texte"
+
+#: build/admin/contacts.js:259
+msgid "Import"
+msgstr "Importer"
+
+#. translators: 1: file name, 2: new contacts, 3: existing contacts completed.
+#: build/admin/contacts.js:259
+msgid "“%1$s” imported. New contacts: %2$d. Existing contacts completed: %3$d."
+msgstr "« %1$s » importé. Nouveaux contacts : %2$d. Contacts existants complétés : %3$d."
+
+#. translators: %s: file name.
+#: build/admin/contacts.js:258
+msgid "Check of “%s”: importing it would do this"
+msgstr "Vérification de « %s » : son importation ferait ceci"
+
+#. translators: %s: file name.
+#: build/admin/contacts.js:257
+msgid "Imported: “%s”"
+msgstr "Importé : « %s »"
+
+#: build/admin/contacts.js:256
+msgid "Choose a file to check (JSON or CSV)"
+msgstr "Choisir un fichier à vérifier (JSON ou CSV)"
+
+#: build/admin/contacts.js:256
+msgid "Choose a JSON or CSV file made by the export."
+msgstr "Choisissez un fichier JSON ou CSV créé par l’exportation."
+
+#. translators: %s: file name.
+#: build/admin/contacts.js:256
+msgid "“%s” checked: nothing was written yet. See below what importing it would do."
+msgstr "« %s » vérifié : rien n’a encore été écrit. Voyez ci-dessous ce que son importation ferait."
+
+#: build/admin/contacts.js:255
+msgid "An import only adds. A contact that already has one of the file’s handles (same network, any case) gets the handles and names it lacks; a contact without any handle is matched by its exact name, if only one contact has it; everything else becomes a new contact. Nothing is renamed, removed or merged. The file is checked first: nothing is written until you confirm."
+msgstr "Une importation ne fait qu’ajouter. Un contact qui a déjà l’un des identifiants du fichier (même réseau, casse indifférente) reçoit les identifiants et les noms qui lui manquent ; un contact sans aucun identifiant est reconnu par son nom exact, si un seul contact le porte ; tout le reste devient un nouveau contact. Rien n’est renommé, retiré ni fusionné. Le fichier est d’abord vérifié : rien n’est écrit avant votre confirmation."
+
+#: build/admin/contacts.js:255
+msgid "Import a file"
+msgstr "Importer un fichier"
+
+#: build/admin/contacts.js:255
+msgid "JSON: the complete directory, as a backup or to move it to another site. CSV: one row per handle (contact, name, alternative_names, network, handle, profile_url), for a spreadsheet; rows with the same “contact” number are one person. Networks are written by their key, so the site you import into needs networks with the same keys."
+msgstr "JSON : l’annuaire complet, comme sauvegarde ou pour le déplacer vers un autre site. CSV : une ligne par identifiant (contact, name, alternative_names, network, handle, profile_url), pour un tableur ; les lignes avec le même numéro « contact » correspondent à une même personne. Les réseaux sont écrits par leur clé : le site dans lequel vous importez doit donc avoir des réseaux avec les mêmes clés."
+
+#: build/admin/contacts.js:255
+msgid "Export all contacts (CSV)"
+msgstr "Exporter tous les contacts (CSV)"
+
+#: build/admin/contacts.js:255
+msgid "Export all contacts (JSON)"
+msgstr "Exporter tous les contacts (JSON)"
+
+#: build/admin/contacts.js:255
+msgid "The file holds other people’s names and handles: keep it private, and delete it when you no longer need it."
+msgstr "Le fichier contient les noms et identifiants d’autres personnes : gardez-le privé et supprimez-le quand vous n’en avez plus besoin."
+
+#: build/admin/contacts.js:255
+msgid "Export and import"
+msgstr "Exportation et importation"
+
+#. translators: 1: number of contacts, 2: file name.
+#: build/admin/contacts.js:255
+msgid "%1$d contact exported to %2$s."
+msgid_plural "%1$d contacts exported to %2$s."
+msgstr[0] "%1$d contact exporté vers %2$s."
+msgstr[1] "%1$d contacts exportés vers %2$s."
+
+#. translators: 1: network key, 2: number of handles.
+#: build/admin/contacts.js:254
+msgid "%1$s (%2$d)"
+msgstr "%1$s (%2$d)"
+
+#. translators: %s: network keys, each with the number of handles skipped.
+#: build/admin/contacts.js:253
+msgid "Skipped, no network with this key on this site: %s. Add the network in Flaghoist Log (same key), then import again."
+msgstr "Ignorés, aucun réseau avec cette clé sur ce site : %s. Ajoutez le réseau dans Flaghoist Log (même clé), puis importez à nouveau."
+
+#. translators: %s: names.
+#: build/admin/contacts.js:252
+msgid "(%s)"
+msgstr "(%s)"
+
+#. translators: 1: what is counted, 2: how many.
+#: build/admin/contacts.js:251
+msgid "%1$s: %2$d"
+msgstr "%1$s : %2$d"
+
+#: build/admin/contacts.js:250
+msgid "Handles too long, skipped"
+msgstr "Identifiants trop longs, ignorés"
+
+#: build/admin/contacts.js:250
+msgid "Entries without a name or a handle, skipped"
+msgstr "Entrées sans nom ni identifiant, ignorées"
+
+#: build/admin/contacts.js:250
+msgid "Handles that already belong to another contact, left there (merge the two contacts if they are one person)"
+msgstr "Identifiants appartenant déjà à un autre contact, laissés en place (fusionnez les deux contacts s’il s’agit d’une même personne)"
+
+#: build/admin/contacts.js:250
+msgid "Names added as alternative names"
+msgstr "Noms ajoutés comme autres noms"
+
+#: build/admin/contacts.js:250
+msgid "Handles added"
+msgstr "Identifiants ajoutés"
+
+#: build/admin/contacts.js:250
+msgid "Existing contacts already complete"
+msgstr "Contacts existants déjà complets"
+
+#: build/admin/contacts.js:250
+msgid "Existing contacts that get handles or names"
+msgstr "Contacts existants qui reçoivent des identifiants ou des noms"
+
+#: build/admin/contacts.js:250
+msgid "New contacts"
+msgstr "Nouveaux contacts"
+
+#: build/admin/contacts.js:250
+msgid "Contacts in the file"
+msgstr "Contacts dans le fichier"
+
+#. translators: 1: names, 2: how many more.
+#: build/admin/contacts.js:250
+msgid "%1$s and %2$d more"
+msgstr "%1$s et %2$d autres"
+
+#: build/admin/contacts.js:249 build/admin/contacts.js:260
+#: build/admin/variants.js:230 build/admin/variants.js:231
+#: build/admin/walls.js:239 build/admin/walls.js:240
+msgid "Delete"
+msgstr "Supprimer"
+
+#. translators: %d: number of contacts.
+#: build/admin/contacts.js:249
+msgid "%d contact deleted."
+msgid_plural "%d contacts deleted."
+msgstr[0] "%d contact supprimé."
+msgstr[1] "%d contacts supprimés."
+
+#: build/admin/contacts.js:248
+msgid "Texts not sent yet that mention them get the name as plain text instead. Sent posts are not changed."
+msgstr "Les textes pas encore envoyés qui les mentionnent reçoivent leur nom en texte brut à la place. Les publications envoyées ne sont pas modifiées."
+
+#. translators: %d: number of contacts.
+#: build/admin/contacts.js:248
+msgid "Delete %d contact and their handles?"
+msgid_plural "Delete %d contacts and their handles?"
+msgstr[0] "Supprimer %d contact et ses identifiants ?"
+msgstr[1] "Supprimer %d contacts et leurs identifiants ?"
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:247
+msgid "Delete “%s” and their handles?"
+msgstr "Supprimer « %s » et ses identifiants ?"
+
+#: build/admin/contacts.js:246 build/admin/contacts.js:260
+msgid "Merge"
+msgstr "Fusionner"
+
+#: build/admin/contacts.js:246
+msgid "Start again"
+msgstr "Recommencer"
+
+#: build/admin/contacts.js:246
+msgid "Contact to keep"
+msgstr "Contact à conserver"
+
+#: build/admin/contacts.js:246
+msgid "Choose the contact to keep. Everything else comes to it: the handles, the names (as alternative names) and the mentions already written. The other contacts are then deleted."
+msgstr "Choisissez le contact à conserver. Tout le reste lui est rattaché : les identifiants, les noms (comme autres noms) et les mentions déjà écrites. Les autres contacts sont ensuite supprimés."
+
+#. translators: 1: name of the contact kept, 2: contacts merged into it, 3:
+#. handles moved, 4: identical handles kept once, 5: names added as alternative
+#. names, 6: texts whose mentions now point at the contact kept.
+#: build/admin/contacts.js:246
+msgid "Merged into “%1$s”. Contacts merged: %2$d. Handles moved: %3$d (identical ones kept once: %4$d). Names added as alternative names: %5$d. Texts with mentions updated: %6$d."
+msgstr "Fusionné dans « %1$s ». Contacts fusionnés : %2$d. Identifiants déplacés : %3$d (identiques conservés une seule fois : %4$d). Noms ajoutés comme autres noms : %5$d. Textes dont les mentions ont été mises à jour : %6$d."
+
+#: build/admin/contacts.js:245
+msgid "Add"
+msgstr "Ajouter"
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:245
+msgid "Add “%s” to the merge"
+msgstr "Ajouter « %s » à la fusion"
+
+#: build/admin/contacts.js:244
+msgid "No other contact matches."
+msgstr "Aucun autre contact ne correspond."
+
+#: build/admin/contacts.js:244
+msgid "Name, alternative name or handle"
+msgstr "Nom, autre nom ou identifiant"
+
+#: build/admin/contacts.js:244
+msgid "Find the contact to merge with"
+msgstr "Trouver le contact avec lequel fusionner"
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:244
+msgid "%s (no handle)"
+msgstr "%s (sans identifiant)"
+
+#: build/admin/contacts.js:242
+msgid "Move to a new contact"
+msgstr "Déplacer vers un nouveau contact"
+
+#: build/admin/contacts.js:242
+msgid "Name of the new contact"
+msgstr "Nom du nouveau contact"
+
+#: build/admin/contacts.js:242
+msgid "Leave at least one handle with this contact."
+msgstr "Laissez au moins un identifiant à ce contact."
+
+#: build/admin/contacts.js:242
+msgid "Handles to move"
+msgstr "Identifiants à déplacer"
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:242
+msgid "Tick the handles of “%s” that belong to someone else: they move to a new contact. Mentions already written keep pointing at this contact."
+msgstr "Cochez les identifiants de « %s » qui appartiennent à quelqu’un d’autre : ils sont déplacés vers un nouveau contact. Les mentions déjà écrites continuent de pointer vers ce contact."
+
+#. translators: 1: new contact's name, 2: number of handles moved, 3: the
+#. original contact's name.
+#: build/admin/contacts.js:241
+msgid "New contact “%1$s” made with %2$d handle. The other handles stay with “%3$s”."
+msgid_plural "New contact “%1$s” made with %2$d handles. The other handles stay with “%3$s”."
+msgstr[0] "Nouveau contact « %1$s » créé avec %2$d identifiant. Les autres identifiants restent à « %3$s »."
+msgstr[1] "Nouveau contact « %1$s » créé avec %2$d identifiants. Les autres identifiants restent à « %3$s »."
+
+#: build/admin/contacts.js:240
+msgid "Save contact"
+msgstr "Enregistrer le contact"
+
+#. translators: %s: date.
+#: build/admin/contacts.js:240
+msgid "Added from a handle typed in a text, on %s: check the name and the handles. Saving marks the contact as checked."
+msgstr "Ajouté à partir d’un identifiant saisi dans un texte, le %s : vérifiez le nom et les identifiants. L’enregistrement marque le contact comme vérifié."
+
+#: build/admin/contacts.js:239 build/admin/contacts.js:240
+#: build/admin/contacts.js:261
+msgid "Add contact"
+msgstr "Ajouter un contact"
+
+#: build/admin/contacts.js:239
+msgid "Edit contact"
+msgstr "Modifier le contact"
+
+#: build/admin/contacts.js:239
+msgid "Other spellings, nicknames, display names on other networks; separated by commas. The @ list finds the contact by any of them."
+msgstr "Autres orthographes, surnoms, noms affichés sur d’autres réseaux ; séparés par des virgules. La liste @ trouve le contact par n’importe lequel d’entre eux."
+
+#: build/admin/contacts.js:239
+msgid "There is no network yet: add one in Flaghoist Log first."
+msgstr "Il n’y a encore aucun réseau : ajoutez-en d’abord un dans Flaghoist Log."
+
+#: build/admin/contacts.js:239
+msgid "Type each handle without the leading @: Outbound adds it when it writes a mention. Bluesky: name.bsky.social or a custom domain. Fediverse: name@server.example (the server part matters: it is how the mention reaches people on other servers). Most other networks: the name. The profile address is only needed when the network cannot build it from the handle."
+msgstr "Saisissez chaque identifiant sans le @ initial : Outbound l’ajoute quand il écrit une mention. Bluesky : name.bsky.social ou un domaine personnalisé. Fediverse : name@server.example (la partie serveur compte : c’est par elle que la mention atteint les personnes d’autres serveurs). La plupart des autres réseaux : le nom. L’adresse du profil n’est nécessaire que si le réseau ne peut pas la construire à partir de l’identifiant."
+
+#: build/admin/contacts.js:239
+msgid "Add handle"
+msgstr "Ajouter un identifiant"
+
+#: build/admin/contacts.js:239
+msgid "Choose the network of each handle."
+msgstr "Choisissez le réseau de chaque identifiant."
+
+#: build/admin/contacts.js:239
+msgid "Profile"
+msgstr "Profil"
+
+#. translators: %d: position of the handle in the list.
+#: build/admin/contacts.js:239
+msgid "Remove handle %d"
+msgstr "Retirer l’identifiant %d"
+
+#: build/admin/contacts.js:238
+msgid "Profile address (optional)"
+msgstr "Adresse du profil (facultative)"
+
+#. translators: %d: position of the handle in the list.
+#: build/admin/contacts.js:238
+msgid "Handle %d"
+msgstr "Identifiant %d"
+
+#: build/admin/contacts.js:237
+msgid "No handle yet."
+msgstr "Aucun identifiant pour l’instant."
+
+#: build/admin/contacts.js:237
+msgid "Choose a network"
+msgstr "Choisir un réseau"
+
+#. translators: accessibility text: the link opens a new tab.
+#: build/admin/contacts.js:237
+msgid "(opens in a new tab)"
+msgstr "(ouvre un nouvel onglet)"
+
+#: build/admin/contacts.js:236
+msgid "Unknown network"
+msgstr "Réseau inconnu"
+
+#: build/admin/composer.js:281
+msgid "This broadcast has no variant left."
+msgstr "Cette diffusion n’a plus aucune variante."
+
+#: build/admin/composer.js:281
+msgid "Write a new broadcast"
+msgstr "Rédiger une nouvelle diffusion"
+
+#: build/admin/composer.js:281
+msgid "No AI provider is set up on this site: the new broadcast starts with the original text, to translate by hand."
+msgstr "Aucun fournisseur d’IA n’est configuré sur ce site : la nouvelle diffusion commence avec le texte d’origine, à traduire manuellement."
+
+#: build/admin/composer.js:281
+msgid "Translate the text with AI (to check before scheduling)"
+msgstr "Traduire le texte avec l’IA (à vérifier avant de planifier)"
+
+#: build/admin/composer.js:281
+msgid "Start the translation"
+msgstr "Lancer la traduction"
+
+#: build/admin/composer.js:281
+msgid "Translation started with the original text: translate it by hand before scheduling."
+msgstr "Traduction lancée avec le texte d’origine : traduisez-le manuellement avant de planifier."
+
+#. translators: %s: error message.
+#: build/admin/composer.js:281
+msgid "The AI could not translate (%s): the new broadcast has the original text. Translate it by hand before scheduling."
+msgstr "L’IA n’a pas pu traduire (%s) : la nouvelle diffusion contient le texte d’origine. Traduisez-le manuellement avant de planifier."
+
+#: build/admin/composer.js:280
+msgid "Translation started with the AI’s text. Check each variant before scheduling it."
+msgstr "Traduction lancée avec le texte de l’IA. Vérifiez chaque variante avant de la planifier."
+
+#: build/admin/composer.js:280
+msgid "For example fr, de or pt-br."
+msgstr "Par exemple fr, de ou pt-br."
+
+#: build/admin/composer.js:280
+msgid "Language code"
+msgstr "Code de langue"
+
+#: build/admin/composer.js:280
+msgid "Starts a new broadcast in another language, with a draft on each account this one goes to, keeping its mentions and pictures."
+msgstr "Lance une nouvelle diffusion dans une autre langue, avec un brouillon sur chaque compte de celle-ci, en conservant ses mentions et ses images."
+
+#: build/admin/composer.js:280
+msgid "Translation"
+msgstr "Traduction"
+
+#: build/admin/composer.js:280
+msgid "Every account already has a variant of this broadcast."
+msgstr "Chaque compte a déjà une variante de cette diffusion."
+
+#: build/admin/composer.js:280
+msgid "Add variants"
+msgstr "Ajouter les variantes"
+
+#. translators: %d: number of variants.
+#: build/admin/composer.js:280
+msgid "%d draft variant added. It is open below."
+msgid_plural "%d draft variants added. The first one is open below."
+msgstr[0] "%d variante en brouillon ajoutée. Elle est ouverte ci-dessous."
+msgstr[1] "%d variantes en brouillon ajoutées. La première est ouverte ci-dessous."
+
+#: build/admin/composer.js:279
+msgid "Each new variant is a draft with the open variant’s pictures and link card."
+msgstr "Chaque nouvelle variante est un brouillon avec les images et l’aperçu de lien de la variante ouverte."
+
+#: build/admin/composer.js:279
+msgid "the open variant’s text, as last saved"
+msgstr "le texte de la variante ouverte, tel qu’enregistré en dernier"
+
+#: build/admin/composer.js:279
+msgid "the broadcast’s text"
+msgstr "le texte de la diffusion"
+
+#: build/admin/composer.js:279
+msgid "Start from"
+msgstr "Partir de"
+
+#: build/admin/composer.js:279
+msgid "Also send it to"
+msgstr "L’envoyer aussi à"
+
+#. translators: 1: network and account, 2: status.
+#. translators: 1: contact name, 2: its handles.
+#: build/admin/composer.js:279 build/admin/contacts.js:243
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#. translators: %d: number of variants.
+#: build/admin/composer.js:278
+msgid "%d variant"
+msgid_plural "%d variants"
+msgstr[0] "%d variante"
+msgstr[1] "%d variantes"
+
+#: build/admin/composer.js:277
+msgid "Variants of this broadcast"
+msgstr "Variantes de cette diffusion"
+
+#: build/admin/composer.js:276
+msgid "Translations"
+msgstr "Traductions"
+
+#. translators: 1: broadcast number, 2: language code.
+#: build/admin/composer.js:276 build/admin/composer.js:277
+msgid "Broadcast %1$d (%2$s)"
+msgstr "Diffusion %1$d (%2$s)"
+
+#: build/admin/composer.js:275
+msgid "Translation of"
+msgstr "Traduction de"
+
+#: build/admin/composer.js:275
+msgid "Not set"
+msgstr "Non défini"
+
+#: build/admin/composer.js:275
+msgid "Save the broadcast"
+msgstr "Enregistrer la diffusion"
+
+#: build/admin/composer.js:275
+msgid "Broadcast saved. Its variants keep their own texts."
+msgstr "Diffusion enregistrée. Ses variantes gardent leurs propres textes."
+
+#: build/admin/composer.js:275
+msgid "The text accounts added later start from. The variants already made keep their own."
+msgstr "Le texte dont partent les comptes ajoutés ensuite. Les variantes déjà créées gardent le leur."
+
+#: build/admin/composer.js:275
+msgid "Edit the broadcast"
+msgstr "Modifier la diffusion"
+
+#: build/admin/composer.js:275 build/admin/composer.js:279
+msgid "Account deleted"
+msgstr "Compte supprimé"
+
+#: build/admin/composer.js:275
+msgid "The text is over this account’s limit: shorten it to schedule or send it."
+msgstr "Le texte dépasse la limite de ce compte : raccourcissez-le pour le planifier ou l’envoyer."
+
+#: build/admin/composer.js:275 build/admin/variants.js:229
+#: build/admin/variants.js:230
+msgid "Send now"
+msgstr "Envoyer maintenant"
+
+#: build/admin/composer.js:275
+msgid "Schedule"
+msgstr "Planifier"
+
+#: build/admin/composer.js:275
+msgid "Save draft"
+msgstr "Enregistrer le brouillon"
+
+#: build/admin/composer.js:275
+msgid "Tomorrow, same time"
+msgstr "Demain, même heure"
+
+#: build/admin/composer.js:275
+msgid "Site time. Leave it empty to send as soon as you click Schedule."
+msgstr "Heure du site. Laissez vide pour envoyer dès que vous cliquez sur Planifier."
+
+#: build/admin/composer.js:275
+msgid "Schedule for"
+msgstr "Planifier pour le"
+
+#: build/admin/composer.js:275
+msgid "Optional. Sent as a reply right after the post: the place for a link that a network’s algorithm would hold against the post itself."
+msgstr "Facultatif. Envoyé en réponse juste après la publication : l’endroit idéal pour un lien que l’algorithme d’un réseau pénaliserait dans la publication elle-même."
+
+#: build/admin/composer.js:275
+msgid "First comment"
+msgstr "Premier commentaire"
+
+#: build/admin/composer.js:275
+msgid "Translate"
+msgstr "Traduire"
+
+#: build/admin/composer.js:275
+msgid "Translate into (language code)"
+msgstr "Traduire en (code de langue)"
+
+#: build/admin/composer.js:275
+msgid "Suggest a rewrite for this network"
+msgstr "Suggérer une réécriture pour ce réseau"
+
+#: build/admin/composer.js:275
+msgid "AI suggestions"
+msgstr "Suggestions de l’IA"
+
+#. translators: %s: contact name.
+#: build/admin/composer.js:275
+msgid "Handle of %s on this network"
+msgstr "Identifiant de %s sur ce réseau"
+
+#: build/admin/composer.js:274
+msgid "This account is retired, so this variant can only be saved as a draft. Bring the account back in Flaghoist Log to schedule it."
+msgstr "Ce compte est hors service : cette variante ne peut donc être enregistrée qu’en brouillon. Remettez le compte en service dans Flaghoist Log pour la planifier."
+
+#. translators: %s: what went wrong.
+#: build/admin/composer.js:274
+msgid "Last problem: %s"
+msgstr "Dernier problème : %s"
+
+#: build/admin/composer.js:273
+msgid "AI suggestion"
+msgstr "Suggestion de l’IA"
+
+#. translators: %s: status.
+#: build/admin/composer.js:273
+msgid "Status: %s"
+msgstr "État : %s"
+
+#: build/admin/composer.js:272
+msgid "Description (optional)"
+msgstr "Description (facultative)"
+
+#: build/admin/composer.js:272
+msgid "The suggestion is in the text. Check it before saving: nothing is sent without you."
+msgstr "La suggestion est dans le texte. Vérifiez-la avant d’enregistrer : rien n’est envoyé sans vous."
+
+#. translators: %s: names, comma separated.
+#: build/admin/composer.js:272
+msgid "The suggestion is in the text, but it left out the mention of: %s. Put it back if needed."
+msgstr "La suggestion est dans le texte, mais elle a omis la mention de : %s. Remettez-la si nécessaire."
+
+#: build/admin/composer.js:271
+msgid "Saved: it goes out as soon as possible."
+msgstr "Enregistrée : elle part dès que possible."
+
+#. translators: %s: date and time, site time.
+#: build/admin/composer.js:271
+msgid "Scheduled for %s (site time)."
+msgstr "Planifiée pour le %s (heure du site)."
+
+#: build/admin/composer.js:270
+msgid "Marked as posted."
+msgstr "Marquée comme publiée."
+
+#: build/admin/composer.js:270
+msgid "Draft saved."
+msgstr "Brouillon enregistré."
+
+#: build/admin/composer.js:270
+msgid "This variant is being sent right now. Reload the page in a moment to see where it went."
+msgstr "Cette variante est en cours d’envoi. Rechargez la page dans un instant pour voir où elle est partie."
+
+#: build/admin/composer.js:270
+msgid "YouTube or PeerTube. Shown from its address on the timeline; the video is never copied into the Media Library."
+msgstr "YouTube ou PeerTube. Affichée depuis son adresse sur la chronologie ; la vidéo n’est jamais copiée dans la médiathèque."
+
+#: build/admin/composer.js:270
+msgid "Video address"
+msgstr "Adresse de la vidéo"
+
+#: build/admin/composer.js:270
+msgid "The post’s title on the site it goes to. Empty: the start of the text."
+msgstr "Le titre de la publication sur le site de destination. Vide : le début du texte."
+
+#: build/admin/composer.js:270
+msgid "Leave it empty to take the video’s own title when saving."
+msgstr "Laissez vide pour reprendre le titre propre de la vidéo lors de l’enregistrement."
+
+#: build/admin/composer.js:270
+msgid "Title"
+msgstr "Titre"
+
+#: build/admin/composer.js:270 build/admin/variants.js:227
+#: build/admin/variants.js:230
+msgid "Mark as posted"
+msgstr "Marquer comme publiée"
+
+#: build/admin/composer.js:270
+msgid "Address of the post"
+msgstr "Adresse de la publication"
+
+#: build/admin/composer.js:270
+msgid "Copy the text"
+msgstr "Copier le texte"
+
+#: build/admin/composer.js:270
+msgid "Text copied."
+msgstr "Texte copié."
+
+#: build/admin/composer.js:270
+msgid "Text to post"
+msgstr "Texte à publier"
+
+#: build/admin/composer.js:270
+msgid "See the first comment"
+msgstr "Voir le premier commentaire"
+
+#: build/admin/composer.js:270
+msgid "A sent variant is a record on the timeline: it no longer changes here."
+msgstr "Une variante envoyée est un enregistrement de la chronologie : elle n’est plus modifiable ici."
+
+#: build/admin/composer.js:270
+msgid "See it on the network"
+msgstr "Voir sur le réseau"
+
+#. translators: 1: status, 2: date and time (GMT).
+#: build/admin/composer.js:270
+msgid "%1$s (%2$s GMT)"
+msgstr "%1$s (%2$s GMT)"
+
+#: build/admin/composer.js:269
+msgid "Write some text and tick at least one account."
+msgstr "Écrivez du texte et cochez au moins un compte."
+
+#: build/admin/composer.js:269
+msgid "Create variants"
+msgstr "Créer les variantes"
+
+#. translators: %d: number of variants.
+#: build/admin/composer.js:269
+msgid "Broadcast created with %d draft variant. Check it, then schedule it."
+msgid_plural "Broadcast created with %d draft variants. Check each one, then schedule it."
+msgstr[0] "Diffusion créée avec %d variante en brouillon. Vérifiez-la, puis planifiez-la."
+msgstr[1] "Diffusion créée avec %d variantes en brouillon. Vérifiez chacune d’elles, puis planifiez-la."
+
+#: build/admin/composer.js:268
+msgid "Every variant starts with these pictures; each can change them once created."
+msgstr "Chaque variante commence avec ces images ; chacune peut les modifier une fois créée."
+
+#: build/admin/composer.js:268
+msgid "Tick an account to see how the text looks there."
+msgstr "Cochez un compte pour voir à quoi ressemble le texte sur celui-ci."
+
+#: build/admin/composer.js:268 build/admin/composer.js:274
+msgid "Preview"
+msgstr "Aperçu"
+
+#: build/admin/composer.js:268
+msgid "Send to"
+msgstr "Envoyer à"
+
+#: build/admin/composer.js:268
+msgid "Write once. Type @ and a few letters to mention a contact: on each network it becomes their handle there, or their name where they have none."
+msgstr "Rédigez une seule fois. Saisissez @ et quelques lettres pour mentionner un contact : sur chaque réseau, la mention devient son identifiant sur ce réseau, ou son nom s’il n’en a pas."
+
+#: build/admin/composer.js:268 build/admin/composer.js:272
+#: build/admin/composer.js:275 build/admin/variants.js:227
+msgid "Text"
+msgstr "Texte"
+
+#: build/admin/composer.js:268
+msgid "Letters, digits and hyphens only."
+msgstr "Lettres, chiffres et traits d’union uniquement."
+
+#: build/admin/composer.js:268
+msgid "Its code, for example en, fr or pt-br."
+msgstr "Son code, par exemple en, fr ou pt-br."
+
+#: build/admin/composer.js:268 build/admin/composer.js:275
+msgid "Language"
+msgstr "Langue"
+
+#: build/admin/composer.js:268
+msgid "Your own words to find broadcasts again. Press Enter after each."
+msgstr "Vos propres mots pour retrouver les diffusions. Appuyez sur Entrée après chacun."
+
+#. translators: %s: @handles, comma separated.
+#: build/admin/composer.js:268
+msgid "New: saving adds %s to your contacts."
+msgstr "Nouveau : l’enregistrement ajoute %s à vos contacts."
+
+#. translators: %s: names, comma separated.
+#: build/admin/composer.js:267
+msgid "* No handle on this network for: %s. The name is published as plain text."
+msgstr "* Pas d’identifiant sur ce réseau pour : %s. Le nom est publié en texte brut."
+
+#. translators: %d: number of characters.
+#: build/admin/composer.js:266
+msgid "%d characters"
+msgstr "%d caractères"
+
+#. translators: 1: characters, 2: limit.
+#: build/admin/composer.js:265
+msgid "%1$d / %2$d"
+msgstr "%1$d / %2$d"
+
+#. translators: 1: characters, 2: limit, 3: characters over the limit.
+#: build/admin/composer.js:264
+msgid "%1$d / %2$d: %3$d over the limit"
+msgstr "%1$d / %2$d : %3$d au-delà de la limite"
+
+#. translators: %s: account.
+#: build/admin/composer.js:263
+msgid "%s: the text fits the limit again."
+msgstr "%s : le texte respecte de nouveau la limite."
+
+#. translators: 1: account, 2: characters over the limit.
+#: build/admin/composer.js:262
+msgid "%1$s: %2$d characters over the limit."
+msgstr "%1$s : %2$d caractères au-delà de la limite."
+
+#: build/admin/composer.js:261
+msgid "new"
+msgstr "nouveau"
+
+#: build/admin/composer.js:261
+msgid "(no handle here)"
+msgstr "(pas d’identifiant ici)"
+
+#. translators: %d: number of pictures.
+#: build/admin/composer.js:261
+msgid "%d picture added."
+msgid_plural "%d pictures added."
+msgstr[0] "%d image ajoutée."
+msgstr[1] "%d images ajoutées."
+
+#: build/admin/composer.js:260
+msgid "Upload pictures"
+msgstr "Téléverser des images"
+
+#. translators: %d: number of pictures.
+#: build/admin/composer.js:260
+msgid "%d picture uploaded. Give it its alt text."
+msgid_plural "%d pictures uploaded. Give them their alt text."
+msgstr[0] "%d image téléversée. Donnez-lui son texte alternatif."
+msgstr[1] "%d images téléversées. Donnez-leur leur texte alternatif."
+
+#. translators: 1: file name, 2: error message.
+#: build/admin/composer.js:259
+msgid "%1$s was not uploaded: %2$s"
+msgstr "%1$s n’a pas été téléversé : %2$s"
+
+#: build/admin/composer.js:258
+msgid "Choose from the Media Library"
+msgstr "Choisir dans la médiathèque"
+
+#: build/admin/composer.js:258
+msgid "Picture taken off."
+msgstr "Image retirée."
+
+#. translators: %d: position of the picture.
+#: build/admin/composer.js:258
+msgid "Take picture %d off (it stays in the Media Library)"
+msgstr "Retirer l’image %d (elle reste dans la médiathèque)"
+
+#. translators: %d: position of the picture.
+#: build/admin/composer.js:257
+msgid "Move picture %d down"
+msgstr "Descendre l’image %d"
+
+#. translators: %d: position of the picture.
+#: build/admin/composer.js:256
+msgid "Move picture %d up"
+msgstr "Monter l’image %d"
+
+#: build/admin/composer.js:255
+msgid "Not sent: past this network’s limit."
+msgstr "Non envoyée : au-delà de la limite de ce réseau."
+
+#. translators: %d: position of the picture.
+#: build/admin/composer.js:255
+msgid "Alt text of picture %d"
+msgstr "Texte alternatif de l’image %d"
+
+#. translators: %d: most pictures a post can have.
+#: build/admin/composer.js:254
+msgid "This network takes at most %d picture per post: the others are not sent."
+msgid_plural "This network takes at most %d pictures per post: the others are not sent."
+msgstr[0] "Ce réseau accepte au maximum %d image par publication : les autres ne sont pas envoyées."
+msgstr[1] "Ce réseau accepte au maximum %d images par publication : les autres ne sont pas envoyées."
+
+#: build/admin/composer.js:253
+msgid "Pictures"
+msgstr "Images"
+
+#. translators: %d: new position.
+#: build/admin/composer.js:253
+msgid "Picture moved to position %d."
+msgstr "Image déplacée en position %d."
+
+#: build/admin/composer.js:252
+msgid "Add pictures"
+msgstr "Ajouter des images"
+
+#. translators: %d: number of pictures.
+#: build/admin/composer.js:252
+msgid "Add %d picture"
+msgid_plural "Add %d pictures"
+msgstr[0] "Ajouter %d image"
+msgstr[1] "Ajouter %d images"
+
+#. translators: %s: picture name.
+#: build/admin/composer.js:251
+msgid "%s (already on this post)"
+msgstr "%s (déjà dans cette publication)"
+
+#. translators: %d: attachment id.
+#: build/admin/composer.js:250
+msgid "Picture %d"
+msgstr "Image %d"
+
+#: build/admin/composer.js:249
+msgid "No picture found."
+msgstr "Aucune image trouvée."
+
+#: build/admin/composer.js:249
+msgid "Search the pictures"
+msgstr "Rechercher dans les images"
+
+#: build/admin/composer.js:249
+msgid "Choose pictures"
+msgstr "Choisir des images"
+
+#: build/admin/composer.js:249
+msgid "A link in the text can get a preview card (title, description, picture), shown on the network and on the timeline. On Bluesky it is shown only when the post has no pictures."
+msgstr "Un lien dans le texte peut recevoir un aperçu (titre, description, image), affiché sur le réseau et sur la chronologie. Sur Bluesky, il n’est affiché que si la publication n’a pas d’images."
+
+#: build/admin/composer.js:249
+msgid "Do not attach a link card to this post"
+msgstr "Ne pas joindre d’aperçu de lien à cette publication"
+
+#. translators: %s: site name (host).
+#: build/admin/composer.js:249
+msgid "Look up a preview of the link to %s"
+msgstr "Rechercher un aperçu du lien vers %s"
+
+#: build/admin/composer.js:248
+msgid "No preview could be built for this address. The post still goes out with the link in its text."
+msgstr "Aucun aperçu n’a pu être créé pour cette adresse. La publication part quand même, avec le lien dans son texte."
+
+#: build/admin/composer.js:248
+msgid "Link card found."
+msgstr "Aperçu de lien trouvé."
+
+#: build/admin/composer.js:248
+msgid "This card is for another address than the first one in the text: it is dropped when you save. Look up the new one."
+msgstr "Cet aperçu concerne une autre adresse que la première du texte : il sera retiré à l’enregistrement. Recherchez le nouveau."
+
+#: build/admin/composer.js:248
+msgid "Link card"
+msgstr "Aperçu de lien"
+
+#: build/admin/composer.js:248
+msgid "Only the first of the names"
+msgstr "Uniquement le premier des noms"
+
+#. translators: %s: contact name.
+#: build/admin/composer.js:248
+msgid "Mention %s with only the first of the names where there is no handle"
+msgstr "Mentionner %s uniquement avec le premier des noms là où il n’y a pas d’identifiant"
+
+#: build/admin/composer.js:246
+msgid "Contacts to mention. Up and down arrows move, Escape closes."
+msgstr "Contacts à mentionner. Les flèches haut et bas permettent de se déplacer, Échap ferme la liste."
+
+#. translators: %s: contact name.
+#: build/admin/composer.js:246
+msgid "%s mentioned."
+msgstr "Mention de %s ajoutée."
+
+#: build/admin/composer.js:245
+msgid "No contact found."
+msgstr "Aucun contact trouvé."
+
+#. translators: %d: number of contacts.
+#: build/admin/composer.js:245
+msgid "%d contact found. Press the down arrow to choose."
+msgid_plural "%d contacts found. Press the down arrow to choose."
+msgstr[0] "%d contact trouvé. Appuyez sur la flèche du bas pour choisir."
+msgstr[1] "%d contacts trouvés. Appuyez sur la flèche du bas pour choisir."
+
+#. translators: %s: automated or by hand.
+#: build/admin/composer.js:244
+msgid "%s; video: add its address on its own variant"
+msgstr "%s ; vidéo : ajoutez son adresse sur sa propre variante"
+
+#: build/admin/composer.js:243
+msgid "by hand (reminder)"
+msgstr "manuel (rappel)"
+
+#: build/admin/composer.js:243
+msgid "automated"
+msgstr "automatisé"
+
+#. translators: %d: number of @handles.
+#: build/admin/composer.js:243
+msgid "%d @handle you typed was added to your contacts:"
+msgid_plural "%d @handles you typed were added to your contacts:"
+msgstr[0] "%d @identifiant saisi a été ajouté à vos contacts :"
+msgstr[1] "%d @identifiants saisis ont été ajoutés à vos contacts :"
+
+#. translators: 1: @handle, 2: network name.
+#: build/admin/composer.js:242 build/admin/composer.js:247
+msgid "@%1$s (%2$s)"
+msgstr "@%1$s (%2$s)"
+
+#: build/admin/calendar.js:12 build/admin/variants.js:231
+msgid "Write a post"
+msgstr "Rédiger une publication"
+
+#: build/admin/calendar.js:12
+msgid "Every variant with a date: when it is scheduled, or when it was sent. Times are the site’s time. Click one to open it in the composer."
+msgstr "Chaque variante avec une date : quand elle est planifiée, ou quand elle a été envoyée. Les heures sont celles du site. Cliquez sur l’une d’elles pour l’ouvrir dans l’écran de rédaction."
+
+#: build/admin/calendar.js:12 build/admin/walls.js:239
+msgid "Projects"
+msgstr "Projets"
+
+#. translators: 1: project name, 2: account name, 3: status (Scheduled,
+#. Sent...), 4: the text, shortened.
+#: build/admin/calendar.js:12
+msgid "%1$s, %2$s (%3$s): %4$s"
+msgstr "%1$s, %2$s (%3$s) : %4$s"
+
+#. translators: %d: number of posts not shown on a day.
+#: build/admin/calendar.js:11
+msgid "Show %d more post"
+msgid_plural "Show %d more posts"
+msgstr[0] "Afficher %d publication de plus"
+msgstr[1] "Afficher %d publications de plus"
+
+#. translators: %d: number of posts not shown on a day.
+#: build/admin/calendar.js:10
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d autre"
+msgstr[1] "+%d autres"
+
+#: build/admin/calendar.js:9
+msgid "Posts"
+msgstr "Publications"
+
+#: build/admin/calendar.js:9 build/admin/walls.js:238
+msgid "Close"
+msgstr "Fermer"
+
+#: build/admin/calendar.js:9
+msgid "Change view"
+msgstr "Changer de vue"
+
+#. translators: $0: a view's name (Month, Week, List). Keep $0 as it is.
+#: build/admin/calendar.js:9
+msgid "$0 view"
+msgstr "Vue $0"
+
+#. translators: $0: a period (month, week, day), as the calendar names it. Keep
+#. $0 as it is.
+#: build/admin/calendar.js:7
+msgid "Next $0"
+msgstr "Suivant : $0"
+
+#. translators: $0: a period (month, week, day), as the calendar names it. Keep
+#. $0 as it is.
+#: build/admin/calendar.js:5
+msgid "Previous $0"
+msgstr "Précédent : $0"
+
+#: build/admin/calendar.js:3
+msgid "Nothing scheduled or sent in this period."
+msgstr "Rien de planifié ni d’envoyé sur cette période."
+
+#: build/admin/calendar.js:3
+msgid "All day"
+msgstr "Toute la journée"
+
+#: build/admin/calendar.js:3
+msgid "Day"
+msgstr "Jour"
+
+#. translators: Short for "week", in week numbers.
+#: build/admin/calendar.js:3
+msgid "Wk"
+msgstr "Sem."
+
+#: build/admin/calendar.js:1
+msgid "Week"
+msgstr "Semaine"
+
+#: build/admin/calendar.js:1
+msgid "Month"
+msgstr "Mois"
+
+#: build/admin/calendar.js:1
+msgid "Next"
+msgstr "Suivant"
+
+#: build/admin/calendar.js:1
+msgid "Previous"
+msgstr "Précédent"
+
+#: build/admin/calendar.js:1 build/admin/calendar.js:7
+msgid "Today"
+msgstr "Aujourd’hui"
+
+#. translators: %s: network name.
+#: build/admin/accounts.js:247
+msgid "Network “%s” saved."
+msgstr "Réseau « %s » enregistré."
+
+#. translators: %s: account name.
+#: build/admin/accounts.js:246
+msgid "Account “%s” saved."
+msgstr "Compte « %s » enregistré."
+
+#: build/admin/accounts.js:245
+msgid "No account here: add one in Flaghoist Log, or change the filters."
+msgstr "Aucun compte ici : ajoutez-en un dans Flaghoist Log, ou modifiez les filtres."
+
+#: build/admin/accounts.js:245
+msgid "Search accounts"
+msgstr "Rechercher des comptes"
+
+#: build/admin/accounts.js:245
+msgid "How each of your accounts is reached. Automated: Outbound sends through the network’s API, with the connection details below. Manual: you get an e-mail with the text when it is due, post it yourself, then mark it as posted. A retired account is never offered in the composer."
+msgstr "Comment chacun de vos comptes est joint. Automatisée : Outbound envoie via l’API du réseau, avec les informations de connexion ci-dessous. Manuelle : à l’échéance, vous recevez un e-mail avec le texte, vous le publiez vous-même, puis vous marquez la variante comme publiée. Un compte hors service n’est jamais proposé dans l’écran de rédaction."
+
+#: build/admin/accounts.js:245
+msgid "No network yet: add one in Flaghoist Log."
+msgstr "Aucun réseau pour l’instant : ajoutez-en un dans Flaghoist Log."
+
+#: build/admin/accounts.js:245
+msgid "Search networks"
+msgstr "Rechercher des réseaux"
+
+#: build/admin/accounts.js:245
+msgid "What each network accepts. Networks are added and named in Flaghoist Log, which also sets their protocol."
+msgstr "Ce que chaque réseau accepte. Les réseaux sont ajoutés et nommés dans Flaghoist Log, qui définit aussi leur protocole."
+
+#: build/admin/accounts.js:245
+msgid "Add networks and accounts in Flaghoist Log"
+msgstr "Ajouter des réseaux et des comptes dans Flaghoist Log"
+
+#: build/admin/accounts.js:245 build/admin/contacts.js:259
+msgid "Networks"
+msgstr "Réseaux"
+
+#: build/admin/accounts.js:245
+msgid "No"
+msgstr "Non"
+
+#: build/admin/accounts.js:245
+msgid "Yes"
+msgstr "Oui"
+
+#: build/admin/accounts.js:245
+msgid "Protocol"
+msgstr "Protocole"
+
+#. translators: %s: account name.
+#: build/admin/accounts.js:244
+msgid "Test the connection of “%s”? The test makes one harmless request (one login for Bluesky) and never posts anything."
+msgstr "Tester la connexion de « %s » ? Le test effectue une seule requête sans effet (une connexion pour Bluesky) et ne publie jamais rien."
+
+#: build/admin/accounts.js:243 build/admin/accounts.js:244
+msgid "Test connection"
+msgstr "Tester la connexion"
+
+#: build/admin/accounts.js:243 build/admin/accounts.js:245
+#: build/admin/contacts.js:260 build/admin/variants.js:229
+#: build/admin/walls.js:240
+msgid "Edit"
+msgstr "Modifier"
+
+#: build/admin/accounts.js:243
+msgid "In use"
+msgstr "Utilisé"
+
+#: build/admin/accounts.js:243 build/admin/accounts.js:245
+#: build/admin/composer.js:275
+msgid "None"
+msgstr "Aucun"
+
+#: build/admin/accounts.js:243
+msgid "Not tested yet"
+msgstr "Pas encore testé"
+
+#: build/admin/accounts.js:243
+msgid "Details missing"
+msgstr "Informations manquantes"
+
+#: build/admin/accounts.js:243
+msgid "Service not reached at the last test"
+msgstr "Service injoignable lors du dernier test"
+
+#: build/admin/accounts.js:243
+msgid "Refused by the service: check the details"
+msgstr "Refusé par le service : vérifiez les informations"
+
+#. translators: 1: the state (Connected on …), 2: the date the token expires.
+#: build/admin/accounts.js:243
+msgid "%1$s; reconnect by %2$s"
+msgstr "%1$s ; à reconnecter avant le %2$s"
+
+#: build/admin/accounts.js:242
+msgid "Connected"
+msgstr "Connecté"
+
+#. translators: %s: a date.
+#: build/admin/accounts.js:242
+msgid "Connected on %s"
+msgstr "Connecté le %s"
+
+#. translators: %s: the missing fields (labels, comma separated).
+#: build/admin/accounts.js:241
+msgid "Missing: %s"
+msgstr "Manquant : %s"
+
+#: build/admin/accounts.js:240
+msgid "Automated, but its network has no protocol"
+msgstr "Automatisée, mais son réseau n’a pas de protocole"
+
+#: build/admin/accounts.js:240
+msgid "Posted by hand"
+msgstr "Publication manuelle"
+
+#: build/admin/accounts.js:240 build/admin/accounts.js:243
+msgid "Retired"
+msgstr "Hors service"
+
+#: build/admin/accounts.js:240
+msgid "State"
+msgstr "État"
+
+#: build/admin/accounts.js:240
+msgid "Manual"
+msgstr "Manuelle"
+
+#: build/admin/accounts.js:240
+msgid "Automated"
+msgstr "Automatisée"
+
+#: build/admin/accounts.js:240
+msgid "Connection"
+msgstr "Connexion"
+
+#: build/admin/accounts.js:240 build/admin/calendar.js:12
+#: build/admin/composer.js:244 build/admin/variants.js:226
+msgid "No project"
+msgstr "Aucun projet"
+
+#: build/admin/accounts.js:240 build/admin/composer.js:275
+#: build/admin/variants.js:228
+msgid "Project"
+msgstr "Projet"
+
+#: build/admin/accounts.js:240 build/admin/accounts.js:245
+#: build/admin/contacts.js:238 build/admin/variants.js:228
+msgid "Network"
+msgstr "Réseau"
+
+#: build/admin/accounts.js:240 build/admin/variants.js:227
+#: build/admin/walls.js:241
+msgid "Account"
+msgstr "Compte"
+
+#. translators: %s: network name.
+#: build/admin/accounts.js:240
+msgid "Publishing on %s"
+msgstr "Publication sur le réseau %s"
+
+#: build/admin/accounts.js:239
+msgid "On: an @handle typed in a post for this network is recognised, and filed in your contacts when it is new. Off: this network has no mentions."
+msgstr "Activé : un @identifiant saisi dans une publication pour ce réseau est reconnu et classé dans vos contacts s’il est nouveau. Désactivé : ce réseau n’a pas de mentions."
+
+#: build/admin/accounts.js:239 build/admin/accounts.js:245
+msgid "Takes @mentions"
+msgstr "Accepte les @mentions"
+
+#: build/admin/accounts.js:239
+msgid "Width x height in pixels, shown as a hint in the composer. Empty: none."
+msgstr "Largeur x hauteur en pixels, affichée comme indication dans l’écran de rédaction. Vide : aucune."
+
+#: build/admin/accounts.js:239 build/admin/accounts.js:245
+msgid "Suggested picture size"
+msgstr "Taille d’image suggérée"
+
+#: build/admin/accounts.js:239
+msgid "How long a post may be on this network (an account can have its own). 0: no limit."
+msgstr "Longueur maximale d’une publication sur ce réseau (un compte peut avoir la sienne). 0 : aucune limite."
+
+#: build/admin/accounts.js:239 build/admin/accounts.js:240
+msgid "Save"
+msgstr "Enregistrer"
+
+#. translators: 1: network name, 2: protocol name.
+#: build/admin/accounts.js:239
+msgid "Network: %1$s. Protocol: %2$s."
+msgstr "Réseau : %1$s. Protocole : %2$s."
+
+#. translators: %s: account name.
+#: build/admin/accounts.js:238
+msgid "Publishing to %s"
+msgstr "Publication vers %s"
+
+#: build/admin/accounts.js:237
+msgid "Only for tokens that expire (LinkedIn, about 60 days): the list then says when to reconnect. Empty otherwise."
+msgstr "Uniquement pour les jetons qui expirent (LinkedIn, environ 60 jours) : la liste indique alors quand se reconnecter. Vide sinon."
+
+#: build/admin/accounts.js:237
+msgid "Token expires"
+msgstr "Expiration du jeton"
+
+#: build/admin/accounts.js:237
+msgid "Wins over the network’s limit (it has none). 0: no limit."
+msgstr "Prime sur la limite du réseau (il n’en a pas). 0 : aucune limite."
+
+#. translators: %d: the network's character limit.
+#: build/admin/accounts.js:237
+msgid "Wins over the network’s limit (%d), for a server with its own. 0: the network’s."
+msgstr "Prime sur la limite du réseau (%d), pour un serveur qui a la sienne. 0 : celle du réseau."
+
+#: build/admin/accounts.js:236 build/admin/accounts.js:239
+#: build/admin/accounts.js:243 build/admin/accounts.js:245
+msgid "Character limit"
+msgstr "Limite de caractères"
+
+#: build/admin/accounts.js:236
+msgid "This account’s network has no protocol Outbound can publish with: it can only be posted to by hand. A protocol is set in Flaghoist Log’s Networks."
+msgstr "Le réseau de ce compte n’a aucun protocole avec lequel Outbound peut publier : sur ce compte, la publication ne peut se faire que manuellement. Un protocole se définit dans l’écran Réseaux de Flaghoist Log."
+
+#: build/admin/accounts.js:236
+msgid "Manual: a reminder e-mail, then you post it by hand"
+msgstr "Manuelle : un rappel par e-mail, puis vous publiez vous-même"
+
+#: build/admin/accounts.js:236
+msgid "Automated: Outbound sends it"
+msgstr "Automatisée : Outbound l’envoie"
+
+#: build/admin/accounts.js:236
+msgid "Connection type"
+msgstr "Type de connexion"
+
+#. translators: %s: a connection field (Server address, Access token…).
+#: build/admin/accounts.js:236
+msgid "Forget the saved %s"
+msgstr "Oublier la valeur enregistrée (%s)"
+
+#: build/admin/accounts.js:235
+msgid "Not saved (optional)."
+msgstr "Non enregistré (facultatif)."
+
+#: build/admin/accounts.js:235
+msgid "Saved. Leave empty to keep it, or type a new value to replace it."
+msgstr "Enregistré. Laissez vide pour le conserver, ou saisissez une nouvelle valeur pour le remplacer."
+
+#: build/admin/accounts.js:235
+msgid "Not saved."
+msgstr "Non enregistré."
+
+#: build/admin/accounts.js:235
+msgid "Kept by Flaghoist Log, encrypted in this site’s database, and also used there to read posts. Saved values are never shown again, here or anywhere else. If the site’s security keys and salts change, enter them again."
+msgstr "Conservées par Flaghoist Log, chiffrées dans la base de données de ce site, et utilisées aussi par Flaghoist Log pour lire les publications. Les valeurs enregistrées ne sont plus jamais affichées, ni ici ni ailleurs. Si les clés de sécurité et salages du site changent, saisissez-les à nouveau."
+
+#: build/admin/accounts.js:235
+msgid "Connection details"
+msgstr "Informations de connexion"
+
+#: build/admin/accounts.js:235
+msgid "Made on that site, in Users, Profile, Application passwords. Never the user’s real password."
+msgstr "Créé sur ce site, dans Comptes, Profil, Mots de passe d’application. Jamais le vrai mot de passe du compte."
+
+#: build/admin/accounts.js:235 build/admin/walls.js:239
+msgid "Application password"
+msgstr "Mot de passe d’application"
+
+#: build/admin/accounts.js:235
+msgid "The user who publishes on that site."
+msgstr "Le compte qui publie sur ce site."
+
+#: build/admin/accounts.js:235 build/admin/walls.js:239
+msgid "User name"
+msgstr "Identifiant"
+
+#: build/admin/accounts.js:235
+msgid "The address of the WordPress site that receives the posts."
+msgstr "L’adresse du site WordPress qui reçoit les publications."
+
+#: build/admin/accounts.js:235
+msgid "Site address"
+msgstr "Adresse du site"
+
+#: build/admin/accounts.js:235
+msgid "The Page’s numeric id."
+msgstr "L’ID numérique de la page."
+
+#: build/admin/accounts.js:235
+msgid "Page id"
+msgstr "ID de la page"
+
+#: build/admin/accounts.js:235
+msgid "A long-lived token of the Page itself, not your personal token: the Page posts with its own token. It needs a Meta developer app."
+msgstr "Un jeton de longue durée de la page elle-même, pas votre jeton personnel : la page publie avec son propre jeton. Il nécessite une application de développement Meta."
+
+#: build/admin/accounts.js:235
+msgid "Who posts: urn:li:person:… for a profile, urn:li:organization:… for a company page. LinkedIn needs it: it cannot be read from the token."
+msgstr "Qui publie : urn:li:person:… pour un profil, urn:li:organization:… pour une page d’entreprise. LinkedIn en a besoin : il ne peut pas être lu depuis le jeton."
+
+#: build/admin/accounts.js:235
+msgid "Author"
+msgstr "Auteur ou autrice"
+
+#: build/admin/accounts.js:235
+msgid "An OAuth2 token from your own LinkedIn developer app, with the w_member_social scope. LinkedIn only registers apps for a public https address, so get it on the site itself, at its public address. It expires after about 60 days: fill in “Token expires” to see when."
+msgstr "Un jeton OAuth2 de votre propre application de développement LinkedIn, avec la portée w_member_social. LinkedIn n’enregistre que des applications ayant une adresse https publique : obtenez-le donc sur le site lui-même, à son adresse publique. Il expire au bout d’environ 60 jours : remplissez « Expiration du jeton » pour savoir quand."
+
+#: build/admin/accounts.js:235
+msgid "Empty for an ordinary Bluesky account (https://bsky.social is used). For an account at another AT Protocol provider: its API address, from its documentation. Never https://bsky.app, which is Bluesky’s website, not an API server."
+msgstr "Vide pour un compte Bluesky ordinaire (https://bsky.social est utilisé). Pour un compte chez un autre fournisseur AT Protocol : son adresse d’API, indiquée dans sa documentation. Jamais https://bsky.app, qui est le site web de Bluesky, pas un serveur d’API."
+
+#: build/admin/accounts.js:235
+msgid "Provider address (PDS)"
+msgstr "Adresse du fournisseur (PDS)"
+
+#: build/admin/accounts.js:235
+msgid "Made in the account’s Settings, Privacy and security, App passwords (or the same screen at another provider). Never the account’s real password."
+msgstr "Créé dans les réglages du compte : Réglages, Confidentialité et sécurité, Mots de passe d’application (ou le même écran chez un autre fournisseur). Jamais le vrai mot de passe du compte."
+
+#: build/admin/accounts.js:235
+msgid "App password"
+msgstr "Mot de passe d’application"
+
+#: build/admin/accounts.js:235
+msgid "What comes after the @ when someone mentions the account, for example name.bsky.social or your own domain. Never a profile address."
+msgstr "Ce qui suit le @ quand quelqu’un mentionne le compte, par exemple name.bsky.social ou votre propre domaine. Jamais une adresse de profil."
+
+#: build/admin/accounts.js:235 build/admin/contacts.js:238
+msgid "Handle"
+msgstr "Identifiant"
+
+#: build/admin/accounts.js:235
+msgid "An access token from that server, never your password. On Mastodon: Preferences, Development, New application, with the scopes read:accounts, write:statuses and write:media."
+msgstr "Un jeton d’accès de ce serveur, jamais votre mot de passe. Sur Mastodon : Préférences, Développement, Nouvelle application, avec les portées read:accounts, write:statuses et write:media."
+
+#: build/admin/accounts.js:235
+msgid "Access token"
+msgstr "Jeton d’accès"
+
+#: build/admin/accounts.js:235
+msgid "The address of your server, the site you log in to. Any server with the Mastodon-compatible API works: Mastodon, Friendica, Akkoma, GoToSocial… Not your profile page."
+msgstr "L’adresse de votre serveur, le site sur lequel vous vous connectez. Tout serveur doté de l’API compatible Mastodon fonctionne : Mastodon, Friendica, Akkoma, GoToSocial… Pas votre page de profil."
+
+#: build/admin/accounts.js:235
+msgid "Server address"
+msgstr "Adresse du serveur"
+
+#: build/admin/accounts.js:235
+msgid "None: posted by hand"
+msgstr "Aucun : publication manuelle"
+
+#: build/admin/accounts.js:235
+msgid "WordPress site"
+msgstr "Site WordPress"
+
+#: build/admin/accounts.js:235
+msgid "Facebook Pages"
+msgstr "Pages Facebook"
+
+#: build/admin/accounts.js:235
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: build/admin/accounts.js:235
+msgid "AT Protocol (Bluesky)"
+msgstr "AT Protocol (Bluesky)"
+
+#: build/admin/accounts.js:235
+msgid "Fediverse (Mastodon-compatible API)"
+msgstr "Fediverse (API compatible Mastodon)"
+
+#. translators: %d: Number of fields that need attention
+#. translators: %s: Field label.
+#: build/admin/accounts.js:235 build/admin/accounts.js:239
+#: build/admin/accounts.js:240 build/admin/composer.js:251
+#: build/admin/composer.js:275 build/admin/contacts.js:235
+#: build/admin/contacts.js:258 build/admin/variants.js:226
+#: build/admin/walls.js:235 build/admin/walls.js:239
+msgid "Cancel"
+msgstr "Annuler"
+
+#: includes/class-walls.php:1099
+msgid "no explanation."
+msgstr "aucune explication."
+
+#. translators: 1: host name, 2: HTTP status code, 3: the site's own message.
+#: includes/class-walls.php:1096
+msgid "%1$s answered %2$d: %3$s"
+msgstr "%1$s a répondu %2$d : %3$s"
+
+#. translators: %s: host name.
+#: includes/class-walls.php:1090
+msgid "%s has no Flaghoist Log 0.2.0 or later at this address."
+msgstr "%s n’a pas Flaghoist Log 0.2.0 ou une version ultérieure à cette adresse."
+
+#. translators: %s: host name.
+#: includes/class-walls.php:1084
+msgid "On %s, this user may not add log posts: use a user with the Author role there."
+msgstr "Sur %s, ce compte ne peut pas ajouter de publications du journal : utilisez-y un compte ayant le rôle Auteur."
+
+#. translators: %s: host name.
+#: includes/class-walls.php:1078
+msgid "%s refused the user name or application password."
+msgstr "%s a refusé l’identifiant ou le mot de passe d’application."
+
+#: includes/class-walls.php:1073
+msgid "another address"
+msgstr "une autre adresse"
+
+#. translators: 1: host name, 2: the address it redirects to.
+#: includes/class-walls.php:1071
+msgid "%1$s redirects to %2$s: change the timeline’s address to the site’s own address (https, with or without www)."
+msgstr "%1$s redirige vers %2$s : remplacez l’adresse de la chronologie par l’adresse propre du site (en https, avec ou sans www)."
+
+#. translators: 1: host name, 2: error message.
+#: includes/class-walls.php:1049
+msgid "%1$s could not be reached: %2$s"
+msgstr "%1$s est injoignable : %2$s"
+
+#: includes/class-walls.php:1025
+msgid "The timeline’s address must start with https://: the application password is only ever sent over https."
+msgstr "L’adresse de la chronologie doit commencer par https:// : le mot de passe d’application n’est jamais envoyé autrement qu’en https."
+
+#: includes/class-walls.php:961
+msgid "The other site’s Flaghoist Log does not speak the same language as this one: update both."
+msgstr "Le Flaghoist Log de l’autre site ne parle pas la même langue que celui-ci : mettez les deux à jour."
+
+#: includes/class-walls.php:935
+msgid "The other timeline did not say which picture it made."
+msgstr "L’autre chronologie n’a pas indiqué quelle image elle a créée."
+
+#. translators: %d: attachment id.
+#: includes/class-walls.php:907
+msgid "The file of picture %d could not be read."
+msgstr "Le fichier de l’image %d n’a pas pu être lu."
+
+#. translators: %d: attachment id.
+#: includes/class-walls.php:896
+msgid "The file of picture %d is missing on this site."
+msgstr "Le fichier de l’image %d est absent de ce site."
+
+#: includes/class-walls.php:828
+msgid "This post has no platform id or address, so another timeline could not tell it from a copy."
+msgstr "Cette publication n’a ni ID de plateforme ni adresse : une autre chronologie ne pourrait donc pas la distinguer d’une copie."
+
+#: includes/class-walls.php:570
+msgid "The other timeline answered without an entry id."
+msgstr "L’autre chronologie a répondu sans ID d’entrée."
+
+#: includes/class-walls.php:531
+msgid "The account has no handle: the other timeline finds its account by network and handle."
+msgstr "Le compte n’a pas d’identifiant : l’autre chronologie trouve son compte par réseau et identifiant."
+
+#: includes/class-walls.php:527 includes/class-walls.php:954
+msgid "No application password is saved for this timeline."
+msgstr "Aucun mot de passe d’application n’est enregistré pour cette chronologie."
+
+#: includes/class-walls.php:209
+msgid "The timeline was saved, but not its application password. Please try again."
+msgstr "La chronologie a été enregistrée, mais pas son mot de passe d’application. Veuillez réessayer."
+
+#: includes/class-walls.php:183
+msgid "A timeline needs a name, an address and a user name."
+msgstr "Une chronologie doit avoir un nom, une adresse et un identifiant."
+
+#: includes/class-walls.php:163
+msgid "The address must be the https address of the other site, for example https://example.com or https://example.com/social."
+msgstr "L’adresse doit être l’adresse https de l’autre site, par exemple https://example.com ou https://example.com/social."
+
+#: includes/class-validator.php:124
+msgid "The platform refused this account's credentials at the last test. Enter them again and test the connection."
+msgstr "La plateforme a refusé les informations de connexion de ce compte lors du dernier test. Saisissez-les à nouveau et testez la connexion."
+
+#: includes/class-validator.php:119
+msgid "its connection details"
+msgstr "ses informations de connexion"
+
+#. translators: %s: list of missing fields, separated by commas.
+#: includes/class-validator.php:118
+msgid "This account is missing what it needs to send: %s."
+msgstr "Il manque à ce compte ce dont il a besoin pour envoyer : %s."
+
+#: includes/class-validator.php:111
+msgid "This account is set to be sent automatically, but its network has no publisher. Set its protocol in Flaghoist Log, or make the account manual."
+msgstr "Ce compte est réglé pour un envoi automatique, mais son réseau n’a pas d’outil de publication. Définissez son protocole dans Flaghoist Log, ou passez le compte en manuel."
+
+#. translators: 1: number of characters, 2: the account's limit.
+#: includes/class-validator.php:76
+msgid "The text is %1$d characters long, over this account's limit of %2$d."
+msgstr "Le texte fait %1$d caractères, au-delà de la limite de ce compte (%2$d)."
+
+#: includes/class-validator.php:66
+msgid "This post needs a valid video address."
+msgstr "Cette publication nécessite une adresse de vidéo valide."
+
+#. translators: 1: list of contact names, separated by commas, 2: network name.
+#: includes/class-validator.php:55
+msgid "These mentions no longer have a handle on %2$s: %1$s."
+msgstr "Ces mentions n’ont plus d’identifiant sur %2$s : %1$s."
+
+#: includes/class-validator.php:45
+msgid "Its network no longer exists."
+msgstr "Son réseau n’existe plus."
+
+#: includes/class-validator.php:41
+msgid "Its account is retired."
+msgstr "Son compte est hors service."
+
+#: includes/class-updater.php:422
+msgid "The update package does not have the expected folder. Update stopped."
+msgstr "Le paquet de mise à jour ne contient pas le dossier attendu. Mise à jour interrompue."
+
+#: includes/class-updater.php:419
+msgid "The update package does not match its published checksum. Update stopped."
+msgstr "Le paquet de mise à jour ne correspond pas à sa somme de contrôle publiée. Mise à jour interrompue."
+
+#: includes/class-updater.php:294
+msgid "The update package could not be downloaded from GitHub."
+msgstr "Le paquet de mise à jour n’a pas pu être téléchargé depuis GitHub."
+
+#: includes/class-updater.php:286
+msgid "This update package is not the latest release of the plugin. Check for updates again."
+msgstr "Ce paquet de mise à jour n’est pas la dernière version publiée de l’extension. Vérifiez à nouveau les mises à jour."
+
+#: includes/class-updater.php:278
+msgid "This update package belongs to another plugin. Update stopped."
+msgstr "Ce paquet de mise à jour appartient à une autre extension. Mise à jour interrompue."
+
+#. translators: %d: number of posts.
+#: includes/class-statuses.php:109
+msgid "This account still has %d post waiting to go out in Flaghoist Outbound. Send it, or move it back to draft, first."
+msgid_plural "This account still has %d posts waiting to go out in Flaghoist Outbound. Send them, or move them back to draft, first."
+msgstr[0] "Ce compte a encore %d publication en attente d’envoi dans Flaghoist Outbound. Envoyez-la ou remettez-la d’abord en brouillon."
+msgstr[1] "Ce compte a encore %d publications en attente d’envoi dans Flaghoist Outbound. Envoyez-les ou remettez-les d’abord en brouillon."
+
+#: includes/class-statuses.php:49
+msgid "Sent (private on the timeline)"
+msgstr "Envoyée (privée sur la chronologie)"
+
+#: includes/class-statuses.php:48
+msgid "Sent"
+msgstr "Envoyée"
+
+#: includes/class-statuses.php:47
+msgid "Failed"
+msgstr "En échec"
+
+#: includes/class-statuses.php:46
+msgid "Ready to post by hand"
+msgstr "À publier manuellement"
+
+#: includes/class-statuses.php:45
+msgid "Needs review"
+msgstr "À vérifier"
+
+#: includes/class-statuses.php:44
+msgid "Sending"
+msgstr "Envoi en cours"
+
+#: includes/class-statuses.php:43
+msgid "Scheduled"
+msgstr "Planifiée"
+
+#: includes/class-statuses.php:42
+msgid "Draft"
+msgstr "Brouillon"
+
+#. translators: %s: the error.
+#: includes/class-sender.php:368
+msgid "The post went out, but its first comment did not: %s Post it by hand if you still want it."
+msgstr "La publication est partie, mais pas son premier commentaire : %s Publiez-le manuellement si vous le voulez toujours."
+
+#: includes/class-sender.php:365
+msgid "A first comment was not posted"
+msgstr "Un premier commentaire n’a pas été publié"
+
+#. translators: %s: network name.
+#: includes/class-sender.php:147
+msgid "Post on %s"
+msgstr "Publication sur %s"
+
+#. translators: 1: the post's address on the platform, 2: the error.
+#: includes/class-sender.php:94
+msgid "The post went out (%1$s), but saving it here failed: %2$s"
+msgstr "La publication est partie (%1$s), mais son enregistrement ici a échoué : %2$s"
+
+#. translators: %s: network name.
+#: includes/class-sender.php:60
+msgid "The network %s has no publisher. Set its protocol in Flaghoist Log, or make the account manual."
+msgstr "Le réseau %s n’a pas d’outil de publication. Définissez son protocole dans Flaghoist Log, ou passez le compte en manuel."
+
+#: includes/class-sender.php:52
+msgid "Its account (or its network) no longer exists."
+msgstr "Son compte (ou son réseau) n’existe plus."
+
+#: includes/class-scheduler.php:619
+msgid "This variant changed meanwhile. Reload it and try again."
+msgstr "Cette variante a été modifiée entre-temps. Rechargez-la et réessayez."
+
+#: includes/class-scheduler.php:590
+msgid "The variant could not be saved."
+msgstr "La variante n’a pas pu être enregistrée."
+
+#. translators: 1: site name, 2: subject.
+#: includes/class-scheduler.php:531
+msgid "[%1$s] %2$s"
+msgstr "[%1$s] %2$s"
+
+#. translators: %s: web address.
+#: includes/class-scheduler.php:523
+msgid "Open it: %s"
+msgstr "Ouvrez-la : %s"
+
+#. translators: %s: the post's title.
+#: includes/class-scheduler.php:517
+msgid "Post: %s"
+msgstr "Publication : %s"
+
+#: includes/class-scheduler.php:492
+msgid "A post needs review"
+msgstr "Une publication est à vérifier"
+
+#: includes/class-scheduler.php:462
+msgid "The send was interrupted before it finished, so the post may or may not be live. It was not tried again, so it is never posted twice: check the network, then mark it as posted or schedule it again."
+msgstr "L’envoi a été interrompu avant la fin : la publication est peut-être en ligne, peut-être pas. Elle n’a pas été retentée, pour ne jamais être publiée deux fois : vérifiez sur le réseau, puis marquez-la comme publiée ou planifiez-la à nouveau."
+
+#. translators: 1: number of tries, 2: the last error.
+#: includes/class-scheduler.php:412
+msgid "The platform refused it %1$d times; it will not be tried again by itself. Last answer: %2$s"
+msgstr "La plateforme l’a refusée %1$d fois ; elle ne sera plus retentée automatiquement. Dernière réponse : %2$s"
+
+#: includes/class-scheduler.php:409
+msgid "A post failed"
+msgstr "Une publication a échoué"
+
+#. translators: %s: the error.
+#: includes/class-scheduler.php:379
+msgid "The send did not finish cleanly (%s), so the post may or may not be live. It was not tried again, so it is never posted twice: check the network, then mark it as posted or schedule it again."
+msgstr "L’envoi ne s’est pas terminé correctement (%s) : la publication est peut-être en ligne, peut-être pas. Elle n’a pas été retentée, pour ne jamais être publiée deux fois : vérifiez sur le réseau, puis marquez-la comme publiée ou planifiez-la à nouveau."
+
+#: includes/class-scheduler.php:238 includes/class-scheduler.php:618
+msgid "This variant is in the trash."
+msgstr "Cette variante est dans la corbeille."
+
+#: includes/class-scheduler.php:235 includes/class-scheduler.php:616
+#: includes/class-variants.php:144
+msgid "This variant is being sent right now."
+msgstr "Cette variante est en cours d’envoi."
+
+#: includes/class-scheduler.php:216
+msgid "Only a variant that needs review or failed can be tried again."
+msgstr "Seule une variante à vérifier ou en échec peut être retentée."
+
+#: includes/class-scheduler.php:142
+msgid "That date is not one the queue understands."
+msgstr "Cette date n’est pas comprise par la file d’attente."
+
+#: includes/class-scheduler.php:135
+msgid "Its account is retired: nothing more goes to it."
+msgstr "Son compte est hors service : plus rien ne lui est envoyé."
+
+#: includes/class-scheduler.php:132 includes/class-validator.php:38
+msgid "Its account no longer exists."
+msgstr "Son compte n’existe plus."
+
+#: includes/class-scheduler.php:75
+msgid "Every 5 minutes (Flaghoist Outbound)"
+msgstr "Toutes les 5 minutes (Flaghoist Outbound)"
+
+#: includes/class-rest.php:145
+msgid "The plugin is not active for the whole network."
+msgstr "L’extension n’est pas activée sur tout le réseau."
+
+#: includes/class-rest-walls.php:294 includes/class-walls.php:145
+#: includes/class-walls.php:950
+msgid "That timeline no longer exists."
+msgstr "Cette chronologie n’existe plus."
+
+#. translators: %d: number of days.
+#: includes/class-rest-variants.php:517
+msgid "The calendar shows at most %d days at once."
+msgstr "Le calendrier affiche au maximum %d jours à la fois."
+
+#: includes/class-rest-variants.php:510
+msgid "The calendar asked for a range that ends before it starts."
+msgstr "Le calendrier a demandé une période qui se termine avant de commencer."
+
+#: includes/class-rest-variants.php:480
+msgid "This cannot be done to the variant in its present state. Reload the list: it may have changed."
+msgstr "Cette action est impossible sur la variante dans son état actuel. Rechargez la liste : elle a peut-être changé."
+
+#: includes/class-rest-variants.php:444
+msgid "The variant could not be deleted."
+msgstr "La variante n’a pas pu être supprimée."
+
+#: includes/class-rest-variants.php:432
+msgid "This variant was sent: it is a record on the timeline now. Delete it from the timeline if you must."
+msgstr "Cette variante a été envoyée : c’est désormais un enregistrement de la chronologie. Supprimez-la de la chronologie si nécessaire."
+
+#: includes/class-rest-variants.php:431
+msgid "This variant is being sent right now: it cannot be deleted."
+msgstr "Cette variante est en cours d’envoi : elle ne peut pas être supprimée."
+
+#. translators: %s: an account (network and name).
+#. translators: %s: account name.
+#: includes/class-rest-variants.php:359 build/admin/variants.js:228
+msgid "%s (retired)"
+msgstr "%s (hors service)"
+
+#: includes/class-rest-composer.php:917 includes/class-variants.php:100
+msgid "That account (or its network) no longer exists."
+msgstr "Ce compte (ou son réseau) n’existe plus."
+
+#: includes/class-rest-composer.php:876
+msgid "That is not a web address."
+msgstr "Ce n’est pas une adresse web."
+
+#: includes/class-rest-composer.php:763
+msgid "This account is retired: the variant was saved as a draft."
+msgstr "Ce compte est hors service : la variante a été enregistrée comme brouillon."
+
+#: includes/class-rest-composer.php:726
+msgid "That date cannot be read. Choose a date and a time."
+msgstr "Cette date est illisible. Choisissez une date et une heure."
+
+#: includes/class-rest-composer.php:705 includes/class-scheduler.php:232
+#: includes/class-scheduler.php:617 includes/class-variants.php:140
+msgid "This variant was sent: it can no longer change here."
+msgstr "Cette variante a été envoyée : elle ne peut plus être modifiée ici."
+
+#: includes/class-rest-composer.php:597 includes/class-rest-composer.php:908
+msgid "Choose the language of the translation."
+msgstr "Choisissez la langue de la traduction."
+
+#: includes/class-rest-composer.php:567
+msgid "None of those accounts can be added: each already has a variant of this broadcast, or is retired."
+msgstr "Aucun de ces comptes ne peut être ajouté : chacun a déjà une variante de cette diffusion ou est hors service."
+
+#: includes/class-rest-composer.php:467 includes/class-rest-composer.php:654
+msgid "No variant could be made."
+msgstr "Aucune variante n’a pu être créée."
+
+#: includes/class-rest-composer.php:431
+msgid "Tick at least one account (retired accounts cannot be sent to)."
+msgstr "Cochez au moins un compte (impossible d’envoyer à un compte hors service)."
+
+#: includes/class-rest-composer.php:427 includes/class-rest-composer.php:507
+msgid "Write some text first."
+msgstr "Écrivez d’abord du texte."
+
+#: includes/class-rest-accounts.php:312
+msgid "The service could not be reached. Check the server address, or try again later."
+msgstr "Le service est injoignable. Vérifiez l’adresse du serveur ou réessayez plus tard."
+
+#: includes/class-rest-accounts.php:311
+msgid "Some connection details are missing."
+msgstr "Des informations de connexion manquent."
+
+#: includes/class-rest-accounts.php:310
+msgid "The service refused these details. Check them, save, and test again."
+msgstr "Le service a refusé ces informations. Vérifiez-les, enregistrez et testez à nouveau."
+
+#: includes/class-rest-accounts.php:309
+msgid "Connected: the details work."
+msgstr "Connecté : les informations fonctionnent."
+
+#: includes/class-rest-accounts.php:286
+msgid "The test stopped unexpectedly. Flaghoist Log’s debug log has a line about it when debugging is on."
+msgstr "Le test s’est arrêté de façon inattendue. Le journal de débogage de Flaghoist Log contient une ligne à ce sujet quand le débogage est activé."
+
+#: includes/class-rest-accounts.php:270
+msgid "Just tested: wait a few seconds before testing again."
+msgstr "Testé à l’instant : attendez quelques secondes avant de tester à nouveau."
+
+#: includes/class-rest-accounts.php:262
+msgid "Some connection details are missing: fill them in, then test again."
+msgstr "Des informations de connexion manquent : complétez-les, puis testez à nouveau."
+
+#: includes/class-rest-accounts.php:256
+msgid "This account is posted to by hand: it has no connection to test."
+msgstr "Sur ce compte, la publication se fait manuellement : il n’a aucune connexion à tester."
+
+#: includes/class-rest-accounts.php:253
+msgid "This account’s network has no protocol Outbound can publish with, so there is nothing to test. Set one in Flaghoist Log’s Networks, or post to it by hand."
+msgstr "Le réseau de ce compte n’a aucun protocole avec lequel Outbound peut publier : il n’y a donc rien à tester. Définissez-en un dans l’écran Réseaux de Flaghoist Log, ou publiez-y manuellement."
+
+#: includes/class-rest-accounts.php:250
+msgid "This account is retired: nothing is sent to it, so there is nothing to test."
+msgstr "Ce compte est hors service : rien ne lui est envoyé, il n’y a donc rien à tester."
+
+#: includes/class-rest-accounts.php:176
+msgid "That network no longer exists."
+msgstr "Ce réseau n’existe plus."
+
+#: includes/class-publishers.php:118
+msgid "This account's network has no publisher: its posts are made by hand."
+msgstr "Le réseau de ce compte n’a pas d’outil de publication : ses publications se font manuellement."
+
+#: includes/class-publishers.php:111 includes/class-rest-accounts.php:194
+#: includes/class-rest-accounts.php:247
+msgid "That account no longer exists."
+msgstr "Ce compte n’existe plus."
+
+#: includes/class-publisher.php:376
+msgid "A picture could not be read from the media library."
+msgstr "Une image n’a pas pu être lue depuis la médiathèque."
+
+#. translators: %d: attachment id.
+#: includes/class-publisher.php:351
+msgid "Picture %d is missing from the media library: remove it from the post or upload it again."
+msgstr "L’image %d est absente de la médiathèque : retirez-la de la publication ou téléversez-la à nouveau."
+
+#. translators: %s: platform or site name.
+#: includes/class-publisher.php:329
+msgid "%s accepted the request but did not say where the post is."
+msgstr "%s a accepté la requête, mais n’a pas indiqué où se trouve la publication."
+
+#: includes/class-publisher.php:246
+msgid "The account's server address must be a full https address (https://…)."
+msgstr "L’adresse du serveur du compte doit être une adresse https complète (https://…)."
+
+#. translators: 1: platform or site name, 2: HTTP status code.
+#: includes/class-publisher.php:211
+msgid "%1$s answered with an unexpected error (HTTP %2$d). The address may be wrong, or the server may be having trouble."
+msgstr "%1$s a répondu par une erreur inattendue (HTTP %2$d). L’adresse est peut-être erronée, ou le serveur rencontre un problème."
+
+#. translators: 1: platform or site name, 2: web address.
+#: includes/class-publisher.php:201
+msgid "%1$s redirects to %2$s. Enter that address instead."
+msgstr "%1$s redirige vers %2$s. Saisissez plutôt cette adresse."
+
+#. translators: %s: platform or site name.
+#: includes/class-publisher.php:191
+msgid "%s is limiting requests right now. Wait a few minutes and test again."
+msgstr "%s limite les requêtes en ce moment. Attendez quelques minutes et testez à nouveau."
+
+#. translators: 1: platform or site name, 2: HTTP status code.
+#: includes/class-publisher.php:180
+msgid "%1$s refused these credentials (HTTP %2$d). Enter them again; until a test passes, nothing is sent to this account."
+msgstr "%1$s a refusé ces informations de connexion (HTTP %2$d). Saisissez-les à nouveau ; tant qu’un test n’a pas réussi, rien n’est envoyé à ce compte."
+
+#. translators: 1: platform or site name, 2: the error.
+#: includes/class-publisher.php:165
+msgid "Could not reach %1$s: %2$s"
+msgstr "Impossible de joindre %1$s : %2$s"
+
+#. translators: %s: list of missing fields, separated by commas.
+#: includes/class-publisher.php:145
+msgid "Missing: %s."
+msgstr "Manquant : %s."
+
+#: includes/class-publisher.php:96
+msgid "This kind of account cannot be tested yet."
+msgstr "Ce type de compte ne peut pas encore être testé."
+
+#: includes/class-publisher.php:84
+msgid "This network does not take a first comment."
+msgstr "Ce réseau n’accepte pas de premier commentaire."
+
+#. translators: %s: site name.
+#: includes/class-publisher-wordpress.php:269
+msgid "The picture upload to %s gave an unexpected answer."
+msgstr "Le téléversement d’image vers %s a donné une réponse inattendue."
+
+#: includes/class-publisher-wordpress.php:216
+msgid "This WordPress site account is missing its address, user name or application password."
+msgstr "Il manque à ce compte de site WordPress son adresse, son identifiant ou son mot de passe d’application."
+
+#: includes/class-publisher-wordpress.php:193
+msgid "Connected."
+msgstr "Connecté."
+
+#: includes/class-publisher-wordpress.php:176
+msgid "The site address must be a full https address (https://…)."
+msgstr "L’adresse du site doit être une adresse https complète (https://…)."
+
+#: includes/class-publisher-wordpress.php:168
+msgid "application password"
+msgstr "mot de passe d’application"
+
+#: includes/class-publisher-wordpress.php:167
+msgid "user name"
+msgstr "identifiant"
+
+#: includes/class-publisher-wordpress.php:166
+msgid "site address"
+msgstr "adresse du site"
+
+#: includes/class-publisher-linkedin.php:237
+msgid "LinkedIn's picture upload gave an unexpected answer."
+msgstr "Le téléversement d’image vers LinkedIn a donné une réponse inattendue."
+
+#: includes/class-publisher-linkedin.php:185
+msgid "This LinkedIn account is missing its access token or author URN."
+msgstr "Il manque à ce compte LinkedIn son jeton d’accès ou son URN d’auteur."
+
+#: includes/class-publisher-linkedin.php:129
+msgid "The post's id on LinkedIn is unknown, so no comment can be posted."
+msgstr "L’ID de la publication sur LinkedIn est inconnu : aucun commentaire ne peut donc être publié."
+
+#: includes/class-publisher-fediverse.php:219
+msgid "The Fediverse server's picture upload gave an unexpected answer."
+msgstr "Le téléversement d’image vers le serveur Fediverse a donné une réponse inattendue."
+
+#: includes/class-publisher-fediverse.php:185
+msgid "This Fediverse account is missing its server address or access token."
+msgstr "Il manque à ce compte Fediverse son adresse de serveur ou son jeton d’accès."
+
+#: includes/class-publisher-fediverse.php:160
+msgid "Connected, but the server did not say which account this is."
+msgstr "Connecté, mais le serveur n’a pas indiqué de quel compte il s’agit."
+
+#: includes/class-publisher-fediverse.php:140
+msgid "The server address must be a full https address (https://…)."
+msgstr "L’adresse du serveur doit être une adresse https complète (https://…)."
+
+#: includes/class-publisher-fediverse.php:132
+msgid "access token"
+msgstr "jeton d’accès"
+
+#: includes/class-publisher-fediverse.php:131
+msgid "server address"
+msgstr "adresse du serveur"
+
+#: includes/class-publisher-fediverse.php:102
+msgid "The post's id on its server is unknown, so no reply can be posted."
+msgstr "L’ID de la publication sur son serveur est inconnu : aucune réponse ne peut donc être publiée."
+
+#: includes/class-publisher-facebook.php:319
+msgid "The Facebook picture upload gave an unexpected answer."
+msgstr "Le téléversement d’image vers Facebook a donné une réponse inattendue."
+
+#. translators: 1: HTTP status code, 2: Facebook's own error message.
+#: includes/class-publisher-facebook.php:271
+msgid "Facebook answered with HTTP %1$d: %2$s"
+msgstr "Facebook a répondu avec le code HTTP %1$d : %2$s"
+
+#: includes/class-publisher-facebook.php:225
+msgid "This Facebook account is missing its Page ID or Page access token."
+msgstr "Il manque à ce compte Facebook son ID de page ou son jeton d’accès de page."
+
+#. translators: 1: Page name, 2: Page id.
+#: includes/class-publisher-facebook.php:207
+msgid "Connected as the Page \"%1$s\" (ID %2$s)."
+msgstr "Connecté en tant que page « %1$s » (ID %2$s)."
+
+#. translators: 1: Page name, 2: the Page id the token belongs to, 3: the Page
+#. id of the account.
+#: includes/class-publisher-facebook.php:196
+msgid "This token belongs to the Page \"%1$s\" (ID %2$s), but the account's Page ID is %3$s. Correct the Page ID, or use that Page's own token."
+msgstr "Ce jeton appartient à la page « %1$s » (ID %2$s), mais l’ID de page du compte est %3$s. Corrigez l’ID de la page ou utilisez le jeton propre à cette page."
+
+#: includes/class-publisher-facebook.php:189
+msgid "Connected, but Facebook did not say which Page this is."
+msgstr "Connecté, mais Facebook n’a pas indiqué de quelle page il s’agit."
+
+#. translators: %s: Facebook's own error message.
+#: includes/class-publisher-facebook.php:177
+msgid "Facebook refused the check: %s"
+msgstr "Facebook a refusé la vérification : %s"
+
+#. translators: %s: Facebook's own error message.
+#: includes/class-publisher-facebook.php:168
+msgid "Facebook refused this token (expired or revoked): %s Make a new long-lived Page access token and enter it again."
+msgstr "Facebook a refusé ce jeton (expiré ou révoqué) : %s Créez un nouveau jeton d’accès de page de longue durée et saisissez-le à nouveau."
+
+#: includes/class-publisher-facebook.php:161
+msgid "This is a personal (user) access token, not the Page's own token. Use the token that \"me/accounts\" lists next to the Page."
+msgstr "Ceci est un jeton d’accès personnel (de compte), pas le jeton propre de la page. Utilisez le jeton que « me/accounts » affiche à côté de la page."
+
+#: includes/class-publisher-facebook.php:137 build/admin/accounts.js:235
+msgid "Page access token"
+msgstr "Jeton d’accès de la page"
+
+#: includes/class-publisher-facebook.php:136
+msgid "Page ID"
+msgstr "ID de la page"
+
+#: includes/class-publisher-facebook.php:101
+msgid "The post's id on Facebook is unknown, so no comment can be posted."
+msgstr "L’ID de la publication sur Facebook est inconnu : aucun commentaire ne peut donc être publié."
+
+#: includes/class-publisher-bluesky.php:520
+msgid "The Bluesky picture upload gave an unexpected answer."
+msgstr "Le téléversement d’image vers Bluesky a donné une réponse inattendue."
+
+#. translators: %d: attachment id.
+#: includes/class-publisher-bluesky.php:478
+msgid "Picture %d is too large for Bluesky and could not be made smaller. Use a smaller version."
+msgstr "L’image %d est trop volumineuse pour Bluesky et n’a pas pu être réduite. Utilisez une version plus petite."
+
+#: includes/class-publisher-bluesky.php:408
+msgid "The Bluesky login did not return a session."
+msgstr "La connexion à Bluesky n’a pas renvoyé de session."
+
+#: includes/class-publisher-bluesky.php:384
+msgid "This Bluesky account is missing its identifier or app password."
+msgstr "Il manque à ce compte Bluesky son identifiant ou son mot de passe d’application."
+
+#. translators: %s: the account's handle.
+#. translators: %s: the user's name on that site.
+#: includes/class-publisher-bluesky.php:205
+#: includes/class-publisher-fediverse.php:168
+#: includes/class-publisher-wordpress.php:199
+msgid "Connected as %s."
+msgstr "Connecté en tant que %s."
+
+#: includes/class-publisher-bluesky.php:199
+msgid "Connected, but the handle does not resolve right now."
+msgstr "Connecté, mais l’identifiant ne se résout pas pour l’instant."
+
+#: includes/class-publisher-bluesky.php:193
+msgid "That address answered, but not like an AT Protocol server. Check the PDS address (an API host, not a website)."
+msgstr "Cette adresse a répondu, mais pas comme un serveur AT Protocol. Vérifiez l’adresse du PDS (un hôte d’API, pas un site web)."
+
+#: includes/class-publisher-bluesky.php:171
+#: includes/class-publisher-bluesky.php:388
+msgid "The PDS address must be a full https address (https://…)."
+msgstr "L’adresse du PDS doit être une adresse https complète (https://…)."
+
+#: includes/class-publisher-bluesky.php:163
+msgid "app password"
+msgstr "mot de passe d’application"
+
+#: includes/class-publisher-bluesky.php:162
+msgid "identifier"
+msgstr "identifiant"
+
+#: includes/class-publisher-bluesky.php:129
+msgid "The post's address on Bluesky is unknown, so no reply can be posted."
+msgstr "L’adresse de la publication sur Bluesky est inconnue : aucune réponse ne peut donc être publiée."
+
+#. translators: 1: platform or site name, 2: HTTP status code, 3: the start of
+#. the platform's answer.
+#: includes/class-publish-exception.php:120
+msgid "%1$s answered with HTTP %2$d: %3$s"
+msgstr "%1$s a répondu avec le code HTTP %2$d : %3$s"
+
+#. translators: 1: platform or site name, 2: HTTP status code, 3: web address.
+#: includes/class-publish-exception.php:110
+msgid "%1$s answered with a redirect (HTTP %2$d) to %3$s. Enter that address in the account instead."
+msgstr "%1$s a répondu par une redirection (HTTP %2$d) vers %3$s. Saisissez plutôt cette adresse dans le compte."
+
+#. translators: %d: number of texts.
+#: includes/class-privacy.php:184
+msgid "%d text not sent yet mentioned this person: their name is now written there as plain text."
+msgid_plural "%d texts not sent yet mentioned this person: their name is now written there as plain text."
+msgstr[0] "%d texte pas encore envoyé mentionnait cette personne : son nom y est désormais écrit en texte brut."
+msgstr[1] "%d textes pas encore envoyés mentionnaient cette personne : son nom y est désormais écrit en texte brut."
+
+#: includes/class-privacy.php:152
+msgid "A private list of people this website may mention in its social media posts."
+msgstr "Une liste privée des personnes que ce site peut mentionner dans ses publications sur les réseaux sociaux."
+
+#: includes/class-privacy.php:145 build/admin/contacts.js:239
+#: build/admin/contacts.js:259
+msgid "Handles"
+msgstr "Identifiants"
+
+#: includes/class-privacy.php:141 build/admin/contacts.js:239
+#: build/admin/contacts.js:259
+msgid "Alternative names"
+msgstr "Autres noms"
+
+#: includes/class-privacy.php:137 build/admin/contacts.js:239
+#: build/admin/contacts.js:259 build/admin/walls.js:239
+msgid "Name"
+msgstr "Nom"
+
+#. translators: 1: network name, 2: handle.
+#. translators: 1: network name, 2: account name.
+#. translators: 1: network name, 2: account name (@handle or its label).
+#. translators: 1: account name, 2: what the test found.
+#: includes/class-privacy.php:130 includes/class-rest-composer.php:1248
+#: includes/class-rest-variants.php:351 build/admin/accounts.js:245
+#: build/admin/contacts.js:236
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#: includes/class-privacy.php:75 includes/class-privacy.php:90
+#: includes/class-privacy.php:151
+msgid "Contacts for mentions"
+msgstr "Contacts pour les mentions"
+
+#: includes/class-privacy.php:61
+msgid "When we publish a post, its text and pictures are sent to the social networks and websites we chose for it, and the people we mention there are mentioned by their public handle. When we ask our AI provider to suggest or translate a text, that text is sent to the provider."
+msgstr "Lorsque nous publions un contenu, son texte et ses images sont envoyés aux réseaux sociaux et aux sites choisis pour lui, et les personnes que nous y mentionnons le sont par leur identifiant public. Lorsque nous demandons à notre fournisseur d’IA de suggérer ou de traduire un texte, ce texte lui est envoyé."
+
+#: includes/class-privacy.php:60
+msgid "We keep a private list of people and organizations we may mention in our social media posts: their name, other names they go by, and their public handles and profile addresses on social networks. It is never shown on this website. If you want to be removed from it, contact us: we delete your entry and its handles."
+msgstr "Nous tenons une liste privée des personnes et organisations que nous pouvons mentionner dans nos publications sur les réseaux sociaux : leur nom, les autres noms sous lesquels elles sont connues, ainsi que leurs identifiants publics et adresses de profil sur les réseaux sociaux. Elle n’est jamais affichée sur ce site. Si vous souhaitez ne plus y figurer, contactez-nous : nous supprimons votre entrée et ses identifiants."
+
+#. translators: %s: version number.
+#: includes/class-plugin.php:130
+msgid "Flaghoist Outbound needs Flaghoist Log %s or later, active on this site: what you send is kept on its timeline."
+msgstr "Flaghoist Outbound nécessite Flaghoist Log %s ou une version ultérieure, activé sur ce site : ce que vous envoyez est conservé sur sa chronologie."
+
+#: includes/class-manual.php:246
+msgid "an unknown account"
+msgstr "un compte inconnu"
+
+#: includes/class-manual.php:245
+msgid "an unknown network"
+msgstr "un réseau inconnu"
+
+#. translators: %s: network name.
+#: includes/class-manual.php:225
+msgid "Ready to post by hand on %s"
+msgstr "À publier manuellement sur %s"
+
+#: includes/class-manual.php:219
+msgid "Once it is posted, choose \"Mark as posted\" on the variant and give its address."
+msgstr "Une fois la publication faite, choisissez « Marquer comme publiée » sur la variante et indiquez son adresse."
+
+#. translators: 1: picture number, 2: its alt text.
+#: includes/class-manual.php:213
+msgid "Picture %1$d, alt text: %2$s"
+msgstr "Image %1$d, texte alternatif : %2$s"
+
+#: includes/class-manual.php:202
+msgid "First comment:"
+msgstr "Premier commentaire :"
+
+#. translators: %s: web address.
+#: includes/class-manual.php:194
+msgid "Link: %s"
+msgstr "Lien : %s"
+
+#. translators: %s: web address.
+#: includes/class-manual.php:186
+msgid "Video: %s"
+msgstr "Vidéo : %s"
+
+#. translators: %s: title.
+#: includes/class-manual.php:177
+msgid "Title: %s"
+msgstr "Titre : %s"
+
+#. translators: 1: network name, 2: account name.
+#: includes/class-manual.php:168
+msgid "Ready to post by hand on %1$s, as %2$s. Copy the text below."
+msgstr "À publier manuellement sur %1$s, en tant que %2$s. Copiez le texte ci-dessous."
+
+#. translators: 1: date and time, 2: network name, 3: account name.
+#: includes/class-manual.php:145
+msgid "At %1$s, this is due on %2$s, as %3$s:"
+msgstr "Le %1$s, cette publication est prévue sur %2$s, en tant que %3$s :"
+
+#. translators: %s: network name.
+#: includes/class-manual.php:137
+msgid "Soon: a post to make by hand on %s"
+msgstr "Bientôt : une publication à faire manuellement sur %s"
+
+#: includes/class-manual.php:79
+msgid "Give the address of the post you made, starting with https://."
+msgstr "Indiquez l’adresse de votre publication, en commençant par https://."
+
+#: includes/class-manual.php:73
+msgid "Only a variant ready to post by hand, needing review, or failed can be marked as posted."
+msgstr "Seule une variante à publier manuellement, à vérifier ou en échec peut être marquée comme publiée."
+
+#: includes/class-manual.php:70 includes/class-sender.php:46
+#: includes/class-sender.php:128
+msgid "This variant was already sent."
+msgstr "Cette variante a déjà été envoyée."
+
+#: includes/class-manual.php:67 includes/class-rest-composer.php:1469
+#: includes/class-rest-variants.php:652 includes/class-scheduler.php:213
+#: includes/class-scheduler.php:229 includes/class-scheduler.php:558
+#: includes/class-sender.php:43 includes/class-sender.php:125
+#: includes/class-validator.php:33 includes/class-variants.php:137
+msgid "That variant no longer exists."
+msgstr "Cette variante n’existe plus."
+
+#: includes/class-contacts.php:598
+msgid "Tick at least one handle to move, and leave at least one with this contact."
+msgstr "Cochez au moins un identifiant à déplacer, et laissez-en au moins un à ce contact."
+
+#: includes/class-contacts.php:593 includes/class-rest-contacts.php:649
+msgid "That contact no longer exists."
+msgstr "Ce contact n’existe plus."
+
+#: includes/class-contacts.php:532
+msgid "One of the contacts to merge no longer exists."
+msgstr "L’un des contacts à fusionner n’existe plus."
+
+#: includes/class-contacts.php:528
+msgid "Choose at least two contacts to merge."
+msgstr "Choisissez au moins deux contacts à fusionner."
+
+#: includes/class-contacts.php:99 includes/class-contacts.php:130
+msgid "A contact needs a name."
+msgstr "Un contact doit avoir un nom."
+
+#: includes/class-contacts.php:59
+msgid "Contact"
+msgstr "Contact"
+
+#: includes/class-contacts-transfer.php:296
+msgid "This CSV file has no “name”, “network” and “handle” columns: use a file made by the CSV export as a model."
+msgstr "Ce fichier CSV n’a pas de colonnes « name », « network » et « handle » : prenez pour modèle un fichier créé par l’exportation CSV."
+
+#: includes/class-contacts-transfer.php:285
+msgid "The file could not be read."
+msgstr "Le fichier n’a pas pu être lu."
+
+#: includes/class-contacts-transfer.php:246
+msgid "This contacts export was made by a newer version of Flaghoist Outbound: update the plugin first."
+msgstr "Cette exportation de contacts a été créée par une version plus récente de Flaghoist Outbound : mettez d’abord l’extension à jour."
+
+#: includes/class-contacts-transfer.php:243
+msgid "This JSON file is not a Flaghoist Outbound contacts export."
+msgstr "Ce fichier JSON n’est pas une exportation de contacts de Flaghoist Outbound."
+
+#: includes/class-contacts-transfer.php:225
+msgid "This is not a JSON or CSV file: choose a file made by the export (UTF-8 text)."
+msgstr "Ce n’est pas un fichier JSON ou CSV : choisissez un fichier créé par l’exportation (texte UTF-8)."
+
+#: includes/class-contacts-transfer.php:222
+msgid "The file is empty."
+msgstr "Le fichier est vide."
+
+#: includes/class-contacts-transfer.php:216 build/admin/contacts.js:255
+msgid "This file is too large for a contacts export (more than 20 MB)."
+msgstr "Ce fichier est trop volumineux pour une exportation de contacts (plus de 20 Mo)."
+
+#: includes/class-broadcasts.php:137 includes/class-rest-composer.php:1460
+#: includes/class-variants.php:95
+msgid "That broadcast no longer exists."
+msgstr "Cette diffusion n’existe plus."
+
+#: includes/class-broadcasts.php:84
+msgid "Tag"
+msgstr "Étiquette"
+
+#: includes/class-broadcasts.php:83 build/admin/composer.js:268
+#: build/admin/composer.js:275
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: includes/class-broadcasts.php:60 build/admin/composer.js:275
+msgid "Broadcast"
+msgstr "Diffusion"
+
+#: includes/class-broadcasts.php:59
+msgid "Broadcasts"
+msgstr "Diffusions"
+
+#: includes/class-ai.php:181
+msgid "No AI provider is set up on this site (Settings, Connectors)."
+msgstr "Aucun fournisseur d’IA n’est configuré sur ce site (Réglages, Connecteurs)."
+
+#: includes/class-ai.php:170
+msgid "The AI provider gave no text. Try again later."
+msgstr "Le fournisseur d’IA n’a renvoyé aucun texte. Réessayez plus tard."
+
+#: includes/class-ai.php:162
+msgid "The AI provider did not answer. Try again later."
+msgstr "Le fournisseur d’IA n’a pas répondu. Réessayez plus tard."
+
+#: includes/class-ai.php:145 includes/class-rest-composer.php:903
+msgid "There is no text to work on."
+msgstr "Il n’y a aucun texte à traiter."
+
+#: includes/class-ai.php:133
+msgid "The suggestion mentioned someone the text did not, so it was left out. Try again."
+msgstr "La suggestion mentionnait quelqu’un que le texte ne mentionnait pas : elle a donc été écartée. Réessayez."
+
+#: includes/class-admin.php:316
+msgid "This screen needs JavaScript."
+msgstr "Cet écran nécessite JavaScript."
+
+#: includes/class-admin.php:237
+msgid "Flaghoist Outbound"
+msgstr "Flaghoist Outbound"
+
+#: includes/class-admin.php:177
+msgid "Signal flags on a halyard"
+msgstr "Pavillons de signalisation sur une drisse"
+
+#: includes/class-admin.php:140 includes/class-admin.php:252
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-admin.php:139
+msgid "Other timelines"
+msgstr "Autres chronologies"
+
+#: includes/class-admin.php:138 build/admin/accounts.js:245
+#: build/admin/composer.js:279
+msgid "Accounts"
+msgstr "Comptes"
+
+#: includes/class-admin.php:135
+msgid "Calendar"
+msgstr "Calendrier"
+
+#: includes/class-admin.php:134 build/admin/calendar.js:3
+msgid "List"
+msgstr "Liste"
+
+#: includes/class-admin.php:122
+msgid "Outbound settings"
+msgstr "Réglages Outbound"
+
+#: includes/class-admin.php:121 includes/class-contacts.php:58
+#: build/admin/contacts.js:260
+msgid "Contacts"
+msgstr "Contacts"
+
+#: includes/class-admin.php:120
+msgid "Outbound posts"
+msgstr "Publications Outbound"
+
+#: includes/class-admin.php:119
+msgid "Write"
+msgstr "Rédiger"
+
+#. Author URI of the plugin
+#: flaghoist-outbound.php:11
+msgid "https://patriciabt.com"
+msgstr "https://patriciabt.com"
+
+#. Author of the plugin
+#: flaghoist-outbound.php:10
+msgid "Patricia BT"
+msgstr "Patricia BT"
+
+#. Description of the plugin
+#: flaghoist-outbound.php:5
+msgid "Write once, then publish or schedule to your social networks and sites, with private contacts for mentions. Everything sent goes on Flaghoist Log."
+msgstr "Rédigez une seule fois, puis publiez ou planifiez sur vos réseaux sociaux et vos sites, avec des contacts privés pour les mentions. Tout ce qui est envoyé va sur Flaghoist Log."
+
+#. Plugin URI of the plugin
+#: flaghoist-outbound.php:4
+msgid "https://www.webpresencecare.com/plugins"
+msgstr "https://www.webpresencecare.com/plugins"
+
+#. Plugin Name of the plugin
+#: flaghoist-outbound.php:3
+msgid "Flaghoist Outbound - Social Media Publisher"
+msgstr "Flaghoist Outbound - Outil de publication sur les réseaux sociaux"
