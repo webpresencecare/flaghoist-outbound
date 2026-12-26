@@ -12,7 +12,7 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 
 import {
 	API,
@@ -144,7 +144,11 @@ function candidateLabel( item ) {
 	return handles
 		? sprintf(
 				/* translators: 1: contact name, 2: its handles. */
-				__( '%1$s (%2$s)', 'flaghoist-outbound' ),
+				_x(
+					'%1$s (%2$s)',
+					'contact and handles',
+					'flaghoist-outbound'
+				),
 				item.name,
 				handles
 			)

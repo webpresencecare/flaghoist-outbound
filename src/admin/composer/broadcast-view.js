@@ -15,7 +15,7 @@ import {
 } from '@wordpress/components';
 import { DataForm } from '@wordpress/dataviews/wp';
 import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 
 import AccountPicker from './accounts';
 import { AddedContacts, call } from './common';
@@ -279,7 +279,11 @@ function VariantList( { variants, current, onOpen } ) {
 						>
 							{ sprintf(
 								/* translators: 1: network and account, 2: status. */
-								__( '%1$s (%2$s)', 'flaghoist-outbound' ),
+								_x(
+									'%1$s (%2$s)',
+									'account and status',
+									'flaghoist-outbound'
+								),
 								variant.account?.title ||
 									__(
 										'Account deleted',

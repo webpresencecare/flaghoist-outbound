@@ -51,6 +51,19 @@ class PrivacyTest extends Outbound_TestCase {
 		$this->assertSame( array(), Privacy::contacts_with_handle( 'jane.example' ), 'Only an address shape matches.' );
 	}
 
+	public function test_network_and_handle_is_a_text_of_its_own_for_translators(): void {
+		$this->contact( 'Jane Doe', array( array( $this->network(), 'jane@social.example' ) ) );
+		// "%1$s: %2$s" means other things elsewhere (a network and an account, an account and its test result).
+		add_filter(
+			'gettext_with_context_flaghoist-outbound',
+			static fn ( string $translation, string $text, string $context ): string => 'network and handle' === $context && '%1$s: %2$s' === $text ? '%2$s (%1$s)' : $translation,
+			10,
+			3
+		);
+		$values = array_column( Privacy::export( 'jane@social.example' )['data'][0]['data'], 'value', 'name' );
+		$this->assertSame( 'jane@social.example (Fediverse)', $values['Handles'] );
+	}
+
 	public function test_the_eraser_deletes_the_contact_and_keeps_the_texts_whole(): void {
 		$fedi      = $this->network();
 		$id        = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );

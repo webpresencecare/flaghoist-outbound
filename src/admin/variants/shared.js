@@ -93,7 +93,10 @@ export function Confirm( {
 					variant="tertiary"
 					onClick={ onClose }
 				>
-					{ __( 'Cancel', 'flaghoist-outbound' ) }
+					{
+						/* translators: Button that closes a dialog or a form without changing anything. */
+						__( 'Cancel', 'flaghoist-outbound' )
+					}
 				</Button>
 				<Button
 					__next40pxDefaultSize

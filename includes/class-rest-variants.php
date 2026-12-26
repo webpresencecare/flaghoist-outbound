@@ -347,15 +347,15 @@ final class Rest_Variants {
 		foreach ( Log::accounts() as $account ) {
 			$name  = Log::account_name( $account );
 			$label = sprintf(
-				/* translators: 1: network name, 2: account name (@handle or its label). */
-				__( '%1$s: %2$s', 'flaghoist-outbound' ),
+				/* translators: 1: network name, 2: account name (its label or its @handle). */
+				_x( '%1$s: %2$s', 'network and account', 'flaghoist-outbound' ),
 				(string) $account['network_label'],
 				$name
 			);
 			$accounts[] = array(
 				'value' => (int) $account['id'],
 				'label' => ! empty( $account['retired'] ) ? sprintf(
-					/* translators: %s: an account (network and name). */
+					/* translators: %s: an account (its name, or its network and name). */
 					__( '%s (retired)', 'flaghoist-outbound' ),
 					$label
 				) : $label,

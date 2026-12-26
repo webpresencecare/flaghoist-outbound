@@ -21,6 +21,7 @@ const FIELDS = [
 	{
 		id: 'notify',
 		type: 'email',
+		/* translators: Label of the settings field for the address that reminders are sent to. */
 		label: __( 'E-mail for reminders', 'flaghoist-outbound' ),
 		description: __(
 			'Where the reminders for manual accounts (the text, ready to post by hand) and the “needs review” notices go. Empty: the site’s administration e-mail address (Settings, General).',

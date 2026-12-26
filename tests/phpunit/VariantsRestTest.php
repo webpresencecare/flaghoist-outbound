@@ -255,6 +255,29 @@ class VariantsRestTest extends Outbound_TestCase {
 		$this->assertSame( (int) get_option( 'start_of_week' ), $data['start_of_week'] );
 	}
 
+	public function test_network_and_account_in_the_account_filter_is_a_text_of_its_own_for_translators(): void {
+		$account = $this->account(
+			array(
+				'label'  => 'Options account',
+				'handle' => '',
+			)
+		);
+		$filter  = function () use ( $account ): string {
+			$labels = array_column( $this->call( 'GET', 'variants/filters' )->get_data()['accounts'], 'label', 'value' );
+			return (string) $labels[ $account ];
+		};
+		$this->assertSame( 'Fediverse: Options account', $filter() );
+
+		// "%1$s: %2$s" means other things elsewhere (a network and a handle, an account and its test result).
+		add_filter(
+			'gettext_with_context_flaghoist-outbound',
+			static fn ( string $translation, string $text, string $context ): string => 'network and account' === $context && '%1$s: %2$s' === $text ? '%2$s on %1$s' : $translation,
+			10,
+			3
+		);
+		$this->assertSame( 'Options account on Fediverse', $filter() );
+	}
+
 	public function test_delete_removes_unsent_variants_only(): void {
 		$account   = $this->account();
 		$broadcast = $this->broadcast( 'Delete me' );

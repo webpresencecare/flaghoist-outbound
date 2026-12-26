@@ -127,7 +127,7 @@ final class Privacy {
 				$network   = Log::network( $row['network_id'] );
 				$handles[] = sprintf(
 					/* translators: 1: network name, 2: handle. */
-					__( '%1$s: %2$s', 'flaghoist-outbound' ),
+					_x( '%1$s: %2$s', 'network and handle', 'flaghoist-outbound' ),
 					$network ? (string) $network['label'] : '',
 					$row['handle']
 				);

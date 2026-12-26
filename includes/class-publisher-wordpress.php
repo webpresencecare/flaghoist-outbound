@@ -195,7 +195,7 @@ final class Publisher_WordPress extends Publisher {
 		return self::check(
 			'connected',
 			sprintf(
-				/* translators: %s: the user's name on that site. */
+				/* translators: %s: the account's handle or, for a WordPress site, the user's name on that site. */
 				__( 'Connected as %s.', 'flaghoist-outbound' ),
 				$name
 			),

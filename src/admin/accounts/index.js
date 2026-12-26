@@ -30,7 +30,7 @@ import {
 	useMemo,
 	useState,
 } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 
 import { API, CONFIG, Confirm, useNotice } from '../variants/shared';
@@ -951,7 +951,11 @@ function App() {
 								: 'warning',
 							sprintf(
 								/* translators: 1: account name, 2: what the test found. */
-								__( '%1$s: %2$s', 'flaghoist-outbound' ),
+								_x(
+									'%1$s: %2$s',
+									'account and test result',
+									'flaghoist-outbound'
+								),
 								items[ 0 ].label,
 								answer.message
 							)

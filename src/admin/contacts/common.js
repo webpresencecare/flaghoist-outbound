@@ -5,7 +5,7 @@
 import { speak } from '@wordpress/a11y';
 import { Button, Notice } from '@wordpress/components';
 import { useCallback, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 
 /** Boot data (Admin::boot_data()). */
 export const CONFIG = window.flaghoistOutbound || {};
@@ -88,7 +88,10 @@ export function DialogButtons( {
 				variant="tertiary"
 				onClick={ onCancel }
 			>
-				{ __( 'Cancel', 'flaghoist-outbound' ) }
+				{
+					/* translators: Button that closes a dialog or a form without changing anything. */
+					__( 'Cancel', 'flaghoist-outbound' )
+				}
 			</Button>
 			<Button
 				__next40pxDefaultSize
@@ -115,7 +118,7 @@ export function DialogButtons( {
 export function handleText( handle ) {
 	return sprintf(
 		/* translators: 1: network name, 2: handle. */
-		__( '%1$s: %2$s', 'flaghoist-outbound' ),
+		_x( '%1$s: %2$s', 'network and handle', 'flaghoist-outbound' ),
 		handle.network || __( 'Unknown network', 'flaghoist-outbound' ),
 		handle.handle
 	);

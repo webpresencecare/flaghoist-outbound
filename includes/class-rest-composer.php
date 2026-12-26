@@ -1244,8 +1244,8 @@ final class Rest_Composer {
 	 */
 	private static function account_label( array $account ): string {
 		return sprintf(
-			/* translators: 1: network name, 2: account name. */
-			__( '%1$s: %2$s', 'flaghoist-outbound' ),
+			/* translators: 1: network name, 2: account name (its label or its @handle). */
+			_x( '%1$s: %2$s', 'network and account', 'flaghoist-outbound' ),
 			(string) $account['network_label'],
 			(string) $account['label']
 		);

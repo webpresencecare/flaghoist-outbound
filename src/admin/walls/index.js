@@ -136,7 +136,8 @@ function WallModal( { wall, fields, onSubmit, onClose } ) {
 		<Modal
 			title={
 				wall.id
-					? __( 'Edit timeline', 'flaghoist-outbound' )
+					? /* translators: Title of the dialog that changes a saved timeline (another site that receives the posts). */
+						__( 'Edit timeline', 'flaghoist-outbound' )
 					: __( 'Add timeline', 'flaghoist-outbound' )
 			}
 			onRequestClose={ onClose }

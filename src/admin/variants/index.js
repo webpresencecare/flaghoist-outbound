@@ -216,7 +216,7 @@ function App() {
 				render: ( { item } ) =>
 					item.account_retired
 						? sprintf(
-								/* translators: %s: account name. */
+								/* translators: %s: an account (its name, or its network and name). */
 								__( '%s (retired)', 'flaghoist-outbound' ),
 								item.account
 							)

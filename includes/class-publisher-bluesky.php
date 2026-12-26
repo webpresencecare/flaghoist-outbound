@@ -201,7 +201,7 @@ final class Publisher_Bluesky extends Publisher {
 		return self::check(
 			'connected',
 			sprintf(
-				/* translators: %s: the account's handle. */
+				/* translators: %s: the account's handle or, for a WordPress site, the user's name on that site. */
 				__( 'Connected as %s.', 'flaghoist-outbound' ),
 				$handle
 			),

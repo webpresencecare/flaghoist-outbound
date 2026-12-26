@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:53:32+01:00\n"
-"Project-Id-Version: Flaghoist Outbound - Social Media Publisher 0.1.9\n"
+"POT-Creation-Date: 2026-12-26T13:34:35+01:00\n"
+"Project-Id-Version: Flaghoist Outbound - Social Media Publisher 0.1.10\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/flaghoist-outbound/issues\n"
 "X-Domain: flaghoist-outbound\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -49,7 +49,7 @@ msgstr ""
 
 #: includes/class-admin.php:121
 #: includes/class-contacts.php:58
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Contacts"
 msgstr ""
 
@@ -67,7 +67,7 @@ msgid "Calendar"
 msgstr ""
 
 #: includes/class-admin.php:138
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 #: build/admin/composer.js:279
 msgid "Accounts"
 msgstr ""
@@ -140,7 +140,7 @@ msgid "That broadcast no longer exists."
 msgstr ""
 
 #: includes/class-contacts-transfer.php:216
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "This file is too large for a contacts export (more than 20 MB)."
 msgstr ""
 
@@ -306,34 +306,29 @@ msgid "Contacts for mentions"
 msgstr ""
 
 #. translators: 1: network name, 2: handle.
-#. translators: 1: network name, 2: account name.
-#. translators: 1: network name, 2: account name (@handle or its label).
-#. translators: 1: account name, 2: what the test found.
 #: includes/class-privacy.php:130
-#: includes/class-rest-composer.php:1248
-#: includes/class-rest-variants.php:351
-#: build/admin/accounts.js:245
-#: build/admin/contacts.js:236
+#: build/admin/contacts.js:237
 #, js-format,php-format
+msgctxt "network and handle"
 msgid "%1$s: %2$s"
 msgstr ""
 
 #: includes/class-privacy.php:137
-#: build/admin/contacts.js:239
-#: build/admin/contacts.js:259
-#: build/admin/walls.js:239
+#: build/admin/contacts.js:240
+#: build/admin/contacts.js:260
+#: build/admin/walls.js:240
 msgid "Name"
 msgstr ""
 
 #: includes/class-privacy.php:141
-#: build/admin/contacts.js:239
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:240
+#: build/admin/contacts.js:260
 msgid "Alternative names"
 msgstr ""
 
 #: includes/class-privacy.php:145
-#: build/admin/contacts.js:239
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:240
+#: build/admin/contacts.js:260
 msgid "Handles"
 msgstr ""
 
@@ -386,8 +381,7 @@ msgstr ""
 msgid "Connected, but the handle does not resolve right now."
 msgstr ""
 
-#. translators: %s: the account's handle.
-#. translators: %s: the user's name on that site.
+#. translators: %s: the account's handle or, for a WordPress site, the user's name on that site.
 #: includes/class-publisher-bluesky.php:205
 #: includes/class-publisher-fediverse.php:168
 #: includes/class-publisher-wordpress.php:199
@@ -422,7 +416,7 @@ msgid "Page ID"
 msgstr ""
 
 #: includes/class-publisher-facebook.php:137
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Page access token"
 msgstr ""
 
@@ -711,10 +705,17 @@ msgstr ""
 msgid "That account (or its network) no longer exists."
 msgstr ""
 
-#. translators: %s: an account (network and name).
-#. translators: %s: account name.
+#. translators: 1: network name, 2: account name (its label or its @handle).
+#: includes/class-rest-composer.php:1248
+#: includes/class-rest-variants.php:351
+#, php-format
+msgctxt "network and account"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: an account (its name, or its network and name).
 #: includes/class-rest-variants.php:359
-#: build/admin/variants.js:228
+#: build/admin/variants.js:229
 #, js-format,php-format
 msgid "%s (retired)"
 msgstr ""
@@ -1084,423 +1085,429 @@ msgstr ""
 msgid "no explanation."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#. translators: %s: Field label.
-#: build/admin/accounts.js:235
-#: build/admin/accounts.js:239
+#. translators: Button that closes a dialog or a form without changing anything.
+#: build/admin/accounts.js:236
 #: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 #: build/admin/composer.js:251
 #: build/admin/composer.js:275
-#: build/admin/contacts.js:235
-#: build/admin/contacts.js:258
-#: build/admin/variants.js:226
-#: build/admin/walls.js:235
-#: build/admin/walls.js:239
+#: build/admin/contacts.js:236
+#: build/admin/contacts.js:259
+#: build/admin/variants.js:227
+#: build/admin/walls.js:236
+#: build/admin/walls.js:240
 msgid "Cancel"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Fediverse (Mastodon-compatible API)"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "AT Protocol (Bluesky)"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "LinkedIn"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Facebook Pages"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "WordPress site"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "None: posted by hand"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Server address"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "The address of your server, the site you log in to. Any server with the Mastodon-compatible API works: Mastodon, Friendica, Akkoma, GoToSocial… Not your profile page."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Access token"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "An access token from that server, never your password. On Mastodon: Preferences, Development, New application, with the scopes read:accounts, write:statuses and write:media."
 msgstr ""
 
-#: build/admin/accounts.js:235
-#: build/admin/contacts.js:238
+#: build/admin/accounts.js:236
+#: build/admin/contacts.js:239
 msgid "Handle"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "What comes after the @ when someone mentions the account, for example name.bsky.social or your own domain. Never a profile address."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "App password"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Made in the account’s Settings, Privacy and security, App passwords (or the same screen at another provider). Never the account’s real password."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Provider address (PDS)"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Empty for an ordinary Bluesky account (https://bsky.social is used). For an account at another AT Protocol provider: its API address, from its documentation. Never https://bsky.app, which is Bluesky’s website, not an API server."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "An OAuth2 token from your own LinkedIn developer app, with the w_member_social scope. LinkedIn only registers apps for a public https address, so get it on the site itself, at its public address. It expires after about 60 days: fill in “Token expires” to see when."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Author"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Who posts: urn:li:person:… for a profile, urn:li:organization:… for a company page. LinkedIn needs it: it cannot be read from the token."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "A long-lived token of the Page itself, not your personal token: the Page posts with its own token. It needs a Meta developer app."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Page id"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "The Page’s numeric id."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Site address"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "The address of the WordPress site that receives the posts."
 msgstr ""
 
-#: build/admin/accounts.js:235
-#: build/admin/walls.js:239
+#: build/admin/accounts.js:236
+#: build/admin/walls.js:240
 msgid "User name"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "The user who publishes on that site."
 msgstr ""
 
-#: build/admin/accounts.js:235
-#: build/admin/walls.js:239
+#: build/admin/accounts.js:236
+#: build/admin/walls.js:240
 msgid "Application password"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Made on that site, in Users, Profile, Application passwords. Never the user’s real password."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Connection details"
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Kept by Flaghoist Log, encrypted in this site’s database, and also used there to read posts. Saved values are never shown again, here or anywhere else. If the site’s security keys and salts change, enter them again."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Not saved."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Saved. Leave empty to keep it, or type a new value to replace it."
 msgstr ""
 
-#: build/admin/accounts.js:235
+#: build/admin/accounts.js:236
 msgid "Not saved (optional)."
 msgstr ""
 
 #. translators: %s: a connection field (Server address, Access token…).
-#: build/admin/accounts.js:236
+#: build/admin/accounts.js:237
 #, js-format
 msgid "Forget the saved %s"
 msgstr ""
 
-#: build/admin/accounts.js:236
+#: build/admin/accounts.js:237
 msgid "Connection type"
 msgstr ""
 
-#: build/admin/accounts.js:236
+#: build/admin/accounts.js:237
 msgid "Automated: Outbound sends it"
 msgstr ""
 
-#: build/admin/accounts.js:236
+#: build/admin/accounts.js:237
 msgid "Manual: a reminder e-mail, then you post it by hand"
 msgstr ""
 
-#: build/admin/accounts.js:236
+#: build/admin/accounts.js:237
 msgid "This account’s network has no protocol Outbound can publish with: it can only be posted to by hand. A protocol is set in Flaghoist Log’s Networks."
 msgstr ""
 
-#: build/admin/accounts.js:236
-#: build/admin/accounts.js:239
-#: build/admin/accounts.js:243
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:237
+#: build/admin/accounts.js:240
+#: build/admin/accounts.js:244
+#: build/admin/accounts.js:246
 msgid "Character limit"
 msgstr ""
 
 #. translators: %d: the network's character limit.
-#: build/admin/accounts.js:237
+#: build/admin/accounts.js:238
 #, js-format
 msgid "Wins over the network’s limit (%d), for a server with its own. 0: the network’s."
 msgstr ""
 
-#: build/admin/accounts.js:237
+#: build/admin/accounts.js:238
 msgid "Wins over the network’s limit (it has none). 0: no limit."
 msgstr ""
 
-#: build/admin/accounts.js:237
+#: build/admin/accounts.js:238
 msgid "Token expires"
 msgstr ""
 
-#: build/admin/accounts.js:237
+#: build/admin/accounts.js:238
 msgid "Only for tokens that expire (LinkedIn, about 60 days): the list then says when to reconnect. Empty otherwise."
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/accounts.js:238
+#: build/admin/accounts.js:239
 #, js-format
 msgid "Publishing to %s"
 msgstr ""
 
 #. translators: 1: network name, 2: protocol name.
-#: build/admin/accounts.js:239
+#: build/admin/accounts.js:240
 #, js-format
 msgid "Network: %1$s. Protocol: %2$s."
 msgstr ""
 
-#: build/admin/accounts.js:239
 #: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Save"
 msgstr ""
 
-#: build/admin/accounts.js:239
+#: build/admin/accounts.js:240
 msgid "How long a post may be on this network (an account can have its own). 0: no limit."
 msgstr ""
 
-#: build/admin/accounts.js:239
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:240
+#: build/admin/accounts.js:246
 msgid "Suggested picture size"
 msgstr ""
 
-#: build/admin/accounts.js:239
+#: build/admin/accounts.js:240
 msgid "Width x height in pixels, shown as a hint in the composer. Empty: none."
 msgstr ""
 
-#: build/admin/accounts.js:239
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:240
+#: build/admin/accounts.js:246
 msgid "Takes @mentions"
 msgstr ""
 
-#: build/admin/accounts.js:239
+#: build/admin/accounts.js:240
 msgid "On: an @handle typed in a post for this network is recognised, and filed in your contacts when it is new. Off: this network has no mentions."
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 #, js-format
 msgid "Publishing on %s"
 msgstr ""
 
-#: build/admin/accounts.js:240
-#: build/admin/variants.js:227
-#: build/admin/walls.js:241
+#: build/admin/accounts.js:241
+#: build/admin/variants.js:228
+#: build/admin/walls.js:242
 msgid "Account"
 msgstr ""
 
-#: build/admin/accounts.js:240
-#: build/admin/accounts.js:245
-#: build/admin/contacts.js:238
-#: build/admin/variants.js:228
+#: build/admin/accounts.js:241
+#: build/admin/accounts.js:246
+#: build/admin/contacts.js:239
+#: build/admin/variants.js:229
 msgid "Network"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 #: build/admin/composer.js:275
-#: build/admin/variants.js:228
+#: build/admin/variants.js:229
 msgid "Project"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 #: build/admin/calendar.js:12
 #: build/admin/composer.js:244
-#: build/admin/variants.js:226
+#: build/admin/variants.js:227
 msgid "No project"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Connection"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Automated"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Manual"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "State"
 msgstr ""
 
-#: build/admin/accounts.js:240
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:241
+#: build/admin/accounts.js:244
 msgid "Retired"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Posted by hand"
 msgstr ""
 
-#: build/admin/accounts.js:240
+#: build/admin/accounts.js:241
 msgid "Automated, but its network has no protocol"
 msgstr ""
 
 #. translators: %s: the missing fields (labels, comma separated).
-#: build/admin/accounts.js:241
+#: build/admin/accounts.js:242
 #, js-format
 msgid "Missing: %s"
 msgstr ""
 
 #. translators: %s: a date.
-#: build/admin/accounts.js:242
+#: build/admin/accounts.js:243
 #, js-format
 msgid "Connected on %s"
 msgstr ""
 
-#: build/admin/accounts.js:242
+#: build/admin/accounts.js:243
 msgid "Connected"
 msgstr ""
 
 #. translators: 1: the state (Connected on …), 2: the date the token expires.
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 #, js-format
 msgid "%1$s; reconnect by %2$s"
 msgstr ""
 
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 msgid "Refused by the service: check the details"
 msgstr ""
 
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 msgid "Service not reached at the last test"
 msgstr ""
 
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 msgid "Details missing"
 msgstr ""
 
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 msgid "Not tested yet"
 msgstr ""
 
-#: build/admin/accounts.js:243
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:244
+#: build/admin/accounts.js:246
 #: build/admin/composer.js:275
 msgid "None"
 msgstr ""
 
-#: build/admin/accounts.js:243
+#: build/admin/accounts.js:244
 msgid "In use"
 msgstr ""
 
-#: build/admin/accounts.js:243
-#: build/admin/accounts.js:245
-#: build/admin/contacts.js:260
-#: build/admin/variants.js:229
-#: build/admin/walls.js:240
+#: build/admin/accounts.js:244
+#: build/admin/accounts.js:246
+#: build/admin/contacts.js:261
+#: build/admin/variants.js:230
+#: build/admin/walls.js:241
 msgid "Edit"
 msgstr ""
 
-#: build/admin/accounts.js:243
 #: build/admin/accounts.js:244
+#: build/admin/accounts.js:245
 msgid "Test connection"
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/accounts.js:244
+#: build/admin/accounts.js:245
 #, js-format
 msgid "Test the connection of “%s”? The test makes one harmless request (one login for Bluesky) and never posts anything."
 msgstr ""
 
-#: build/admin/accounts.js:245
+#. translators: 1: account name, 2: what the test found.
+#: build/admin/accounts.js:246
+#, js-format
+msgctxt "account and test result"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: build/admin/accounts.js:246
 msgid "Protocol"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "Yes"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "No"
 msgstr ""
 
-#: build/admin/accounts.js:245
-#: build/admin/contacts.js:259
+#: build/admin/accounts.js:246
+#: build/admin/contacts.js:260
 msgid "Networks"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "Add networks and accounts in Flaghoist Log"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "What each network accepts. Networks are added and named in Flaghoist Log, which also sets their protocol."
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "Search networks"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "No network yet: add one in Flaghoist Log."
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "How each of your accounts is reached. Automated: Outbound sends through the network’s API, with the connection details below. Manual: you get an e-mail with the text when it is due, post it yourself, then mark it as posted. A retired account is never offered in the composer."
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "Search accounts"
 msgstr ""
 
-#: build/admin/accounts.js:245
+#: build/admin/accounts.js:246
 msgid "No account here: add one in Flaghoist Log, or change the filters."
 msgstr ""
 
 #. translators: %s: account name.
-#: build/admin/accounts.js:246
+#: build/admin/accounts.js:247
 #, js-format
 msgid "Account “%s” saved."
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/accounts.js:247
+#: build/admin/accounts.js:248
 #, js-format
 msgid "Network “%s” saved."
 msgstr ""
@@ -1563,7 +1570,7 @@ msgid "Change view"
 msgstr ""
 
 #: build/admin/calendar.js:9
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 msgid "Close"
 msgstr ""
 
@@ -1594,7 +1601,7 @@ msgid "%1$s, %2$s (%3$s): %4$s"
 msgstr ""
 
 #: build/admin/calendar.js:12
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Projects"
 msgstr ""
 
@@ -1603,7 +1610,7 @@ msgid "Every variant with a date: when it is scheduled, or when it was sent. Tim
 msgstr ""
 
 #: build/admin/calendar.js:12
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 msgid "Write a post"
 msgstr ""
 
@@ -1898,7 +1905,7 @@ msgstr ""
 #: build/admin/composer.js:268
 #: build/admin/composer.js:272
 #: build/admin/composer.js:275
-#: build/admin/variants.js:227
+#: build/admin/variants.js:228
 msgid "Text"
 msgstr ""
 
@@ -1978,8 +1985,8 @@ msgid "Address of the post"
 msgstr ""
 
 #: build/admin/composer.js:270
-#: build/admin/variants.js:227
-#: build/admin/variants.js:230
+#: build/admin/variants.js:228
+#: build/admin/variants.js:231
 msgid "Mark as posted"
 msgstr ""
 
@@ -2110,8 +2117,8 @@ msgid "Schedule"
 msgstr ""
 
 #: build/admin/composer.js:275
-#: build/admin/variants.js:229
 #: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "Send now"
 msgstr ""
 
@@ -2172,10 +2179,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: network and account, 2: status.
-#. translators: 1: contact name, 2: its handles.
 #: build/admin/composer.js:279
-#: build/admin/contacts.js:243
 #, js-format
+msgctxt "account and status"
 msgid "%1$s (%2$s)"
 msgstr ""
 
@@ -2265,85 +2271,85 @@ msgstr ""
 msgid "This broadcast has no variant left."
 msgstr ""
 
-#: build/admin/contacts.js:236
+#: build/admin/contacts.js:237
 msgid "Unknown network"
 msgstr ""
 
 #. translators: accessibility text: the link opens a new tab.
-#: build/admin/contacts.js:237
+#: build/admin/contacts.js:238
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: build/admin/contacts.js:237
+#: build/admin/contacts.js:238
 msgid "Choose a network"
 msgstr ""
 
-#: build/admin/contacts.js:237
+#: build/admin/contacts.js:238
 msgid "No handle yet."
 msgstr ""
 
 #. translators: %d: position of the handle in the list.
-#: build/admin/contacts.js:238
+#: build/admin/contacts.js:239
 #, js-format
 msgid "Handle %d"
 msgstr ""
 
-#: build/admin/contacts.js:238
+#: build/admin/contacts.js:239
 msgid "Profile address (optional)"
 msgstr ""
 
 #. translators: %d: position of the handle in the list.
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 #, js-format
 msgid "Remove handle %d"
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Profile"
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Choose the network of each handle."
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Add handle"
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Type each handle without the leading @: Outbound adds it when it writes a mention. Bluesky: name.bsky.social or a custom domain. Fediverse: name@server.example (the server part matters: it is how the mention reaches people on other servers). Most other networks: the name. The profile address is only needed when the network cannot build it from the handle."
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "There is no network yet: add one in Flaghoist Log first."
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Other spellings, nicknames, display names on other networks; separated by commas. The @ list finds the contact by any of them."
 msgstr ""
 
-#: build/admin/contacts.js:239
+#: build/admin/contacts.js:240
 msgid "Edit contact"
 msgstr ""
 
-#: build/admin/contacts.js:239
 #: build/admin/contacts.js:240
-#: build/admin/contacts.js:261
+#: build/admin/contacts.js:241
+#: build/admin/contacts.js:262
 msgid "Add contact"
 msgstr ""
 
 #. translators: %s: date.
-#: build/admin/contacts.js:240
+#: build/admin/contacts.js:241
 #, js-format
 msgid "Added from a handle typed in a text, on %s: check the name and the handles. Saving marks the contact as checked."
 msgstr ""
 
-#: build/admin/contacts.js:240
+#: build/admin/contacts.js:241
 msgid "Save contact"
 msgstr ""
 
 #. translators: 1: new contact's name, 2: number of handles moved, 3: the original contact's name.
-#: build/admin/contacts.js:241
+#: build/admin/contacts.js:242
 #, js-format
 msgid "New contact “%1$s” made with %2$d handle. The other handles stay with “%3$s”."
 msgid_plural "New contact “%1$s” made with %2$d handles. The other handles stay with “%3$s”."
@@ -2351,661 +2357,668 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: contact name.
-#: build/admin/contacts.js:242
+#: build/admin/contacts.js:243
 #, js-format
 msgid "Tick the handles of “%s” that belong to someone else: they move to a new contact. Mentions already written keep pointing at this contact."
 msgstr ""
 
-#: build/admin/contacts.js:242
+#: build/admin/contacts.js:243
 msgid "Handles to move"
 msgstr ""
 
-#: build/admin/contacts.js:242
+#: build/admin/contacts.js:243
 msgid "Leave at least one handle with this contact."
 msgstr ""
 
-#: build/admin/contacts.js:242
+#: build/admin/contacts.js:243
 msgid "Name of the new contact"
 msgstr ""
 
-#: build/admin/contacts.js:242
+#: build/admin/contacts.js:243
 msgid "Move to a new contact"
 msgstr ""
 
-#. translators: %s: contact name.
+#. translators: 1: contact name, 2: its handles.
 #: build/admin/contacts.js:244
+#, js-format
+msgctxt "contact and handles"
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:245
 #, js-format
 msgid "%s (no handle)"
 msgstr ""
 
-#: build/admin/contacts.js:244
+#: build/admin/contacts.js:245
 msgid "Find the contact to merge with"
 msgstr ""
 
-#: build/admin/contacts.js:244
+#: build/admin/contacts.js:245
 msgid "Name, alternative name or handle"
 msgstr ""
 
-#: build/admin/contacts.js:244
+#: build/admin/contacts.js:245
 msgid "No other contact matches."
 msgstr ""
 
 #. translators: %s: contact name.
-#: build/admin/contacts.js:245
+#: build/admin/contacts.js:246
 #, js-format
 msgid "Add “%s” to the merge"
 msgstr ""
 
-#: build/admin/contacts.js:245
+#: build/admin/contacts.js:246
 msgid "Add"
 msgstr ""
 
 #. translators: 1: name of the contact kept, 2: contacts merged into it, 3: handles moved, 4: identical handles kept once, 5: names added as alternative names, 6: texts whose mentions now point at the contact kept.
-#: build/admin/contacts.js:246
+#: build/admin/contacts.js:247
 #, js-format
 msgid "Merged into “%1$s”. Contacts merged: %2$d. Handles moved: %3$d (identical ones kept once: %4$d). Names added as alternative names: %5$d. Texts with mentions updated: %6$d."
 msgstr ""
 
-#: build/admin/contacts.js:246
+#: build/admin/contacts.js:247
 msgid "Choose the contact to keep. Everything else comes to it: the handles, the names (as alternative names) and the mentions already written. The other contacts are then deleted."
 msgstr ""
 
-#: build/admin/contacts.js:246
+#: build/admin/contacts.js:247
 msgid "Contact to keep"
 msgstr ""
 
-#: build/admin/contacts.js:246
+#: build/admin/contacts.js:247
 msgid "Start again"
 msgstr ""
 
-#: build/admin/contacts.js:246
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:247
+#: build/admin/contacts.js:261
 msgid "Merge"
 msgstr ""
 
 #. translators: %s: contact name.
-#: build/admin/contacts.js:247
+#: build/admin/contacts.js:248
 #, js-format
 msgid "Delete “%s” and their handles?"
 msgstr ""
 
 #. translators: %d: number of contacts.
-#: build/admin/contacts.js:248
+#: build/admin/contacts.js:249
 #, js-format
 msgid "Delete %d contact and their handles?"
 msgid_plural "Delete %d contacts and their handles?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/contacts.js:248
+#: build/admin/contacts.js:249
 msgid "Texts not sent yet that mention them get the name as plain text instead. Sent posts are not changed."
 msgstr ""
 
 #. translators: %d: number of contacts.
-#: build/admin/contacts.js:249
+#: build/admin/contacts.js:250
 #, js-format
 msgid "%d contact deleted."
 msgid_plural "%d contacts deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/contacts.js:249
-#: build/admin/contacts.js:260
-#: build/admin/variants.js:230
+#: build/admin/contacts.js:250
+#: build/admin/contacts.js:261
 #: build/admin/variants.js:231
-#: build/admin/walls.js:239
+#: build/admin/variants.js:232
 #: build/admin/walls.js:240
+#: build/admin/walls.js:241
 msgid "Delete"
 msgstr ""
 
 #. translators: 1: names, 2: how many more.
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 #, js-format
 msgid "%1$s and %2$d more"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Contacts in the file"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "New contacts"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Existing contacts that get handles or names"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Existing contacts already complete"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Handles added"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Names added as alternative names"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Handles that already belong to another contact, left there (merge the two contacts if they are one person)"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Entries without a name or a handle, skipped"
 msgstr ""
 
-#: build/admin/contacts.js:250
+#: build/admin/contacts.js:251
 msgid "Handles too long, skipped"
 msgstr ""
 
 #. translators: 1: what is counted, 2: how many.
-#: build/admin/contacts.js:251
+#: build/admin/contacts.js:252
 #, js-format
 msgid "%1$s: %2$d"
 msgstr ""
 
 #. translators: %s: names.
-#: build/admin/contacts.js:252
+#: build/admin/contacts.js:253
 #, js-format
 msgid "(%s)"
 msgstr ""
 
 #. translators: %s: network keys, each with the number of handles skipped.
-#: build/admin/contacts.js:253
+#: build/admin/contacts.js:254
 #, js-format
 msgid "Skipped, no network with this key on this site: %s. Add the network in Flaghoist Log (same key), then import again."
 msgstr ""
 
 #. translators: 1: network key, 2: number of handles.
-#: build/admin/contacts.js:254
+#: build/admin/contacts.js:255
 #, js-format
 msgid "%1$s (%2$d)"
 msgstr ""
 
 #. translators: 1: number of contacts, 2: file name.
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 #, js-format
 msgid "%1$d contact exported to %2$s."
 msgid_plural "%1$d contacts exported to %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "Export and import"
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "The file holds other people’s names and handles: keep it private, and delete it when you no longer need it."
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "Export all contacts (JSON)"
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "Export all contacts (CSV)"
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "JSON: the complete directory, as a backup or to move it to another site. CSV: one row per handle (contact, name, alternative_names, network, handle, profile_url), for a spreadsheet; rows with the same “contact” number are one person. Networks are written by their key, so the site you import into needs networks with the same keys."
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "Import a file"
 msgstr ""
 
-#: build/admin/contacts.js:255
+#: build/admin/contacts.js:256
 msgid "An import only adds. A contact that already has one of the file’s handles (same network, any case) gets the handles and names it lacks; a contact without any handle is matched by its exact name, if only one contact has it; everything else becomes a new contact. Nothing is renamed, removed or merged. The file is checked first: nothing is written until you confirm."
-msgstr ""
-
-#. translators: %s: file name.
-#: build/admin/contacts.js:256
-#, js-format
-msgid "“%s” checked: nothing was written yet. See below what importing it would do."
-msgstr ""
-
-#: build/admin/contacts.js:256
-msgid "Choose a JSON or CSV file made by the export."
-msgstr ""
-
-#: build/admin/contacts.js:256
-msgid "Choose a file to check (JSON or CSV)"
 msgstr ""
 
 #. translators: %s: file name.
 #: build/admin/contacts.js:257
 #, js-format
-msgid "Imported: “%s”"
+msgid "“%s” checked: nothing was written yet. See below what importing it would do."
+msgstr ""
+
+#: build/admin/contacts.js:257
+msgid "Choose a JSON or CSV file made by the export."
+msgstr ""
+
+#: build/admin/contacts.js:257
+msgid "Choose a file to check (JSON or CSV)"
 msgstr ""
 
 #. translators: %s: file name.
 #: build/admin/contacts.js:258
 #, js-format
+msgid "Imported: “%s”"
+msgstr ""
+
+#. translators: %s: file name.
+#: build/admin/contacts.js:259
+#, js-format
 msgid "Check of “%s”: importing it would do this"
 msgstr ""
 
 #. translators: 1: file name, 2: new contacts, 3: existing contacts completed.
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:260
 #, js-format
 msgid "“%1$s” imported. New contacts: %2$d. Existing contacts completed: %3$d."
 msgstr ""
 
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:260
 msgid "Import"
 msgstr ""
 
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:260
 msgid "Added from a text"
 msgstr ""
 
-#: build/admin/contacts.js:259
+#: build/admin/contacts.js:260
 msgid "Not checked yet"
 msgstr ""
 
 #. translators: %s: date.
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 #, js-format
 msgid "Added from a text on %s, not checked yet"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Added"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Split"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Split a contact"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Merge contacts"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Delete contact"
 msgstr ""
 
-#: build/admin/contacts.js:260
+#: build/admin/contacts.js:261
 msgid "Delete contacts"
 msgstr ""
 
 #. translators: %s: number of contacts.
-#: build/admin/contacts.js:261
+#: build/admin/contacts.js:262
 #, js-format
 msgid "%s contact"
 msgid_plural "%s contacts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/contacts.js:261
+#: build/admin/contacts.js:262
 msgid "A private list of the people and organizations you mention: their names and their handles on each network. Never public: only people who may use Outbound see it. Each handle links to the profile."
 msgstr ""
 
-#: build/admin/contacts.js:261
+#: build/admin/contacts.js:262
 msgid "Search names and handles"
 msgstr ""
 
-#: build/admin/contacts.js:261
+#: build/admin/contacts.js:262
 msgid "No contact matches."
 msgstr ""
 
-#: build/admin/contacts.js:261
-msgid "No contacts yet."
-msgstr ""
-
-#. translators: %s: contact name.
 #: build/admin/contacts.js:262
-#, js-format
-msgid "Contact “%s” saved."
+msgid "No contacts yet."
 msgstr ""
 
 #. translators: %s: contact name.
 #: build/admin/contacts.js:263
 #, js-format
+msgid "Contact “%s” saved."
+msgstr ""
+
+#. translators: %s: contact name.
+#: build/admin/contacts.js:264
+#, js-format
 msgid "Contact “%s” added."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: build/admin/settings.js:235
+#. translators: Label of the settings field for the address that reminders are sent to.
+#: build/admin/settings.js:237
 msgid "E-mail for reminders"
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "Where the reminders for manual accounts (the text, ready to post by hand) and the “needs review” notices go. Empty: the site’s administration e-mail address (Settings, General)."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "Delete data on every site on uninstall"
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "When the plugin is deleted, also delete its data on every site of the network: contacts, posts not sent yet, publishing settings, other timelines, settings. What was sent stays on each timeline. Off: each site’s own setting decides. The other timelines’ saved application passwords are always deleted with the plugin, on every site."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "When the plugin is deleted, also delete its data on this site: contacts, posts not sent yet, publishing settings, other timelines, settings. What was sent stays on the timeline, and the accounts’ connection details stay with Flaghoist Log. Off: everything else stays in the database. The other timelines’ saved application passwords are always deleted with the plugin."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "Settings saved."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "That is not an e-mail address: the site’s administration address is used."
 msgstr ""
 
-#: build/admin/settings.js:235
+#: build/admin/settings.js:237
 msgid "Save changes"
 msgstr ""
 
 #. translators: 1: account name, 2: network name.
-#: build/admin/variants.js:227
+#: build/admin/variants.js:228
 #, js-format
 msgid "Once you have posted it by hand as %1$s on %2$s, paste the address of your post: the variant then goes on the timeline like any other sent post."
 msgstr ""
 
-#: build/admin/variants.js:227
+#: build/admin/variants.js:228
 msgid "Address of your post"
 msgstr ""
 
-#: build/admin/variants.js:227
+#: build/admin/variants.js:228
 msgid "(empty)"
 msgstr ""
 
-#: build/admin/variants.js:227
+#: build/admin/variants.js:228
 msgid "Status"
 msgstr ""
 
-#: build/admin/variants.js:228
+#: build/admin/variants.js:229
 msgid "Scheduled or sent"
 msgstr ""
 
-#: build/admin/variants.js:228
+#: build/admin/variants.js:229
 msgid "Not scheduled"
 msgstr ""
 
-#: build/admin/variants.js:228
+#: build/admin/variants.js:229
 msgid "Where it went"
 msgstr ""
 
 #. translators: %s: network name.
-#: build/admin/variants.js:229
+#: build/admin/variants.js:230
 #, js-format
 msgid "On %s"
 msgstr ""
 
-#: build/admin/variants.js:229
+#: build/admin/variants.js:230
 msgid "On the timeline"
 msgstr ""
 
-#: build/admin/variants.js:229
+#: build/admin/variants.js:230
 msgid "View on the timeline"
 msgstr ""
 
 #. translators: 1: account name, 2: network name.
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 #, js-format
 msgid "Send this variant as %1$s on %2$s as soon as possible, instead of at its scheduled time?"
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "Scheduled for now: the queue takes it on its next run."
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "Back to draft"
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "The variant is a draft again: it is not scheduled."
 msgstr ""
 
-#: build/admin/variants.js:230
-#: build/admin/walls.js:242
+#: build/admin/variants.js:231
+#: build/admin/walls.js:243
 msgid "Retry"
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "The variant is scheduled again: the queue tries once more."
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "Marked as posted: the variant is on the timeline."
 msgstr ""
 
-#: build/admin/variants.js:230
+#: build/admin/variants.js:231
 msgid "Delete variant"
 msgstr ""
 
 #. translators: 1: account name, 2: network name.
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 #, js-format
 msgid "Delete the variant for %1$s on %2$s? It was never sent; the post’s other variants stay."
 msgstr ""
 
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 msgid "Variant deleted."
 msgstr ""
 
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 msgid "Each post goes to one or more accounts: every row is one of them. Without a status filter the list shows everything not sent yet and what was sent in the last 30 days."
 msgstr ""
 
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 msgid "Search posts"
 msgstr ""
 
-#: build/admin/variants.js:231
+#: build/admin/variants.js:232
 msgid "Nothing here. Write a post, or change the filters."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: build/admin/walls.js:235
+#. translators: Title of the dialog that changes a saved timeline (another site that receives the posts).
+#: build/admin/walls.js:236
 msgid "Edit timeline"
 msgstr ""
 
-#: build/admin/walls.js:235
-#: build/admin/walls.js:242
+#: build/admin/walls.js:236
+#: build/admin/walls.js:243
 msgid "Add timeline"
 msgstr ""
 
-#: build/admin/walls.js:235
+#: build/admin/walls.js:236
 msgid "Save timeline"
 msgstr ""
 
 #. translators: 1: number of accounts with a match, 2: number without.
-#: build/admin/walls.js:236
+#: build/admin/walls.js:237
 #, js-format
 msgid "The timeline answered: %1$d accounts match, %2$d missing."
 msgstr ""
 
 #. translators: 1: account name (@handle), 2: network key.
-#: build/admin/walls.js:237
+#: build/admin/walls.js:238
 #, js-format
 msgid "%1$s (network %2$s)"
 msgstr ""
 
 #. translators: %s: Flaghoist Log version on the other site.
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 #, js-format
 msgid "The password works. The other site runs Flaghoist Log %s."
 msgstr ""
 
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 msgid "Accounts with a match"
 msgstr ""
 
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 msgid "None."
 msgstr ""
 
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 msgid "Accounts missing there"
 msgstr ""
 
-#: build/admin/walls.js:238
+#: build/admin/walls.js:239
 msgid "Posts from these accounts will fail on this timeline until the other site has an account with the same network key and handle."
 msgstr ""
 
 #. translators: %s: timeline name.
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 #, js-format
 msgid "Delete the timeline “%s” and its application password? What was already sent there stays there."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "e.g. My public site"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Address"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "The other site’s https address, as in its Settings, General (with its folder for a site of a network, for example https://example.com/social)."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "A user with the Author role on the other site: never an administrator, since an application password works everywhere its user may go."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Made on the other site in that user’s profile, Application passwords. Stored encrypted in this site’s database and never shown again. When one is saved, leave this empty to keep it; a new address on another host removes it."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "A new timeline needs its application password."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "The posts of these projects go to this timeline. None: nothing goes there."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Active"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Off: nothing new goes to this timeline until it is on again."
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Paused"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Password"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Saved"
 msgstr ""
 
-#: build/admin/walls.js:239
+#: build/admin/walls.js:240
 msgid "Missing"
 msgstr ""
 
 #. translators: %d: number of posts.
-#: build/admin/walls.js:240
+#: build/admin/walls.js:241
 #, js-format
 msgid "%d post will be sent again in a moment."
 msgid_plural "%d posts will be sent again in a moment."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/walls.js:240
+#: build/admin/walls.js:241
 msgid "Test"
 msgstr ""
 
-#: build/admin/walls.js:240
+#: build/admin/walls.js:241
 msgid "Test the timeline"
 msgstr ""
 
-#: build/admin/walls.js:240
+#: build/admin/walls.js:241
 msgid "Retry failed posts"
 msgstr ""
 
-#: build/admin/walls.js:240
+#: build/admin/walls.js:241
 msgid "Delete timeline"
 msgstr ""
 
 #. translators: %s: timeline name.
-#: build/admin/walls.js:241
+#: build/admin/walls.js:242
 #, js-format
 msgid "Timeline “%s” deleted."
 msgstr ""
 
-#: build/admin/walls.js:241
+#: build/admin/walls.js:242
 msgid "Post"
 msgstr ""
 
-#: build/admin/walls.js:241
+#: build/admin/walls.js:242
 msgid "Timeline"
 msgstr ""
 
-#: build/admin/walls.js:241
+#: build/admin/walls.js:242
 msgid "What went wrong"
 msgstr ""
 
-#: build/admin/walls.js:241
+#: build/admin/walls.js:242
 msgid "Last try"
 msgstr ""
 
 #. translators: 1: date and time, 2: number of tries.
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 #, js-format
 msgid "%1$s (%2$d try)"
 msgid_plural "%1$s (%2$d tries)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Next try"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "None: use Retry"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Timelines"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Other sites with Flaghoist Log 0.2.0 or later. After each send, the post goes to the active timelines of its project too, with its pictures. The other site needs an account with the same network key and handle."
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Search timelines"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "No other timeline yet."
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Recent failures"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Search failures"
 msgstr ""
 
-#: build/admin/walls.js:242
+#: build/admin/walls.js:243
 msgid "Nothing failed: every post reached its timelines."
 msgstr ""
 
 #. translators: %s: timeline name.
-#: build/admin/walls.js:243
+#: build/admin/walls.js:244
 #, js-format
 msgid "Timeline “%s” saved."
 msgstr ""

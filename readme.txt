@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: flaghoist-log
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,9 @@ Contacts are private notes about real people (names and public handles), visible
 Deleting the plugin stops its scheduled tasks and always deletes the saved application passwords of your other timelines, on every site. If you chose so in its settings, it also deletes its data on the site (on every site, when the network chose so): contacts and their handles, posts not sent yet, broadcasts and tags, publishing settings, other timelines. If you did not, that data stays for a later installation, where each other timeline asks for its password again. What was sent stays on the timeline: it is Flaghoist Log's.
 
 == Changelog ==
+
+= 0.1.10 =
+* Translations: texts that were one entry with two meanings are now separate entries for translators, and every hint for translators describes its own text. No change in behavior.
 
 = 0.1.9 =
 * French translation (fr_FR): every text of the plugin, in the release zip. No change in behavior.

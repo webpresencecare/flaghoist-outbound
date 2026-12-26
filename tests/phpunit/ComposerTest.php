@@ -119,6 +119,20 @@ class ComposerTest extends Outbound_TestCase {
 		$this->assertIsString( $data['language'] );
 	}
 
+	public function test_network_and_account_in_an_account_title_is_a_text_of_its_own_for_translators(): void {
+		$account = (array) Log::account( $this->account( array( 'label' => 'Titled account' ) ) );
+		$this->assertSame( 'Fediverse: Titled account', Rest_Composer::account_data( $account )['title'] );
+
+		// "%1$s: %2$s" means other things elsewhere (a network and a handle, an account and its test result).
+		add_filter(
+			'gettext_with_context_flaghoist-outbound',
+			static fn ( string $translation, string $text, string $context ): string => 'network and account' === $context && '%1$s: %2$s' === $text ? '%2$s on %1$s' : $translation,
+			10,
+			3
+		);
+		$this->assertSame( 'Titled account on Fediverse', Rest_Composer::account_data( $account )['title'] );
+	}
+
 	public function test_a_new_broadcast_makes_a_draft_variant_per_account(): void {
 		$this->user();
 		$bluesky = $this->bluesky_account();
