@@ -1,6 +1,6 @@
 {
   "name": "flaghoist-outbound",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "Flaghoist Outbound: the admin screens.",
   "license": "GPL-2.0-or-later",
