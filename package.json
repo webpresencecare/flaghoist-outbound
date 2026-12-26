@@ -1,12 +1,12 @@
 {
   "name": "flaghoist-outbound",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "description": "Flaghoist Outbound: the admin screens.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "wp-scripts build composer=./composer/index.js variants=./variants/index.js calendar=./calendar/index.js contacts=./contacts/index.js accounts=./accounts/index.js walls=./walls/index.js settings=./settings/index.js --webpack-src-dir=src/admin --output-path=build/admin",
-    "postbuild": "node bin/guard-build.mjs",
+    "postbuild": "node bin/guard-build.mjs && node bin/third-party-notices.js",
     "start": "wp-scripts start composer=./composer/index.js variants=./variants/index.js calendar=./calendar/index.js contacts=./contacts/index.js accounts=./accounts/index.js walls=./walls/index.js settings=./settings/index.js --webpack-src-dir=src/admin --output-path=build/admin",
     "lint:js": "wp-scripts lint-js src",
     "lint:style": "wp-scripts lint-style \"src/**/*.scss\"",

@@ -108,7 +108,7 @@ final class Mentions {
 	 * @param int             $network_id Network id.
 	 * @param array<int, int> $choices    Contact id => handle id.
 	 * @return array{text: string, missing: int[], mentions: array<int, array{handle: string, profile_url: string}>}
-	 *         missing: contacts written as names; mentions: the handles used (for linking them on the wall).
+	 *         missing: contacts written as names; mentions: the handles used (for linking them on the timeline).
 	 */
 	public static function for_network( string $text, int $network_id, array $choices = array() ): array {
 		$missing  = array();
@@ -348,8 +348,8 @@ final class Mentions {
 
 	/**
 	 * Replaces a contact's tokens in the texts not sent yet: broadcasts, unsent variants and their first comments (sent
-	 * entries hold final HTML, never a token, so the wall is not read). A direct replace, so no revision or hook runs for
-	 * it; caches are cleaned.
+	 * entries hold final HTML, never a token, so the timeline is not read). A direct replace, so no revision or hook
+	 * runs for it; caches are cleaned.
 	 *
 	 * @param int                   $contact_id Contact id.
 	 * @param array<string, string> $by_tail    Token ending ('}}', '|first}}') => plain replacement.
@@ -362,7 +362,7 @@ final class Mentions {
 		foreach ( $by_tail as $tail => $replacement ) {
 			$old  = '{{contact:' . $contact_id . $tail;
 			$like = '%' . $wpdb->esc_like( $old ) . '%';
-			// Broadcasts in any status, wall entries only unsent: the type_status_date index reads just those rows.
+			// Broadcasts in any status, timeline entries only unsent: the type_status_date index reads just those rows.
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- a one-off scan when contacts are merged or deleted; placeholders only in $statuses, values prepared.
 			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE ( post_type = %s OR ( post_type = %s AND post_status IN ( {$statuses} ) ) ) AND post_content LIKE %s", Broadcasts::TYPE, Log::post_type(), ...array_merge( Variants::UNSENT, array( $like ) ) ) );
 			foreach ( $ids as $id ) {

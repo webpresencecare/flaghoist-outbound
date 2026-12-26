@@ -142,7 +142,7 @@ class AiTest extends Outbound_TestCase {
 		$account   = $this->account(
 			array(
 				'label'      => 'Me on Bluesky',
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 				'network_id' => $this->bluesky(),
 			)
 		);
@@ -172,7 +172,7 @@ class AiTest extends Outbound_TestCase {
 		$account   = $this->account(
 			array(
 				'label'      => 'Me on Bluesky',
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 				'network_id' => $this->bluesky(),
 			)
 		);
@@ -202,7 +202,7 @@ class AiTest extends Outbound_TestCase {
 		$account   = $this->account(
 			array(
 				'label'      => 'Me on Bluesky',
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 				'network_id' => $this->bluesky(),
 			)
 		);

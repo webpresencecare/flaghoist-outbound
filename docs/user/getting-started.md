@@ -6,7 +6,7 @@
 - **Flaghoist Log**, active on the same site: everything Outbound sends goes on its timeline, and its networks, projects and
   accounts are the ones Outbound publishes to. WordPress will not activate Outbound without it.
 - The site must be able to make outgoing HTTPS requests to the networks you publish to.
-- For LinkedIn and Facebook Pages: a public HTTPS address (their developer apps cannot be registered for a local site).
+- For LinkedIn and Facebook Pages: a public HTTPS address (their developer apps cannot be registered for an address that is not public).
 - On a network of sites, Outbound is activated site by site; each site has its own posts, contacts and settings.
 
 ## 1. Connection details and your site's salts

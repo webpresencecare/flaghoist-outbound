@@ -60,7 +60,7 @@ class ComposerTest extends Outbound_TestCase {
 	 * @param string $handle Handle.
 	 * @return int
 	 */
-	private function bluesky_account( string $label = 'Me on Bluesky', string $handle = 'me.bsky.social' ): int {
+	private function bluesky_account( string $label = 'Me on Bluesky', string $handle = 'me.example' ): int {
 		return $this->account(
 			array(
 				'label'      => $label,
@@ -95,7 +95,7 @@ class ComposerTest extends Outbound_TestCase {
 		global $wpdb;
 		$wpdb->update( $wpdb->posts, array( 'post_status' => 'publish' ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a status change without the sending hooks; the cache is cleaned next.
 		clean_post_cache( $id );
-		update_post_meta( $id, Log::meta_key( 'remote_url' ), 'https://bsky.app/profile/me.bsky.social/post/1' );
+		update_post_meta( $id, Log::meta_key( 'remote_url' ), 'https://bsky.app/profile/me.example/post/1' );
 	}
 
 	public function test_setup_lists_active_accounts_with_what_their_variants_take(): void {
@@ -199,16 +199,16 @@ class ComposerTest extends Outbound_TestCase {
 			'POST',
 			'/broadcasts',
 			array(
-				'text'        => 'Thanks @newcomer.bsky.social',
+				'text'        => 'Thanks @newcomer.example',
 				'account_ids' => array( $bluesky, $fedi ),
 			)
 		);
 		$this->assertSame( 201, $response->get_status() );
 		$added = $response->get_data()['added_contacts'];
 		$this->assertCount( 1, $added );
-		$this->assertSame( 'newcomer.bsky.social', $added[0]['handle'] );
+		$this->assertSame( 'newcomer.example', $added[0]['handle'] );
 		$this->assertTrue( $added[0]['new'] );
-		$this->assertSame( $added[0]['contact_id'], Contacts::find_by_handle( $this->bluesky(), 'newcomer.bsky.social' ) );
+		$this->assertSame( $added[0]['contact_id'], Contacts::find_by_handle( $this->bluesky(), 'newcomer.example' ) );
 		$this->assertNotSame( '', get_post_meta( $added[0]['contact_id'], Contacts::META_FROM_TEXT, true ) );
 	}
 
@@ -255,9 +255,9 @@ class ComposerTest extends Outbound_TestCase {
 	public function test_a_preview_cuts_the_text_into_parts_for_the_network(): void {
 		$this->user();
 		$account = $this->bluesky_account();
-		$ann     = $this->contact( 'Ann Example', array( array( $this->bluesky(), 'ann.bsky.social' ) ) );
+		$ann     = $this->contact( 'Ann Example', array( array( $this->bluesky(), 'ann.example' ) ) );
 		$bob     = $this->contact( 'Bob Builder' );
-		$text    = 'Hi {{contact:' . $ann . '}} and {{contact:' . $bob . '|first}} see @new.bsky.social';
+		$text    = 'Hi {{contact:' . $ann . '}} and {{contact:' . $bob . '|first}} see @new.example';
 
 		$response = $this->call(
 			'POST',
@@ -276,16 +276,16 @@ class ComposerTest extends Outbound_TestCase {
 			array( 'text', 'mention', 'text', 'missing', 'text', 'new' ),
 			array_column( $preview['parts'], 'type' )
 		);
-		$this->assertSame( '@ann.bsky.social', $preview['parts'][1]['text'] );
+		$this->assertSame( '@ann.example', $preview['parts'][1]['text'] );
 		$this->assertSame( 'Bob', $preview['parts'][3]['text'] );
-		$this->assertSame( '@new.bsky.social', $preview['parts'][5]['text'] );
+		$this->assertSame( '@new.example', $preview['parts'][5]['text'] );
 		$this->assertSame( array( 'Bob Builder' ), $preview['missing'] );
-		$this->assertSame( array( 'new.bsky.social' ), $preview['new'] );
+		$this->assertSame( array( 'new.example' ), $preview['new'] );
 		$this->assertSame( 300, $preview['limit'] );
-		$this->assertSame( Graphemes::count( 'Hi @ann.bsky.social and Bob see @new.bsky.social' ), $preview['count'] );
+		$this->assertSame( Graphemes::count( 'Hi @ann.example and Bob see @new.example' ), $preview['count'] );
 		$this->assertFalse( $preview['over'] );
 		// A preview saves nothing.
-		$this->assertSame( 0, Contacts::find_by_handle( $this->bluesky(), 'new.bsky.social' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $this->bluesky(), 'new.example' ) );
 	}
 
 	public function test_a_preview_counts_against_the_limit(): void {
@@ -300,7 +300,7 @@ class ComposerTest extends Outbound_TestCase {
 	public function test_a_variant_preview_uses_its_handle_choice(): void {
 		$this->user();
 		$account   = $this->bluesky_account();
-		$contact   = $this->contact( 'Sam Two', array( array( $this->bluesky(), 'first.bsky.social' ), array( $this->bluesky(), 'second.bsky.social' ) ) );
+		$contact   = $this->contact( 'Sam Two', array( array( $this->bluesky(), 'first.example' ), array( $this->bluesky(), 'second.example' ) ) );
 		$broadcast = $this->broadcast( 'Hi {{contact:' . $contact . '}}' );
 		$variant   = $this->variant( $broadcast, $account );
 		$second    = Contacts::handles_on( $contact, $this->bluesky() )[1]['id'];
@@ -315,7 +315,7 @@ class ComposerTest extends Outbound_TestCase {
 			)
 		);
 		$preview  = $response->get_data()['previews'][0];
-		$this->assertSame( '@second.bsky.social', $preview['parts'][1]['text'] );
+		$this->assertSame( '@second.example', $preview['parts'][1]['text'] );
 		$this->assertCount( 1, $preview['several'] );
 		$this->assertSame( $contact, $preview['several'][0]['contact_id'] );
 		$this->assertSame( $second, $preview['several'][0]['chosen'] );
@@ -326,7 +326,7 @@ class ComposerTest extends Outbound_TestCase {
 		$this->user();
 		$account  = $this->bluesky_account();
 		$murtagh  = $this->contact( 'Murtagh Fitzgibbons Fraser' );
-		$jamie    = $this->contact( 'Jamie Fraser', array( array( $this->bluesky(), 'jamie.bsky.social' ) ) );
+		$jamie    = $this->contact( 'Jamie Fraser', array( array( $this->bluesky(), 'jamie.example' ) ) );
 		$claire   = $this->contact( 'Fraserclaire' );
 		$response = $this->call(
 			'GET',
@@ -357,7 +357,7 @@ class ComposerTest extends Outbound_TestCase {
 			'/composer/variants/' . $variant,
 			array(
 				'action'        => 'draft',
-				'text'          => 'Hello @someone.bsky.social',
+				'text'          => 'Hello @someone.example',
 				'first_comment' => 'More soon',
 				'ai_generated'  => true,
 			)
@@ -365,12 +365,12 @@ class ComposerTest extends Outbound_TestCase {
 		$this->assertSame( 200, $response->get_status() );
 		$data = $response->get_data();
 		$this->assertSame( 'draft', get_post_status( $variant ) );
-		$this->assertSame( 'Hello @someone.bsky.social', get_post_field( 'post_content', $variant ) );
+		$this->assertSame( 'Hello @someone.example', get_post_field( 'post_content', $variant ) );
 		$this->assertSame( 'More soon', Variants::first_comment( $variant ) );
 		$this->assertSame( '1', get_post_meta( $variant, Variants::META_AI, true ) );
 		$this->assertCount( 1, $data['added_contacts'] );
-		$this->assertSame( 'someone.bsky.social', $data['added_contacts'][0]['handle'] );
-		$this->assertSame( 'Hello @someone.bsky.social', $data['variant']['text'] );
+		$this->assertSame( 'someone.example', $data['added_contacts'][0]['handle'] );
+		$this->assertSame( 'Hello @someone.example', $data['variant']['text'] );
 		$this->assertTrue( $data['variant']['ai_generated'] );
 	}
 
@@ -462,7 +462,7 @@ class ComposerTest extends Outbound_TestCase {
 			'/composer/variants/' . $variant,
 			array(
 				'action'     => 'posted',
-				'remote_url' => 'https://bsky.app/profile/me.bsky.social/post/1',
+				'remote_url' => 'https://bsky.app/profile/me.example/post/1',
 			)
 		);
 		$this->assertSame( 409, $response->get_status(), 'Nothing was posted: same rule as the list.' );
@@ -558,7 +558,7 @@ class ComposerTest extends Outbound_TestCase {
 
 		$read = $this->call( 'GET', '/composer/variants/' . $variant )->get_data()['variant'];
 		$this->assertTrue( $read['sent'] );
-		$this->assertSame( 'https://bsky.app/profile/me.bsky.social/post/1', $read['remote_url'] );
+		$this->assertSame( 'https://bsky.app/profile/me.example/post/1', $read['remote_url'] );
 		$this->assertSame( '', $read['schedule'] );
 	}
 
@@ -608,7 +608,7 @@ class ComposerTest extends Outbound_TestCase {
 		$this->user();
 		$fedi      = $this->fedi_account();
 		$bluesky   = $this->bluesky_account();
-		$retired   = $this->bluesky_account( 'Old Bluesky', 'old.bsky.social' );
+		$retired   = $this->bluesky_account( 'Old Bluesky', 'old.example' );
 		$broadcast = $this->broadcast( 'Hello {{contact:7}}', array( 'tags' => array( 'news' ) ) );
 		$this->variant( $broadcast, $fedi );
 		$this->variant( $broadcast, $bluesky );

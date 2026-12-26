@@ -230,8 +230,8 @@ final class Rest_Variants {
 				'date' => 'asc' === $request->get_param( 'order' ) ? 'ASC' : 'DESC',
 				'ID'   => 'asc' === $request->get_param( 'order' ) ? 'ASC' : 'DESC',
 			),
-			// Only Outbound's variants: the wall's imported and logged entries have no broadcast.
-			'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- EXISTS on one indexed meta_key: finds the few variants among the wall's entries.
+			// Only Outbound's variants: the timeline's imported and logged entries have no broadcast.
+			'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- EXISTS on one indexed meta_key: finds the few variants among the timeline's entries.
 				array(
 					'key'     => Variants::META_BROADCAST,
 					'compare' => 'EXISTS',
@@ -308,7 +308,7 @@ final class Rest_Variants {
 
 	/**
 	 * A list's condition for someone who may not read every variant, so that pages and totals count what they see:
-	 * their own, what is published, other people's drafts with the wall's `edit_others_posts`, other people's posts
+	 * their own, what is published, other people's drafts with the timeline's `edit_others_posts`, other people's posts
 	 * in any other status with its `read_private_posts` (WordPress's own rules for reading one post). Each item is
 	 * still asked for by itself afterwards (Variant_Guard::allows()).
 	 *
@@ -407,7 +407,8 @@ final class Rest_Variants {
 	}
 
 	/**
-	 * DELETE /variants/<id>: deletes a variant not sent yet (a sent one is a wall record; one being sent is left alone).
+	 * DELETE /variants/<id>: deletes a variant not sent yet (a sent one is a timeline record; one being sent is left
+	 * alone).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error

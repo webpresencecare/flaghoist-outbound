@@ -20,8 +20,8 @@ const NETWORK = `E2E network ${ STAMP }`;
 const ACCOUNT = `E2E account ${ STAMP }`;
 const PROJECT = `E2E project ${ STAMP }`;
 const CONTACT = `Stampy${ STAMP } Person`;
-const FRIEND = `friend-${ STAMP }.bsky.social`;
-const TYPED = `typed-${ STAMP }.bsky.social`;
+const FRIEND = `friend-${ STAMP }.example`;
+const TYPED = `typed-${ STAMP }.example`;
 const TEXT = `Hello from the E2E run ${ STAMP } with `;
 const WP_PATH = process.env.E2E_WP_PATH
 	? [ `--path=${ process.env.E2E_WP_PATH }` ]
@@ -46,7 +46,7 @@ test.beforeAll( () => {
 			$n = Flaghoist\\Log\\Networks::insert( array( 'network_key' => 'e2e-${ STAMP }', 'label' => '${ NETWORK }', 'publisher' => 'bluesky', 'handle_style' => 'simple', 'url_template' => 'https://bsky.app/profile/{handle}' ) );
 			Flaghoist\\Outbound\\Publishing::set_network( $n, array( 'char_limit' => 300, 'mentions' => true ) );
 			$p = Flaghoist\\Log\\Workspaces::insert( array( 'name' => '${ PROJECT }' ) );
-			$a = Flaghoist\\Log\\Accounts::insert( array( 'label' => '${ ACCOUNT }', 'handle' => 'e2e-${ STAMP }.bsky.social', 'network_id' => $n, 'workspace_id' => $p ) );
+			$a = Flaghoist\\Log\\Accounts::insert( array( 'label' => '${ ACCOUNT }', 'handle' => 'e2e-${ STAMP }.example', 'network_id' => $n, 'workspace_id' => $p ) );
 			$c = Flaghoist\\Outbound\\Contacts::create( '${ CONTACT }' );
 			Flaghoist\\Outbound\\Contacts::add_handle( $c, $n, '${ FRIEND }' );
 			echo wp_json_encode( array( 'network' => $n, 'project' => $p, 'account' => $a, 'contact' => $c ) );

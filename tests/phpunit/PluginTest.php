@@ -1,9 +1,9 @@
 <?php
 /**
- * Start-up and Outbound's place on Flaghoist Log's wall: the plugin boots with Log, registers its post types, tags and
- * private statuses and its routes, and answers Log's hooks (the entry editor leaves unsent variants alone, an account
- * with variants still to go out stays active, an unsent variant's edit link opens the composer, a project or network
- * Outbound still uses cannot be deleted).
+ * Start-up and Outbound's place on Flaghoist Log's timeline: the plugin boots with Log, registers its post types, tags
+ * and private statuses and its routes, and answers Log's hooks (the entry editor leaves unsent variants alone, an
+ * account with variants still to go out stays active, an unsent variant's edit link opens the composer, a project or
+ * network Outbound still uses cannot be deleted).
  *
  * @package Flaghoist\Outbound
  */

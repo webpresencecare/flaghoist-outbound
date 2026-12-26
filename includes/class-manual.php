@@ -3,7 +3,7 @@
  * Manual accounts (no publisher, or set to manual): nothing is sent for them. An hour before a post is due, a reminder;
  * when it is due, an e-mail with the text ready to copy (mentions resolved for the network), the first comment, the link
  * and the pictures attached, and the variant waits as "Ready to post by hand" until someone marks it as posted (with its
- * address), which makes it a wall entry like a sent one.
+ * address), which makes it a timeline entry like a sent one.
  *
  * @package Flaghoist\Outbound
  */
@@ -55,8 +55,8 @@ final class Manual {
 	}
 
 	/**
-	 * Marks a variant as posted by hand: it becomes a wall entry like a sent one. The one set of rules for every screen:
-	 * only from MARKABLE, and only with the post's full http(s) address.
+	 * Marks a variant as posted by hand: it becomes a timeline entry like a sent one. The one set of rules for every
+	 * screen: only from MARKABLE, and only with the post's full http(s) address.
 	 *
 	 * @param int    $id  Variant id.
 	 * @param string $url The post's address on the platform.

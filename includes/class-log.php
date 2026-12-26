@@ -1,6 +1,6 @@
 <?php
 /**
- * The one place that talks to Flaghoist Log. Outbound keeps its variants as Log entries (the wall's post type) and
+ * The one place that talks to Flaghoist Log. Outbound keeps its variants as Log entries (the timeline's post type) and
  * uses Log's networks, accounts, projects and connection details; everything it needs from Log goes through here,
  * so a change in Log means editing this file only.
  *
@@ -68,7 +68,7 @@ final class Log {
 	// Names.
 
 	/**
-	 * The wall's post type (variants are entries of it).
+	 * The timeline's post type (variants are entries of it).
 	 *
 	 * @return string
 	 */
@@ -79,7 +79,7 @@ final class Log {
 	/**
 	 * Taxonomy names.
 	 *
-	 * @param string $which account, network, workspace, language, hashtag, kind.
+	 * @param string $which account, network, workspace (the projects), language, hashtag, kind.
 	 * @return string
 	 */
 	public static function taxonomy( string $which ): string {
@@ -183,7 +183,7 @@ final class Log {
 	}
 
 	/**
-	 * A project (Log calls them workspaces in code).
+	 * A project (`workspace` in Log's code).
 	 *
 	 * @param int $id Project id (term id).
 	 * @return array{id: int, name: string, slug: string, color: string}|null
@@ -408,7 +408,7 @@ final class Log {
 	}
 
 	/**
-	 * Tells Log the wall changed (year counts and caches).
+	 * Tells Log the timeline changed (year counts and caches).
 	 *
 	 * @return void
 	 */

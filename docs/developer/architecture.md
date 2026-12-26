@@ -4,6 +4,13 @@ Flaghoist Outbound writes once and sends to many accounts. It runs on the same s
 (`Requires Plugins: flaghoist-log`): Log owns the timeline, its networks, projects and accounts, and every account's
 connection details (secrets); Outbound owns broadcasts, contacts, the publishing settings, the queue and the publishers.
 
+**Names in the code.** Two things have one name on the screens and another in the code, in Flaghoist Log and so here. The
+**timeline** is `wall` in the code, and an **other timeline** (Outbound settings, Other timelines) is one of the `walls`:
+the classes `Walls` and `Rest_Walls`, the REST routes `walls`, the options `flaghoist_outbound_walls` and
+`flaghoist_outbound_secret_wall_<id>`, the meta `_flaghoist_outbound_walls`, the screen's folder `src/admin/walls`. A
+**project** is a `workspace`: an account's `workspace_id` and the filter `flaghoist_log_workspace_other_uses`, both
+Flaghoist Log's. Those names are stored on sites, so they stay.
+
 ## Data
 
 | What | Where | Owner |

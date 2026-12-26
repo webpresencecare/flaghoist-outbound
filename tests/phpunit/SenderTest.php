@@ -1,7 +1,7 @@
 <?php
 /**
- * Sending one variant: what the platform gets, and the wall entry it becomes (final HTML with linked handles, escaped
- * text, platform address and ids, duplicate index, hashtags), the first comment, the sent action.
+ * Sending one variant: what the platform gets, and the timeline entry it becomes (final HTML with linked handles,
+ * escaped text, platform address and ids, duplicate index, hashtags), the first comment, the sent action.
  *
  * @package Flaghoist\Outbound
  */

@@ -48,8 +48,8 @@ final class Plugin {
 	}
 
 	/**
-	 * Activation: the table, the queue's recurring event, and the wall pushes still waiting (deactivation dropped their
-	 * events; Flaghoist Log must be there to read them).
+	 * Activation: the table, the queue's recurring event, and the timeline pushes still waiting (deactivation dropped
+	 * their events; Flaghoist Log must be there to read them).
 	 *
 	 * @return void
 	 */

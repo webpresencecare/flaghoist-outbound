@@ -46,7 +46,7 @@ Misskey and Lemmy use their own APIs: post to them by hand.
 ### LinkedIn
 
 - **Access token**: an OAuth2 token from your own LinkedIn developer app, with the `w_member_social` scope. LinkedIn only
-  registers apps for a public HTTPS address: get it on the live site. Fill in **Token expires**.
+  registers apps for a public HTTPS address: get it on the site itself, at its public address. Fill in **Token expires**.
 - **Author**: who posts, `urn:li:person:…` for a profile or `urn:li:organization:…` for a company page.
 
 ### Facebook Pages

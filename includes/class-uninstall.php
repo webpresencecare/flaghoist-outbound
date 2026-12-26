@@ -9,9 +9,9 @@
  * Only where "Delete data on uninstall" is on (the network's setting, when the plugin ran network-wide, covers every
  * site; otherwise each site's own setting covers that site): contacts and their handles table, broadcasts and their
  * tags, the variants never sent, Outbound's meta on the sent ones and on Flaghoist Log's networks and accounts, the
- * remote walls, the options and transients.
+ * remote timelines, the options and transients.
  *
- * What stays: the sent variants, which are Flaghoist Log's wall entries now (with Log's cross-post group, so "Also
+ * What stays: the sent variants, which are Flaghoist Log's timeline entries now (with Log's cross-post group, so "Also
  * posted to" keeps working), and the accounts' connection details, which are Log's.
  *
  * Flaghoist Log may already be gone when this runs: nothing here needs it.
@@ -32,13 +32,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Uninstall {
 
-	/** The wall's post type when Flaghoist Log is not loaded (Log::post_type() otherwise). */
+	/** The timeline's post type when Flaghoist Log is not loaded (Log::post_type() otherwise). */
 	public const WALL_POST_TYPE = 'flaghoist_log_post';
 
-	/** The wall's "sent at" field when Flaghoist Log is not loaded (Log::meta_key( 'sent_at' ) otherwise). */
+	/** The timeline's "sent at" field when Flaghoist Log is not loaded (Log::meta_key( 'sent_at' ) otherwise). */
 	public const SENT_AT_META = '_flaghoist_log_sent_at';
 
-	/** The queue's events (Scheduler) and the pushes to other walls (Walls). */
+	/** The queue's events (Scheduler) and the pushes to other timelines (Walls). */
 	public const CRON_HOOKS = array( Scheduler::HOOK, Scheduler::RETRY_HOOK, Walls::PUSH_HOOK );
 
 	/** Prefix of every option, meta key and transient of the plugin. */
@@ -155,8 +155,8 @@ final class Uninstall {
 	}
 
 	/**
-	 * Deletes the variants never sent (sent ones are the wall's entries: they stay, also in the trash, and when they
-	 * were restored from it or switched back to draft: the time they went out is still on them).
+	 * Deletes the variants never sent (sent ones are the timeline's entries: they stay, also in the trash, and when
+	 * they were restored from it or switched back to draft: the time they went out is still on them).
 	 *
 	 * @return void
 	 */
@@ -209,7 +209,7 @@ final class Uninstall {
 	}
 
 	/**
-	 * Deletes the plugin's meta keys from every post (sent variants keep their wall fields) or every term (Log's
+	 * Deletes the plugin's meta keys from every post (sent variants keep their timeline fields) or every term (Log's
 	 * networks and accounts keep everything else).
 	 *
 	 * @param string $type post or term.
@@ -226,8 +226,8 @@ final class Uninstall {
 	}
 
 	/**
-	 * Deletes the remote walls with their application passwords (Walls::delete_all(), which needs Flaghoist Log); when
-	 * Log is gone, delete_options() removes the walls and passwords with the other options.
+	 * Deletes the remote timelines with their application passwords (Walls::delete_all(), which needs Flaghoist Log);
+	 * when Log is gone, delete_options() removes the timelines and passwords with the other options.
 	 *
 	 * @return void
 	 */
@@ -263,7 +263,7 @@ final class Uninstall {
 	}
 
 	/**
-	 * The wall's post type.
+	 * The timeline's post type.
 	 *
 	 * @return string
 	 */

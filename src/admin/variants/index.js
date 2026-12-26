@@ -2,7 +2,7 @@
  * Posts: every variant (one per account a post goes to) in a DataViews table, read page by page from the server
  * (Rest_Variants). Without a status filter it shows everything not sent yet and what was sent in the last 30 days.
  * Row actions: edit in the composer, send now, back to draft, retry, mark as posted (manual accounts), delete (never a
- * sent one), and view on the wall.
+ * sent one), and view on the timeline.
  */
 import apiFetch from '@wordpress/api-fetch';
 import { Button, ExternalLink, TextControl } from '@wordpress/components';

@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: flaghoist-log
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,12 @@ Contacts are private notes about real people (names and public handles), visible
 Deleting the plugin stops its scheduled tasks and always deletes the saved application passwords of your other timelines, on every site. If you chose so in its settings, it also deletes its data on the site (on every site, when the network chose so): contacts and their handles, posts not sent yet, broadcasts and tags, publishing settings, other timelines. If you did not, that data stays for a later installation, where each other timeline asks for its password again. What was sent stays on the timeline: it is Flaghoist Log's.
 
 == Changelog ==
+
+= 0.1.8 =
+* No change in behavior.
+* Outbound settings, Accounts: the help under LinkedIn's access token says to get the token on the site itself, at its public address.
+* The release zip now holds a translations template (languages/flaghoist-outbound.pot) and build/third-party-notices.txt: the npm packages inside the built scripts, each with its version and license.
+* Docs: Writing and sending says where its example names come from; the developer docs explain the names in the code that differ from the screens' (wall for the timeline and for an other timeline, workspace for a project); the readme says what the browser tests need.
 
 = 0.1.7 =
 * Comments, docs and test data tidied. No change in behavior.

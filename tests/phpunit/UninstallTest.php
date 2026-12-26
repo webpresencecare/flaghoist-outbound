@@ -1,7 +1,7 @@
 <?php
 /**
  * Uninstall on a network: the queue's events always go; the data only with the opt-in (a site's covers that site, the
- * network's covers every site). Sent variants stay on the wall without Outbound's fields; Log's accounts and their
+ * network's covers every site). Sent variants stay on the timeline without Outbound's fields; Log's accounts and their
  * connection details stay; Outbound's own secrets, options and transients go.
  *
  * @package Flaghoist\Outbound
@@ -65,7 +65,7 @@ class UninstallTest extends Outbound_TestCase {
 				'access_token' => 'log-token',
 			)
 		);
-		$contact   = $this->contact( 'Ada Lovelace', array( array( $network, 'ada@example.social' ) ) );
+		$contact   = $this->contact( 'Ada Lovelace', array( array( $network, 'ada@social.example' ) ) );
 		$broadcast = $this->broadcast( 'Hello {{contact:' . $contact . '}}', array( 'tags' => array( 'uninstall-tag' ) ) );
 		$draft     = $this->variant( $broadcast, $account );
 		$scheduled = $this->variant( $broadcast, $account );
@@ -164,7 +164,7 @@ class UninstallTest extends Outbound_TestCase {
 		$this->assertNull( get_post( $data['trashed_draft'] ), 'An unsent variant in the trash goes too.' );
 		$this->assertNull( term_exists( 'uninstall-tag', Broadcasts::TAG ) );
 
-		// The sent variants are the wall's: they stay, with Log's fields, without Outbound's.
+		// The sent variants are the timeline's: they stay, with Log's fields, without Outbound's.
 		$this->assertSame( 'publish', get_post_status( $data['sent'] ) );
 		$this->assertSame( 'trash', get_post_status( $data['trashed_sent'] ), 'A sent entry in the trash is still the wall’s.' );
 		$this->assertSame( 'draft', get_post_status( $data['restored_sent'] ), 'A sent entry restored from the trash is still the wall’s.' );

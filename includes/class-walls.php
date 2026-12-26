@@ -1,22 +1,23 @@
 <?php
 /**
- * Other walls: other sites running Flaghoist Log (0.2.0 or later) that get a copy of what is sent here. Each wall has
- * an address, the user name and application password of a user with the Author role there, and the projects whose
- * posts go to it. After each send (`flaghoist_outbound_sent`) a single cron event per wall (`flaghoist_outbound_push`) uploads the
- * variant's pictures through core's media route, then posts the finished entry to Log's incoming route.
+ * Other timelines (`walls` in the code, as the timeline is `wall` in Flaghoist Log's): other sites running Flaghoist
+ * Log (0.2.0 or later) that get a copy of what is sent here. Each timeline has an address, the user name and
+ * application password of a user with the Author role there, and the projects whose posts go to it. After each send
+ * (`flaghoist_outbound_sent`) a single cron event per timeline (`flaghoist_outbound_push`) uploads the variant's
+ * pictures through core's media route, then posts the finished entry to Log's incoming route.
  *
- * Model: option `flaghoist_outbound_walls` (list of walls; ids never reused, the last one in
- * `flaghoist_outbound_walls_last_id`), passwords encrypted (Secrets, options `flaghoist_outbound_secret_wall_<id>`), never
- * returned or logged. Per variant, Variants::META_WALLS holds JSON `{ "<wall id>": { post_id, url, error, at, tries, media } }`
- * (`media`: this site's attachment id → the wall's, so a retry never uploads a picture twice); META_FAILING marks
- * variants with a record still without an entry there (waiting or failed), for the screen's list, Retry and
- * reschedule_pending().
+ * Model: option `flaghoist_outbound_walls` (list of timelines; ids never reused, the last one in
+ * `flaghoist_outbound_walls_last_id`), passwords encrypted (Secrets, options `flaghoist_outbound_secret_wall_<id>`),
+ * never returned or logged. Per variant, Variants::META_WALLS holds JSON `{ "<wall id>": { post_id, url, error, at,
+ * tries, media } }` (`media`: this site's attachment id → the timeline's, so a retry never uploads a picture twice);
+ * META_FAILING marks variants with a record still without an entry there (waiting or failed), for the screen's list,
+ * Retry and reschedule_pending().
  *
  * A failure never touches the variant's own status. Retries with back-off (5 tries, at most an hour apart) for
  * answers that may change (no connection, 5xx, 408, 429); a refusal (wrong password, no matching account) waits for
- * the Retry button. The wall answers a post it already has with its entry, so a retry is always safe. One push per
- * variant and wall runs at a time (a lock row in the options table). Changing a wall's host drops its saved password:
- * it is never sent to a host it was not made for.
+ * the Retry button. The timeline answers a post it already has with its entry, so a retry is always safe. One push per
+ * variant and timeline runs at a time (a lock row in the options table). Changing a timeline's host drops its saved
+ * password: it is never sent to a host it was not made for.
  *
  * @package Flaghoist\Outbound
  */
@@ -32,23 +33,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Remote walls and pushing to them.
+ * Remote timelines and pushing to them.
  *
  * @phpstan-type Wall array{id: int, label: string, url: string, username: string, project_ids: list<int>, active: bool}
  * @phpstan-type Push array{post_id: int, url: string, error: string, at: string, tries: int, media: array<int, int>}
  */
 final class Walls {
 
-	/** Option: the walls. */
+	/** Option: the timelines. */
 	public const OPTION = 'flaghoist_outbound_walls';
 
-	/** Option: the last wall id given (ids are never reused: records on variants are keyed by them). */
+	/** Option: the last timeline id given (ids are never reused: records on variants are keyed by them). */
 	public const LAST_ID_OPTION = 'flaghoist_outbound_walls_last_id';
 
-	/** Single cron event: push one variant to one wall (args: variant id, wall id). */
+	/** Single cron event: push one variant to one timeline (args: variant id, timeline id). */
 	public const PUSH_HOOK = 'flaghoist_outbound_push';
 
-	/** Meta on a variant: '1' while one of its existing walls has no entry yet (waiting or failed). */
+	/** Meta on a variant: '1' while one of its existing timelines has no entry yet (waiting or failed). */
 	public const META_FAILING = '_flaghoist_outbound_walls_failing';
 
 	/** Tries before giving up (the Retry button starts again). */
@@ -82,7 +83,7 @@ final class Walls {
 	// Model.
 
 	/**
-	 * Every wall.
+	 * Every timeline.
 	 *
 	 * @return list<Wall>
 	 */
@@ -98,7 +99,7 @@ final class Walls {
 	}
 
 	/**
-	 * A wall.
+	 * A timeline.
 	 *
 	 * @param int $id Wall id.
 	 * @return Wall|null
@@ -113,7 +114,7 @@ final class Walls {
 	}
 
 	/**
-	 * The active walls that get a project's posts.
+	 * The active timelines that get a project's posts.
 	 *
 	 * @param int $project_id Project id (Log's).
 	 * @return list<Wall>
@@ -126,7 +127,7 @@ final class Walls {
 	}
 
 	/**
-	 * Creates a wall (id 0) or changes one (only the fields given). A password given replaces the saved one.
+	 * Creates a timeline (id 0) or changes one (only the fields given). A password given replaces the saved one.
 	 *
 	 * @param array<string, mixed> $data label, url, username, project_ids, active, password.
 	 * @param int                  $id   Wall id, 0 for a new one.
@@ -201,7 +202,7 @@ final class Walls {
 			Secrets::delete( self::secret_name( $wall['id'] ) );
 		}
 		if ( null !== $before && $wall['active'] && ( ! $before['active'] || array_diff( $wall['project_ids'], $before['project_ids'] ) ) ) {
-			// Pushes left waiting while the wall was paused, or not yet for that project, can go now.
+			// Pushes left waiting while the timeline was paused, or not yet for that project, can go now.
 			self::reschedule_pending( $wall['id'] );
 		}
 		if ( '' !== $password && ! Secrets::set( self::secret_name( $wall['id'] ), $password ) ) {
@@ -211,10 +212,10 @@ final class Walls {
 	}
 
 	/**
-	 * Deletes a wall and its password (what was already sent stays there).
+	 * Deletes a timeline and its password (what was already sent stays there).
 	 *
 	 * @param int $id Wall id.
-	 * @return bool False when there was no such wall.
+	 * @return bool False when there was no such timeline.
 	 */
 	public static function delete( int $id ): bool {
 		$walls = self::all();
@@ -228,7 +229,7 @@ final class Walls {
 	}
 
 	/**
-	 * Removes every wall, password and option (for the uninstaller).
+	 * Removes every timeline, password and option (for the uninstaller).
 	 *
 	 * @return void
 	 */
@@ -241,7 +242,7 @@ final class Walls {
 	}
 
 	/**
-	 * The secret's name for a wall (Secrets::option() gives its option).
+	 * The secret's name for a timeline (Secrets::option() gives its option).
 	 *
 	 * @param int $id Wall id.
 	 * @return string
@@ -251,7 +252,7 @@ final class Walls {
 	}
 
 	/**
-	 * Whether a wall has its application password saved.
+	 * Whether a timeline has its application password saved.
 	 *
 	 * @param int $id Wall id.
 	 * @return bool
@@ -261,7 +262,7 @@ final class Walls {
 	}
 
 	/**
-	 * A wall's application password ('' when none, or when it no longer decrypts: the site's salts changed). Never
+	 * A timeline's application password ('' when none, or when it no longer decrypts: the site's salts changed). Never
 	 * print, return or log it.
 	 *
 	 * @param int $id Wall id.
@@ -272,9 +273,9 @@ final class Walls {
 	}
 
 	/**
-	 * A wall's fields, typed.
+	 * A timeline's fields, typed.
 	 *
-	 * @param array<string, mixed> $wall Stored wall.
+	 * @param array<string, mixed> $wall Stored timeline.
 	 * @return Wall
 	 */
 	private static function shape( array $wall ): array {
@@ -313,7 +314,7 @@ final class Walls {
 	}
 
 	/**
-	 * The host (and port) of a wall's address: what a password is bound to.
+	 * The host (and port) of a timeline's address: what a password is bound to.
 	 *
 	 * @param string $url Address.
 	 * @return string
@@ -337,7 +338,7 @@ final class Walls {
 	// Records on variants.
 
 	/**
-	 * A variant's push records, by wall id.
+	 * A variant's push records, by timeline id.
 	 *
 	 * @param int $variant_id Variant id.
 	 * @return array<int, Push>
@@ -378,7 +379,7 @@ final class Walls {
 	}
 
 	/**
-	 * Saves one wall's record on a variant, and the failure mark.
+	 * Saves one timeline's record on a variant, and the failure mark.
 	 *
 	 * @param int                  $variant_id Variant id.
 	 * @param int                  $wall_id    Wall id.
@@ -399,7 +400,7 @@ final class Walls {
 		foreach ( $records as $id => $one ) {
 			$one['media'] = (object) $one['media'];
 			$json[ $id ]  = $one;
-			// Waiting or failed: either way not there yet. A deleted wall's record never will be.
+			// Waiting or failed: either way not there yet. A deleted timeline's record never will be.
 			$failing = $failing || ( 0 === $one['post_id'] && isset( $walls[ $id ] ) );
 		}
 		update_post_meta( $variant_id, Variants::META_WALLS, wp_slash( (string) wp_json_encode( (object) $json ) ) );
@@ -429,7 +430,7 @@ final class Walls {
 	// Sending.
 
 	/**
-	 * After a send: one push per wall of the variant's project (published variants only: a private one stays here).
+	 * After a send: one push per timeline of the variant's project (published variants only: a private one stays here).
 	 *
 	 * @param int $variant_id Variant id.
 	 * @return void
@@ -466,7 +467,7 @@ final class Walls {
 	}
 
 	/**
-	 * The cron event: pushes a variant to a wall.
+	 * The cron event: pushes a variant to a timeline.
 	 *
 	 * @param int|string $variant_id Variant id.
 	 * @param int|string $wall_id    Wall id.
@@ -477,13 +478,14 @@ final class Walls {
 	}
 
 	/**
-	 * Pushes a variant to a wall now: pictures first (once each), then the entry. Only one push of a variant to a wall
-	 * runs at a time: another one (the Retry button during an automatic try, two cron runs) finds the lock and stops.
+	 * Pushes a variant to a timeline now: pictures first (once each), then the entry. Only one push of a variant to a
+	 * timeline runs at a time: another one (the Retry button during an automatic try, two cron runs) finds the lock and
+	 * stops.
 	 *
 	 * @param int $variant_id Variant id.
 	 * @param int $wall_id    Wall id.
-	 * @return Push|null The record, or null when there is nothing to do (no such wall or variant, not published,
-	 *                   the wall paused or no longer for that project, another push of it running).
+	 * @return Push|null The record, or null when there is nothing to do (no such timeline or variant, not published,
+	 *                   the timeline paused or no longer for that project, another push of it running).
 	 */
 	public static function push_now( int $variant_id, int $wall_id ): ?array {
 		$wall = self::get( $wall_id );
@@ -581,7 +583,7 @@ final class Walls {
 	}
 
 	/**
-	 * The lock's option name for a variant and a wall.
+	 * The lock's option name for a variant and a timeline.
 	 *
 	 * @param int $variant_id Variant id.
 	 * @param int $wall_id    Wall id.
@@ -663,7 +665,7 @@ final class Walls {
 	}
 
 	/**
-	 * Pushes again what failed for a wall (or one variant of it): tries start over.
+	 * Pushes again what failed for a timeline (or one variant of it): tries start over.
 	 *
 	 * @param int $wall_id    Wall id.
 	 * @param int $variant_id One variant, 0 for every failed one.
@@ -692,10 +694,10 @@ final class Walls {
 
 	/**
 	 * Plans a push for every record still waiting (no entry there, no error) that has no event: after the plugin was
-	 * deactivated (which drops every event), or when a wall comes back from a pause or gets a project. Failed records
-	 * keep waiting for Retry. For Plugin::activate().
+	 * deactivated (which drops every event), or when a timeline comes back from a pause or gets a project. Failed
+	 * records keep waiting for Retry. For Plugin::activate().
 	 *
-	 * @param int $wall_id One wall, 0 for every wall.
+	 * @param int $wall_id One timeline, 0 for every timeline.
 	 * @return int How many were planned.
 	 */
 	public static function reschedule_pending( int $wall_id = 0 ): int {
@@ -715,7 +717,7 @@ final class Walls {
 	}
 
 	/**
-	 * Variants with a record not yet on its wall (waiting or failed), newest first.
+	 * Variants with a record not yet on its timeline (waiting or failed), newest first.
 	 *
 	 * @param int $limit How many at most.
 	 * @return list<int>
@@ -798,7 +800,7 @@ final class Walls {
 	}
 
 	/**
-	 * The cross-post group on other walls: this site's whole home address (hashed) and the broadcast, so groups of
+	 * The cross-post group on other timelines: this site's whole home address (hashed) and the broadcast, so groups of
 	 * different senders never meet, sites of one subdirectory network included (they share a host, not post ids).
 	 *
 	 * @param int $broadcast_id Broadcast id.
@@ -813,7 +815,7 @@ final class Walls {
 	 *
 	 * @param int                  $variant_id Variant id.
 	 * @param array<string, mixed> $account    Its account.
-	 * @param array<int, int>      $media      This site's attachment id → the wall's.
+	 * @param array<int, int>      $media      This site's attachment id → the timeline's.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	private static function item( int $variant_id, array $account, array $media ) {
@@ -875,12 +877,12 @@ final class Walls {
 	}
 
 	/**
-	 * Uploads a picture to a wall's Media Library, with its alt text (a query argument: the body is the file).
+	 * Uploads a picture to a timeline's Media Library, with its alt text (a query argument: the body is the file).
 	 *
 	 * @param array<string, mixed> $wall Wall.
 	 * @param string               $password      Application password.
 	 * @param int                  $attachment_id This site's attachment.
-	 * @return int|WP_Error The wall's attachment id.
+	 * @return int|WP_Error The timeline's attachment id.
 	 *
 	 * @phpstan-param Wall $wall
 	 */
@@ -910,7 +912,7 @@ final class Walls {
 		$route = 'wp/v2/media';
 		$alt   = mb_substr( trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ), 0, 1000 );
 		if ( '' !== $alt ) {
-			// Without it, the wall gives the picture its default alt text.
+			// Without it, the timeline gives the picture its default alt text.
 			$route = add_query_arg( 'alt_text', rawurlencode( $alt ), $route );
 		}
 		$answer = self::request(
@@ -936,7 +938,8 @@ final class Walls {
 	}
 
 	/**
-	 * Checks a wall: the password works, and which of this site's accounts (in the wall's projects) have a match there.
+	 * Checks a timeline: the password works, and which of this site's accounts (in the timeline's projects) have a
+	 * match there.
 	 *
 	 * @param int $wall_id Wall id.
 	 * @return array{version: string, matched: list<array<string, mixed>>, missing: list<array<string, mixed>>}|WP_Error
@@ -1001,7 +1004,7 @@ final class Walls {
 	}
 
 	/**
-	 * A request to a wall's REST API, signed in with the application password. https only, no redirects followed.
+	 * A request to a timeline's REST API, signed in with the application password. https only, no redirects followed.
 	 *
 	 * @param array<string, mixed>  $wall     Wall.
 	 * @param string                $password Application password.
@@ -1011,7 +1014,7 @@ final class Walls {
 	 * @param array<string, string> $headers  More headers.
 	 * @param int                   $timeout  Seconds.
 	 * @return array{code: int, body: array<string, mixed>}|WP_Error Errors carry `retry` (worth trying again),
-	 *                                                               `remote_code` (the wall's error code).
+	 *                                                               `remote_code` (the timeline's error code).
 	 *
 	 * @phpstan-param Wall $wall
 	 */

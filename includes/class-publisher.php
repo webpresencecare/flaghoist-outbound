@@ -2,8 +2,8 @@
 /**
  * A publisher sends one variant to one protocol (the `publisher` of the account's Flaghoist Log network): Fediverse,
  * Bluesky, LinkedIn, Facebook Pages, WordPress sites. It receives the account's credentials and the post, ready to send
- * (mentions resolved), and answers with where the post went, or throws a Publish_Exception. Retries, review and the wall
- * entry are the Scheduler's and the Sender's business, never a publisher's.
+ * (mentions resolved), and answers with where the post went, or throws a Publish_Exception. Retries, review and the
+ * timeline entry are the Scheduler's and the Sender's business, never a publisher's.
  *
  * Requests: an address the owner typed (a Fediverse server, a Bluesky PDS, a WordPress site) goes through
  * `wp_safe_remote_request()` and must be https (a token goes along); fixed platform hosts through `wp_remote_request()`.

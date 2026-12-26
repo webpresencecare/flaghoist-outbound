@@ -68,7 +68,7 @@ class ContactsRestTest extends Outbound_TestCase {
 
 	public function test_the_list_is_paged_sorted_and_searched_on_the_server(): void {
 		$fedi = $this->network();
-		$this->contact( 'Qwx Carol', array( array( $fedi, 'carol@example.social' ) ) );
+		$this->contact( 'Qwx Carol', array( array( $fedi, 'carol@social.example' ) ) );
 		$this->contact( 'Qwx Alice', array(), array( 'Ally' ) );
 		$this->contact( 'Qwx Bob' );
 
@@ -106,7 +106,7 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertSame( array( 'Qwx Carol', 'Qwx Bob', 'Qwx Alice' ), array_column( $desc['items'], 'name' ) );
 
 		$this->assertSame( array( 'Qwx Alice' ), array_column( $this->call( 'GET', '/contacts', array( 'search' => 'ally' ) )->get_data()['items'], 'name' ), 'An alternative name.' );
-		$this->assertSame( array( 'Qwx Carol' ), array_column( $this->call( 'GET', '/contacts', array( 'search' => '@carol@example' ) )->get_data()['items'], 'name' ), 'A handle.' );
+		$this->assertSame( array( 'Qwx Carol' ), array_column( $this->call( 'GET', '/contacts', array( 'search' => '@carol@social' ) )->get_data()['items'], 'name' ), 'A handle.' );
 		$none = $this->call( 'GET', '/contacts', array( 'search' => 'nobody-has-this-qwx' ) )->get_data();
 		$this->assertSame( array(), $none['items'] );
 		$this->assertSame( 0, $none['total'] );
@@ -118,9 +118,9 @@ class ContactsRestTest extends Outbound_TestCase {
 	public function test_the_list_filters_by_network_and_by_added_from_a_text(): void {
 		$fedi  = $this->network();
 		$bsky  = $this->bluesky();
-		$jane  = $this->contact( 'Qwx Jane', array( array( $bsky, 'jane.bsky.social' ) ) );
-		$john  = $this->contact( 'Qwx John', array( array( $fedi, 'john@example.social' ) ) );
-		$typed = $this->contact( 'Qwx Typed', array( array( $fedi, 'typed@example.social' ) ) );
+		$jane  = $this->contact( 'Qwx Jane', array( array( $bsky, 'jane.example' ) ) );
+		$john  = $this->contact( 'Qwx John', array( array( $fedi, 'john@social.example' ) ) );
+		$typed = $this->contact( 'Qwx Typed', array( array( $fedi, 'typed@social.example' ) ) );
 		update_post_meta( $typed, Contacts::META_FROM_TEXT, '2026-11-12 10:00:00' );
 
 		$on_bluesky = $this->call(
@@ -158,7 +158,7 @@ class ContactsRestTest extends Outbound_TestCase {
 	public function test_an_item_has_its_names_and_linked_handles(): void {
 		$bsky = $this->bluesky();
 		$fedi = $this->network();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $bsky, 'jane.bsky.social' ) ), array( 'Janie' ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $bsky, 'jane.example' ) ), array( 'Janie' ) );
 
 		$response = $this->call( 'GET', '/contacts/' . $id );
 
@@ -169,8 +169,8 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertSame( array( 'Janie' ), $item['aliases'] );
 		$this->assertSame( '', $item['from_text'] );
 		$this->assertSame( array( 'Bluesky', 'Fediverse' ), array_column( $item['handles'], 'network' ) );
-		$this->assertSame( 'https://bsky.app/profile/jane.bsky.social', $item['handles'][0]['url'] );
-		$this->assertSame( 'https://example.social/@jane', $item['handles'][1]['url'] );
+		$this->assertSame( 'https://bsky.app/profile/jane.example', $item['handles'][0]['url'] );
+		$this->assertSame( 'https://social.example/@jane', $item['handles'][1]['url'] );
 		$this->assertSame( '', $item['handles'][1]['profile_url'], 'Only an address given by hand.' );
 		$this->assertSame( 404, $this->call( 'GET', '/contacts/999999' )->get_status() );
 		$this->assertSame( 404, $this->call( 'GET', '/contacts/' . self::factory()->post->create() )->get_status(), 'Another post type.' );
@@ -189,7 +189,7 @@ class ContactsRestTest extends Outbound_TestCase {
 					array(
 						'id'          => 0,
 						'network_id'  => $fedi,
-						'handle'      => '@jane@example.social',
+						'handle'      => '@jane@social.example',
 						'profile_url' => '',
 					),
 					array(
@@ -198,7 +198,7 @@ class ContactsRestTest extends Outbound_TestCase {
 					),
 					array(
 						'network_id' => $fedi,
-						'handle'     => 'JANE@example.social',
+						'handle'     => 'JANE@social.example',
 					),
 				),
 			)
@@ -208,7 +208,7 @@ class ContactsRestTest extends Outbound_TestCase {
 		$item = $response->get_data();
 		$this->assertSame( 'Jane Doe', $item['name'] );
 		$this->assertSame( array( 'J. Doe', 'Doe Jane' ), $item['aliases'], 'The name itself left out; a comma would split a name.' );
-		$this->assertSame( array( 'jane@example.social' ), array_column( $item['handles'], 'handle' ) );
+		$this->assertSame( array( 'jane@social.example' ), array_column( $item['handles'], 'handle' ) );
 		$this->assertTrue( Contacts::exists( $item['id'] ) );
 	}
 
@@ -244,15 +244,15 @@ class ContactsRestTest extends Outbound_TestCase {
 	public function test_editing_keeps_the_handles_ids_and_marks_the_contact_checked(): void {
 		$fedi = $this->network();
 		$bsky = $this->bluesky();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $fedi, 'old@example.social' ) ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $fedi, 'old@social.example' ) ) );
 		update_post_meta( $id, Contacts::META_FROM_TEXT, '2026-11-12 10:00:00' );
 		$ids       = array_column( Contacts::handles( $id ), 'id', 'handle' );
 		$broadcast = $this->broadcast( 'Hello {{contact:' . $id . '}}' );
 		$account   = $this->account();
 		$kept      = $this->variant( $broadcast, $account );
 		$dropped   = $this->variant( $broadcast, $account );
-		Mentions::set_choices( $kept, array( $id => $ids['jane@example.social'] ) );
-		Mentions::set_choices( $dropped, array( $id => $ids['old@example.social'] ) );
+		Mentions::set_choices( $kept, array( $id => $ids['jane@social.example'] ) );
+		Mentions::set_choices( $dropped, array( $id => $ids['old@social.example'] ) );
 
 		$response = $this->call(
 			'POST',
@@ -262,7 +262,7 @@ class ContactsRestTest extends Outbound_TestCase {
 				'aliases' => array( 'Jane Doe' ),
 				'handles' => array(
 					array(
-						'id'          => $ids['jane@example.social'],
+						'id'          => $ids['jane@social.example'],
 						'network_id'  => $fedi,
 						'handle'      => 'jane@new.example',
 						'profile_url' => 'https://new.example/@jane',
@@ -270,7 +270,7 @@ class ContactsRestTest extends Outbound_TestCase {
 					array(
 						'id'         => 0,
 						'network_id' => $bsky,
-						'handle'     => 'jane.bsky.social',
+						'handle'     => 'jane.example',
 					),
 				),
 			)
@@ -283,26 +283,26 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertSame( '', $item['from_text'], 'Saved here: checked.' );
 		$this->assertSame( '', get_post_meta( $id, Contacts::META_FROM_TEXT, true ) );
 		$handles = array_column( Contacts::handles( $id ), null, 'handle' );
-		$this->assertSame( array( 'jane.bsky.social', 'jane@new.example' ), array_keys( $handles ) );
-		$this->assertSame( $ids['jane@example.social'], $handles['jane@new.example']['id'], 'Changed in place.' );
+		$this->assertSame( array( 'jane.example', 'jane@new.example' ), array_keys( $handles ) );
+		$this->assertSame( $ids['jane@social.example'], $handles['jane@new.example']['id'], 'Changed in place.' );
 		$this->assertSame( 'https://new.example/@jane', $handles['jane@new.example']['profile_url'] );
-		$this->assertSame( array( $id => $ids['jane@example.social'] ), Mentions::choices( $kept ) );
+		$this->assertSame( array( $id => $ids['jane@social.example'] ), Mentions::choices( $kept ) );
 		$this->assertSame( array(), Mentions::choices( $dropped ), 'The choice of a removed handle goes.' );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'old@example.social' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'old@social.example' ) );
 	}
 
 	public function test_editing_only_the_name_keeps_the_rest(): void {
 		$fedi = $this->network();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ), array( 'Janie' ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ), array( 'Janie' ) );
 		$item = $this->call( 'POST', '/contacts/' . $id, array( 'name' => 'Jane Q. Doe' ) )->get_data();
 		$this->assertSame( array( 'Janie' ), $item['aliases'] );
-		$this->assertSame( array( 'jane@example.social' ), array_column( $item['handles'], 'handle' ) );
+		$this->assertSame( array( 'jane@social.example' ), array_column( $item['handles'], 'handle' ) );
 		$this->assertSame( 404, $this->call( 'POST', '/contacts/999999', array( 'name' => 'x' ) )->get_status() );
 	}
 
 	public function test_deleting_writes_the_name_into_texts_not_sent_yet(): void {
 		$fedi      = $this->network();
-		$id        = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
+		$id        = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
 		$other     = $this->contact( 'John Roe' );
 		$broadcast = $this->broadcast( 'Hi {{contact:' . $id . '}} and {{contact:' . $id . '|first}}, with {{contact:' . $other . '}}!' );
 
@@ -317,7 +317,7 @@ class ContactsRestTest extends Outbound_TestCase {
 			$response->get_data()
 		);
 		$this->assertFalse( Contacts::exists( $id ) );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@example.social' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@social.example' ) );
 		$this->assertSame( 'Hi Jane Doe and Jane, with {{contact:' . $other . '}}!', get_post_field( 'post_content', $broadcast ) );
 		$this->assertSame( 404, $this->call( 'DELETE', '/contacts/' . $id )->get_status() );
 	}
@@ -338,8 +338,8 @@ class ContactsRestTest extends Outbound_TestCase {
 
 	public function test_merging_through_the_route(): void {
 		$fedi = $this->network();
-		$keep = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
-		$gone = $this->contact( 'J. Doe', array( array( $fedi, 'jdoe@example.social' ) ) );
+		$keep = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
+		$gone = $this->contact( 'J. Doe', array( array( $fedi, 'jdoe@social.example' ) ) );
 
 		$response = $this->call(
 			'POST',
@@ -386,7 +386,7 @@ class ContactsRestTest extends Outbound_TestCase {
 
 	public function test_splitting_through_the_route(): void {
 		$fedi    = $this->network();
-		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $fedi, 'john@example.social' ) ) );
+		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $fedi, 'john@social.example' ) ) );
 		$handles = array_column( Contacts::handles( $id ), 'id', 'handle' );
 
 		$all = $this->call(
@@ -403,7 +403,7 @@ class ContactsRestTest extends Outbound_TestCase {
 			'POST',
 			'/contacts/' . $id . '/split',
 			array(
-				'handles' => array( $handles['john@example.social'] ),
+				'handles' => array( $handles['john@social.example'] ),
 				'name'    => 'John Doe',
 			)
 		);
@@ -411,8 +411,8 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertSame( 201, $response->get_status() );
 		$data = $response->get_data();
 		$this->assertSame( 'John Doe', $data['contact']['name'] );
-		$this->assertSame( array( 'john@example.social' ), array_column( $data['contact']['handles'], 'handle' ) );
-		$this->assertSame( array( 'jane@example.social' ), array_column( $data['original']['handles'], 'handle' ) );
+		$this->assertSame( array( 'john@social.example' ), array_column( $data['contact']['handles'], 'handle' ) );
+		$this->assertSame( array( 'jane@social.example' ), array_column( $data['original']['handles'], 'handle' ) );
 		$this->assertSame(
 			404,
 			$this->call(
@@ -438,7 +438,7 @@ class ContactsRestTest extends Outbound_TestCase {
 
 	public function test_export_gives_the_file_content_never_cached(): void {
 		$fedi = $this->network();
-		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
+		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
 
 		$json = $this->call( 'GET', '/contacts/export', array( 'format' => 'json' ) );
 		$this->assertSame( 200, $json->get_status() );
@@ -455,7 +455,7 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertStringEndsWith( '.csv', $csv['filename'] );
 		$this->assertStringStartsWith( "\xEF\xBB\xBFcontact,name,alternative_names,network,handle,profile_url", $csv['content'] );
 		// PHP's CSV writer quotes a cell with a space.
-		$this->assertStringContainsString( '"Jane Doe",,fedi,jane@example.social,', $csv['content'] );
+		$this->assertStringContainsString( '"Jane Doe",,fedi,jane@social.example,', $csv['content'] );
 
 		$this->assertSame( 400, $this->call( 'GET', '/contacts/export', array( 'format' => 'xml' ) )->get_status() );
 	}
@@ -473,7 +473,7 @@ class ContactsRestTest extends Outbound_TestCase {
 						'handles' => array(
 							array(
 								'network'     => 'fedi',
-								'handle'      => 'imported@example.social',
+								'handle'      => 'imported@social.example',
 								'profile_url' => '',
 							),
 						),
@@ -502,7 +502,7 @@ class ContactsRestTest extends Outbound_TestCase {
 		$this->assertFalse( $done['dry_run'] );
 		$this->assertSame( 1, $done['created'] );
 		$this->assertCount( 1, Contacts::search_ids( 'Qwx Imported' ) );
-		$this->assertGreaterThan( 0, Contacts::find_by_handle( $fedi, 'imported@example.social' ) );
+		$this->assertGreaterThan( 0, Contacts::find_by_handle( $fedi, 'imported@social.example' ) );
 	}
 
 	public function test_import_refuses_files_that_are_no_contacts_export(): void {

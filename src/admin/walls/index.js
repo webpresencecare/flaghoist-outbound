@@ -1,7 +1,7 @@
 /**
- * Other walls: other sites with Flaghoist Log that get a copy of what is sent here. A DataViews list of walls (add and
- * edit in a DataForm dialog, Test, Retry failed, Delete) and a list of recent failures with Retry. The application
- * password is write-only: the screen only learns whether one is saved.
+ * Other timelines: other sites with Flaghoist Log that get a copy of what is sent here. A DataViews list of timelines
+ * (add and edit in a DataForm dialog, Test, Retry failed, Delete) and a list of recent failures with Retry. The
+ * application password is write-only: the screen only learns whether one is saved.
  */
 import apiFetch from '@wordpress/api-fetch';
 import { speak } from '@wordpress/a11y';
@@ -88,10 +88,10 @@ function useNotice() {
 }
 
 /**
- * The wall dialog: a DataForm and Save.
+ * The timeline dialog: a DataForm and Save.
  *
  * @param {Object}                          props
- * @param {Object}                          props.wall     The wall (id 0: a new one).
+ * @param {Object}                          props.wall     The timeline (id 0: a new one).
  * @param {Array}                           props.fields   DataForm fields.
  * @param {(data: Object) => Promise<void>} props.onSubmit Saves; throws on error.
  * @param {() => void}                      props.onClose  Closes the dialog.
@@ -185,10 +185,10 @@ function WallModal( { wall, fields, onSubmit, onClose } ) {
 }
 
 /**
- * Test: asks the wall which accounts it has, and shows the matches.
+ * Test: asks the timeline which accounts it has, and shows the matches.
  *
  * @param {Object}     props
- * @param {Object}     props.wall    The wall.
+ * @param {Object}     props.wall    The timeline.
  * @param {() => void} props.onClose Closes the dialog.
  */
 function TestResult( { wall, onClose } ) {
@@ -292,10 +292,10 @@ function TestResult( { wall, onClose } ) {
 }
 
 /**
- * Confirms deleting a wall.
+ * Confirms deleting a timeline.
  *
  * @param {Object}              props
- * @param {Object}              props.wall     The wall.
+ * @param {Object}              props.wall     The timeline.
  * @param {() => Promise<void>} props.onDelete Deletes; throws on error.
  * @param {() => void}          props.onClose  Closes the dialog.
  */

@@ -1,7 +1,7 @@
 <?php
 /**
  * On a single site (phpunit-single.xml.dist): the settings are the site's own (no network screen), and uninstall keeps
- * everything but the queue's events without the opt-in, and with it removes Outbound's data but never the wall's
+ * everything but the queue's events without the opt-in, and with it removes Outbound's data but never the timeline's
  * sent entries.
  *
  * @package Flaghoist\Outbound
@@ -26,7 +26,7 @@ class SingleSiteTest extends Outbound_TestCase {
 	 */
 	private function make_data(): array {
 		$account   = $this->account();
-		$contact   = $this->contact( 'Single site contact', array( array( $this->network(), 'single@example.social' ) ) );
+		$contact   = $this->contact( 'Single site contact', array( array( $this->network(), 'single@social.example' ) ) );
 		$broadcast = $this->broadcast( 'Single site {{contact:' . $contact . '}}' );
 		$draft     = $this->variant( $broadcast, $account );
 		$sent      = $this->variant( $broadcast, $account );

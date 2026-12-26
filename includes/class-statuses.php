@@ -1,6 +1,6 @@
 <?php
 /**
- * Outbound's place on Flaghoist Log's wall: the private statuses of variants not sent yet, and the answers to Log's
+ * Outbound's place on Flaghoist Log's timeline: the private statuses of variants not sent yet, and the answers to Log's
  * hooks (variants are edited in the composer, not the block editor; an account with variants still to go out cannot be
  * retired).
  *

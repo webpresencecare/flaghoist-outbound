@@ -128,7 +128,7 @@ function fieldInfo( protocol, field ) {
 				...secret,
 				label: __( 'Access token', 'flaghoist-outbound' ),
 				help: __(
-					'An OAuth2 token from your own LinkedIn developer app, with the w_member_social scope. LinkedIn only registers apps for a public https address, so get it on the live site. It expires after about 60 days: fill in “Token expires” to see when.',
+					'An OAuth2 token from your own LinkedIn developer app, with the w_member_social scope. LinkedIn only registers apps for a public https address, so get it on the site itself, at its public address. It expires after about 60 days: fill in “Token expires” to see when.',
 					'flaghoist-outbound'
 				),
 			};

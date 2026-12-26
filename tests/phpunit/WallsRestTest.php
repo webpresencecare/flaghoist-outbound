@@ -1,6 +1,6 @@
 <?php
 /**
- * Other walls' REST routes: who may use them, the password write-only (and dropped with a new host), Test, Retry,
+ * Other timelines' REST routes: who may use them, the password write-only (and dropped with a new host), Test, Retry,
  * the failures list and the projects for the form. Remote answers are faked with pre_http_request.
  *
  * @package Flaghoist\Outbound
@@ -16,7 +16,7 @@ use Flaghoist\Outbound\Walls;
 class WallsRestTest extends Outbound_TestCase {
 
 	/**
-	 * The fake wall's answer to every request: [ code, body ].
+	 * The fake timeline's answer to every request: [ code, body ].
 	 *
 	 * @var array{0: int, 1: array<string, mixed>}
 	 */
@@ -75,7 +75,7 @@ class WallsRestTest extends Outbound_TestCase {
 	}
 
 	/**
-	 * A new wall through the route.
+	 * A new timeline through the route.
 	 *
 	 * @param array<string, mixed> $fields Fields to change.
 	 * @return array<string, mixed> The answer.
@@ -213,7 +213,7 @@ class WallsRestTest extends Outbound_TestCase {
 				'accounts' => array(
 					array(
 						'network_key' => 'fedi',
-						'handle'      => 'me@example.social',
+						'handle'      => 'me@social.example',
 						'label'       => 'Me',
 					),
 				),
@@ -240,7 +240,7 @@ class WallsRestTest extends Outbound_TestCase {
 				'post_status' => 'publish',
 			)
 		);
-		update_post_meta( $variant, Log::meta_key( 'remote_id' ), 'https://example.social/objects/2' );
+		update_post_meta( $variant, Log::meta_key( 'remote_id' ), 'https://social.example/objects/2' );
 		update_post_meta( $variant, Log::meta_key( 'sent_at' ), '2026-11-10 08:00:00' );
 
 		$this->answer = array( 422, array( 'message' => 'No such account there.' ) );

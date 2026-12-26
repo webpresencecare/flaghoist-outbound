@@ -1,10 +1,10 @@
 <?php
 /**
- * Variants: one per account a broadcast goes to. A variant is an entry of Flaghoist Log's wall (Log's post type), on its
- * account, holding its own text (mention tokens kept until it is sent), pictures, link card, video and first comment.
- * Until sent it has one of Outbound's private statuses (or `draft`); once sent it is `publish`, its text is the final
- * HTML, and it shows in the wall's feed like any other entry, linked to the broadcast's other variants ("Also posted to",
- * Log's cross-post group).
+ * Variants: one per account a broadcast goes to. A variant is an entry of Flaghoist Log's timeline (Log's post type),
+ * on its account, holding its own text (mention tokens kept until it is sent), pictures, link card, video and first
+ * comment. Until sent it has one of Outbound's private statuses (or `draft`); once sent it is `publish`, its text is
+ * the final HTML, and it shows in the timeline's feed like any other entry, linked to the broadcast's other variants
+ * ("Also posted to", Log's cross-post group).
  *
  * @package Flaghoist\Outbound
  */
@@ -74,7 +74,10 @@ final class Variants {
 	/** Meta: pictures already uploaded to a WordPress site by an earlier try, JSON { site, media: { local id: { id, url } } }. */
 	public const META_REMOTE_MEDIA = '_flaghoist_outbound_remote_media';
 
-	/** Meta: remote walls this variant went to, JSON { wall id: { post_id, url, error, at, tries, media } } (Walls). */
+	/**
+	 * Meta: the other timelines this variant went to, JSON { wall id: { post_id, url, error, at, tries, media } }
+	 * (Walls).
+	 */
 	public const META_WALLS = '_flaghoist_outbound_walls';
 
 	/**
@@ -250,9 +253,9 @@ final class Variants {
 	}
 
 	/**
-	 * Whether a variant was sent: on the wall, published or kept private, or with the time it went out (Sender writes
-	 * it on every send). The time still tells after the status changed: WordPress restores a post from the trash as a
-	 * draft, and the block editor has "Switch to draft"; such a post never goes out a second time.
+	 * Whether a variant was sent: on the timeline, published or kept private, or with the time it went out (Sender
+	 * writes it on every send). The time still tells after the status changed: WordPress restores a post from the trash
+	 * as a draft, and the block editor has "Switch to draft"; such a post never goes out a second time.
 	 *
 	 * @param int $id Variant id.
 	 * @return bool

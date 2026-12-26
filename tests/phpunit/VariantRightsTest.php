@@ -258,7 +258,7 @@ class VariantRightsTest extends Outbound_TestCase {
 		// The right to publish posts is not the right to send someone else's.
 		$this->assertTrue( current_user_can( 'publish_post', $others ), 'WordPress’s own right says nothing about whose post it is.' );
 		foreach ( array( 'send-now', 'retry', 'posted' ) as $action ) {
-			$response = $this->call( 'POST', 'variants/' . $others . '/' . $action, array( 'url' => 'https://example.social/@me/1' ) );
+			$response = $this->call( 'POST', 'variants/' . $others . '/' . $action, array( 'url' => 'https://social.example/@me/1' ) );
 			$this->assertSame( 403, $response->get_status(), $action );
 			$this->assertSame( 'flaghoist_outbound_forbidden', $this->code( $response ), $action );
 		}
@@ -333,7 +333,7 @@ class VariantRightsTest extends Outbound_TestCase {
 				array(
 					'action'     => $action,
 					'text'       => 'Changed while asking to send',
-					'remote_url' => 'https://example.social/@me/1',
+					'remote_url' => 'https://social.example/@me/1',
 				)
 			);
 			$this->assertSame( 403, $response->get_status(), $action );

@@ -3,6 +3,10 @@
  * Publishers: the registry, "Test connection" states, what each platform receives, Bluesky's facets (UTF-8 byte
  * offsets), rate limits and unknown outcomes.
  *
+ * `https://bsky.social` here is Bluesky's own server, the publisher's default (Publisher_Bluesky::DEFAULT_PDS); the
+ * handles are invented names on reserved domains. No request leaves the tests: Sending_TestCase::fake_http() answers
+ * every one, and one that no route expects fails the test.
+ *
  * @package Flaghoist\Outbound
  */
 
@@ -167,12 +171,12 @@ class PublishersTest extends Sending_TestCase {
 		$account = $this->account(
 			array(
 				'label'      => 'Sky',
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 				'network_id' => $this->bluesky(),
 			),
 			array( 'connection' => 'automated' ),
 			array(
-				'identifier'   => 'me.bsky.social',
+				'identifier'   => 'me.example',
 				'app_password' => 'xxxx-xxxx-xxxx-xxxx',
 			)
 		);
@@ -183,7 +187,7 @@ class PublishersTest extends Sending_TestCase {
 				200,
 				array(
 					'did'       => 'did:plc:abc',
-					'handle'    => 'me.bsky.social',
+					'handle'    => 'me.example',
 					'accessJwt' => 'jwt',
 				)
 			),
@@ -192,7 +196,7 @@ class PublishersTest extends Sending_TestCase {
 		$this->route( 'POST', 'https://bsky.social/xrpc/com.atproto.server.createSession', $this->answer( 401, array( 'error' => 'AuthenticationRequired' ) ), 1 );
 		$ok = Publishers::verify( $account );
 		$this->assertSame( 'connected', $ok['state'] );
-		$this->assertSame( 'me.bsky.social', $ok['handle'] );
+		$this->assertSame( 'me.example', $ok['handle'] );
 		$this->assertSame( 'auth_failed', Publishers::verify( $account )['state'] );
 	}
 
@@ -412,12 +416,12 @@ class PublishersTest extends Sending_TestCase {
 	}
 
 	public function test_bluesky_mention_spans(): void {
-		$text  = '👩🏽‍💻 Hi @alice.bsky.social, write to me@mail.example or @bob';
+		$text  = '👩🏽‍💻 Hi @alice.example, write to me@mail.example or @bob';
 		$spans = Publisher_Bluesky::mention_spans( $text );
 		$this->assertCount( 1, $spans );
-		$this->assertSame( 'alice.bsky.social', $spans[0]['handle'] );
+		$this->assertSame( 'alice.example', $spans[0]['handle'] );
 		$this->assertSame( strlen( '👩🏽‍💻 Hi ' ), $spans[0]['start'] );
-		$this->assertSame( strlen( '👩🏽‍💻 Hi @alice.bsky.social' ), $spans[0]['end'] );
+		$this->assertSame( strlen( '👩🏽‍💻 Hi @alice.example' ), $spans[0]['end'] );
 	}
 
 	public function test_bluesky_publish_sends_facets_language_and_pictures(): void {
@@ -433,7 +437,7 @@ class PublishersTest extends Sending_TestCase {
 				)
 			)
 		);
-		$this->route( 'GET', 'https://bsky.social/xrpc/com.atproto.identity.resolveHandle?handle=alice.bsky.social', $this->answer( 200, array( 'did' => 'did:plc:alice' ) ) );
+		$this->route( 'GET', 'https://bsky.social/xrpc/com.atproto.identity.resolveHandle?handle=alice.example', $this->answer( 200, array( 'did' => 'did:plc:alice' ) ) );
 		$this->route( 'GET', 'https://bsky.social/xrpc/com.atproto.identity.resolveHandle', $this->answer( 400, array( 'error' => 'InvalidRequest' ) ) );
 		$this->route( 'POST', 'https://bsky.social/xrpc/com.atproto.repo.uploadBlob', $this->answer( 200, array( 'blob' => array( '$type' => 'blob' ) ) ) );
 		$this->route(
@@ -447,10 +451,10 @@ class PublishersTest extends Sending_TestCase {
 				)
 			)
 		);
-		$text   = 'Ça va 🙂 @alice.bsky.social @ghost.example #Fête';
+		$text   = 'Ça va 🙂 @alice.example @ghost.example #Fête';
 		$result = ( new Publisher_Bluesky() )->publish(
 			array(
-				'identifier'   => 'me.bsky.social',
+				'identifier'   => 'me.example',
 				'app_password' => 'app-pass',
 			),
 			$this->post(

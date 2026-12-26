@@ -57,7 +57,7 @@ Only what you send or test, with your own accounts: the networks you publish to 
 
 ## Development
 
-The screens are built with `@wordpress/scripts` (`src/admin/<screen>/` into `build/admin/`, committed: the release zip ships it as built and tested). DataViews and DataForm (`@wordpress/dataviews/wp`) and FullCalendar are bundled.
+The screens are built with `@wordpress/scripts` (`src/admin/<screen>/` into `build/admin/`, committed: the release zip ships it as built and tested). DataViews and DataForm (`@wordpress/dataviews/wp`) and FullCalendar are bundled. After every build, `bin/guard-build.mjs` adds the direct access guard to the generated PHP files (`bin/build-zip.sh` refuses a build without it), and `bin/third-party-notices.js` writes `build/third-party-notices.txt`: the npm packages whose code webpack put into the built files (`webpack.config.js` adds that list to wp-scripts' own configuration), each with its version, license and license text.
 
 ```
 npm install
@@ -80,7 +80,15 @@ vendor/bin/phpunit                              # multisite
 vendor/bin/phpunit -c phpunit-single.xml.dist   # single site
 ```
 
-PHPUnit runs on its own test database, never on a site's data. The Playwright tests (`tests/e2e/`) run against a WordPress site with WP-CLI and Flaghoist Log and this plugin active, WordPress in the folder the `E2E_WP_PATH` environment variable names (or where WP-CLI finds it from the current folder), with your own `playwright.config` (`baseURL` the site, logged in as an administrator) and two packages `package.json` does not list (`npm install --no-save @playwright/test @axe-core/playwright`); they put back every setting and delete what they made.
+PHPUnit runs on its own test database, never on a site's data.
+
+**Browser tests.** The Playwright tests in `tests/e2e/` are not run on GitHub, and nothing in this repository installs or configures Playwright. To run them you need `@playwright/test` and `@axe-core/playwright` installed yourself; a Playwright configuration of your own (`testDir` this folder, `baseURL` the site's address, and the stored login of an administrator of that site); and WP-CLI (`wp`) on the same machine, working on that site. The tests read one environment variable, `E2E_WP_PATH` (the WordPress folder; without it WP-CLI finds WordPress from the folder the tests run in). They expect a WordPress site used for tests, never a live one: in English, with pretty permalinks, and Flaghoist Log and this plugin active. They create and delete networks, a project, accounts, contacts, posts and one other timeline, send nothing to any network, and put back the settings they change.
+
+**Translations.** `languages/flaghoist-outbound.pot` is the template translators start from, made with WP-CLI from the PHP files and the built scripts. Refresh it after `npm run build` when texts have changed, from the plugin's folder:
+
+```
+wp i18n make-pot . languages/flaghoist-outbound.pot --exclude=node_modules,vendor,tests,src,bin,stubs,dist --headers='{"Report-Msgid-Bugs-To":"https://github.com/webpresencecare/flaghoist-outbound/issues"}'
+```
 
 **On GitHub** (`.github/workflows/ci.yml`): php -l on PHP 8.4 and 8.5, PHPCS, PHPStan, lint and a fresh build equal to the committed `build/`, PHPUnit on PHP 8.4 and 8.5 against the newest WordPress release and the nightly, with Flaghoist Log checked out next to this plugin. Playwright stays local (it needs a running WordPress site). Wait for the green tick before tagging: a tag `vX.Y.Z` builds `flaghoist-outbound.zip` and publishes the release.
 
@@ -94,4 +102,4 @@ Reviews, tests and issues are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-GPL-2.0-or-later. FullCalendar: MIT.
+GPL-2.0-or-later. The built scripts contain code of npm packages under their own licenses (most of them MIT, FullCalendar among them): `build/third-party-notices.txt`, also in the release zip, names each one with its version and its license text.

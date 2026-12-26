@@ -48,46 +48,46 @@ class ContactsTest extends Outbound_TestCase {
 		$fedi = $this->network();
 		$bsky = $this->bluesky();
 		$id   = $this->contact( 'Jane Doe' );
-		$this->assertGreaterThan( 0, Contacts::add_handle( $id, $fedi, ' @jane@example.social ' ) );
-		$this->assertSame( 0, Contacts::add_handle( $id, $fedi, 'JANE@example.social' ), 'Same handle, any case.' );
-		$this->assertGreaterThan( 0, Contacts::add_handle( $id, $bsky, 'jane@example.social' ), 'Another network.' );
+		$this->assertGreaterThan( 0, Contacts::add_handle( $id, $fedi, ' @jane@social.example ' ) );
+		$this->assertSame( 0, Contacts::add_handle( $id, $fedi, 'JANE@social.example' ), 'Same handle, any case.' );
+		$this->assertGreaterThan( 0, Contacts::add_handle( $id, $bsky, 'jane@social.example' ), 'Another network.' );
 		$this->assertSame( 0, Contacts::add_handle( $id, $fedi, '' ) );
 		$this->assertSame( 0, Contacts::add_handle( $id, 999999, 'jane' ), 'Unknown network.' );
 		$this->assertSame( 0, Contacts::add_handle( 999999, $fedi, 'jane' ), 'Unknown contact.' );
 		$handles = Contacts::handles( $id );
 		$this->assertCount( 2, $handles );
-		$this->assertSame( 'jane@example.social', $handles[0]['handle'] );
+		$this->assertSame( 'jane@social.example', $handles[0]['handle'] );
 		$this->assertSame( 'Bluesky', Flaghoist\Outbound\Log::network( $handles[0]['network_id'] )['label'], 'Networks by label.' );
 	}
 
 	public function test_find_by_handle_ignores_case_and_the_at(): void {
 		$fedi = $this->network();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
-		$this->assertSame( $id, Contacts::find_by_handle( $fedi, '@JANE@Example.Social' ) );
-		$this->assertSame( 0, Contacts::find_by_handle( $this->bluesky(), 'jane@example.social' ) );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'nobody@example.social' ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
+		$this->assertSame( $id, Contacts::find_by_handle( $fedi, '@JANE@Social.Example' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $this->bluesky(), 'jane@social.example' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'nobody@social.example' ) );
 	}
 
 	public function test_profile_url_is_built_from_the_network_or_given_by_hand(): void {
 		$bsky = $this->bluesky();
 		$fedi = $this->network();
 		$id   = $this->contact( 'Jane Doe' );
-		Contacts::add_handle( $id, $bsky, 'jane.bsky.social' );
-		Contacts::add_handle( $id, $fedi, 'jane@example.social' );
-		Contacts::add_handle( $id, $fedi, 'other@example.social', 'https://example.social/users/other' );
+		Contacts::add_handle( $id, $bsky, 'jane.example' );
+		Contacts::add_handle( $id, $fedi, 'jane@social.example' );
+		Contacts::add_handle( $id, $fedi, 'other@social.example', 'https://social.example/users/other' );
 		$urls = array();
 		foreach ( Contacts::handles( $id ) as $row ) {
 			$urls[ $row['handle'] ] = Contacts::profile_url( $row );
 		}
-		$this->assertSame( 'https://bsky.app/profile/jane.bsky.social', $urls['jane.bsky.social'] );
-		$this->assertSame( 'https://example.social/@jane', $urls['jane@example.social'] );
-		$this->assertSame( 'https://example.social/users/other', $urls['other@example.social'] );
+		$this->assertSame( 'https://bsky.app/profile/jane.example', $urls['jane.example'] );
+		$this->assertSame( 'https://social.example/@jane', $urls['jane@social.example'] );
+		$this->assertSame( 'https://social.example/users/other', $urls['other@social.example'] );
 	}
 
 	public function test_search_finds_names_alternative_names_and_handles(): void {
 		$fedi  = $this->network();
-		$jane  = $this->contact( 'Qwx Jane Doe', array( array( $fedi, 'jdoe@example.social' ) ), array( 'Janie' ) );
-		$other = $this->contact( 'Someone Else', array( array( $fedi, 'qwxhandle@example.social' ) ) );
+		$jane  = $this->contact( 'Qwx Jane Doe', array( array( $fedi, 'jdoe@social.example' ) ), array( 'Janie' ) );
+		$other = $this->contact( 'Someone Else', array( array( $fedi, 'qwxhandle@social.example' ) ) );
 		$this->assertSame( array( $jane ), Contacts::search_ids( 'qwx jane' ) );
 		$this->assertSame( array( $jane ), Contacts::search_ids( 'JANIE' ) );
 		$this->assertSame( array( $jane ), Contacts::search_ids( '@jdoe@' ) );
@@ -102,7 +102,7 @@ class ContactsTest extends Outbound_TestCase {
 			array(
 				array(
 					'network' => 'Fediverse',
-					'handle'  => 'jdoe@example.social',
+					'handle'  => 'jdoe@social.example',
 				),
 			),
 			$found[0]['handles']
@@ -112,8 +112,8 @@ class ContactsTest extends Outbound_TestCase {
 	public function test_merge_moves_handles_names_and_mentions(): void {
 		$fedi      = $this->network();
 		$bsky      = $this->bluesky();
-		$keep      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ), array( 'J. Doe' ) );
-		$absorb    = $this->contact( 'Jane D.', array( array( $fedi, 'JANE@example.social' ), array( $bsky, 'jane.bsky.social' ) ), array( 'Janie', 'j. doe' ) );
+		$keep      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ), array( 'J. Doe' ) );
+		$absorb    = $this->contact( 'Jane D.', array( array( $fedi, 'JANE@social.example' ), array( $bsky, 'jane.example' ) ), array( 'Janie', 'j. doe' ) );
 		$broadcast = $this->broadcast( 'Thanks {{contact:' . $absorb . '}} for the talk' );
 
 		$result = Contacts::merge( $keep, array( $keep, $absorb ) );
@@ -129,15 +129,15 @@ class ContactsTest extends Outbound_TestCase {
 		);
 		$this->assertFalse( Contacts::exists( $absorb ) );
 		$this->assertSame( array( 'J. Doe', 'Jane D.', 'Janie' ), Contacts::aliases( $keep ) );
-		$this->assertSame( array( 'jane.bsky.social', 'jane@example.social' ), array_column( Contacts::handles( $keep ), 'handle' ) );
+		$this->assertSame( array( 'jane.example', 'jane@social.example' ), array_column( Contacts::handles( $keep ), 'handle' ) );
 		$this->assertSame( 'Thanks {{contact:' . $keep . '}} for the talk', get_post_field( 'post_content', $broadcast ) );
-		$this->assertSame( $keep, Contacts::find_by_handle( $bsky, 'jane.bsky.social' ) );
+		$this->assertSame( $keep, Contacts::find_by_handle( $bsky, 'jane.example' ) );
 	}
 
 	public function test_merge_repoints_unsent_variants_and_keeps_the_chosen_handle(): void {
 		$fedi    = $this->network();
-		$keep    = $this->contact( 'Ada Lovelace', array( array( $fedi, 'ada@x.social' ), array( $fedi, 'ada@y.social' ) ) );
-		$absorb  = $this->contact( 'Ada L.', array( array( $fedi, 'ADA@y.social' ) ) );
+		$keep    = $this->contact( 'Ada Lovelace', array( array( $fedi, 'ada@x.example' ), array( $fedi, 'ada@y.example' ) ) );
+		$absorb  = $this->contact( 'Ada L.', array( array( $fedi, 'ADA@y.example' ) ) );
 		$kept    = array_column( Contacts::handles( $keep ), 'id', 'handle' );
 		$chosen  = Contacts::handles( $absorb )[0]['id'];
 		$account = $this->account();
@@ -163,9 +163,9 @@ class ContactsTest extends Outbound_TestCase {
 
 		$this->assertSame( 'Thanks {{contact:' . $keep . '}} and {{contact:' . $keep . '|first}}', Variants::text( $variant ) );
 		$this->assertSame( 'More from {{contact:' . $keep . '}}', Variants::first_comment( $variant ) );
-		$this->assertSame( array( $keep => $kept['ada@y.social'] ), Mentions::choices( $variant ), 'The dropped duplicate row is translated to the kept one.' );
+		$this->assertSame( array( $keep => $kept['ada@y.example'] ), Mentions::choices( $variant ), 'The dropped duplicate row is translated to the kept one.' );
 		$resolved = Sender::resolve( $variant, $fedi, Variants::text( $variant ) );
-		$this->assertStringContainsString( '@ada@y.social', $resolved['text'], 'The person chose this handle: not the oldest one.' );
+		$this->assertStringContainsString( '@ada@y.example', $resolved['text'], 'The person chose this handle: not the oldest one.' );
 		$this->assertSame( array(), Mentions::lost_handles( $variant, $resolved['missing'] ) );
 		$this->assertSame( array( $keep ), array_map( 'intval', (array) get_post_meta( $variant, Mentions::HANDLED_META, true ) ) );
 		$this->assertSame( 'Old {{contact:' . $absorb . '}}', get_post_field( 'post_content', $sent ) );
@@ -181,26 +181,26 @@ class ContactsTest extends Outbound_TestCase {
 
 	public function test_split_moves_the_ticked_handles_and_drops_their_choices(): void {
 		$fedi    = $this->network();
-		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $fedi, 'john@example.social' ) ) );
+		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $fedi, 'john@social.example' ) ) );
 		$handles = array_column( Contacts::handles( $id ), 'id', 'handle' );
 		$variant = $this->variant( $this->broadcast( 'Hello {{contact:' . $id . '}}' ), $this->account() );
-		Mentions::set_choices( $variant, array( $id => $handles['john@example.social'] ) );
+		Mentions::set_choices( $variant, array( $id => $handles['john@social.example'] ) );
 
-		$new_id = Contacts::split( $id, array( $handles['john@example.social'] ), 'John Doe' );
+		$new_id = Contacts::split( $id, array( $handles['john@social.example'] ), 'John Doe' );
 
 		$this->assertIsInt( $new_id );
 		$this->assertSame( 'John Doe', Contacts::name( $new_id ) );
-		$this->assertSame( array( 'john@example.social' ), array_column( Contacts::handles( $new_id ), 'handle' ) );
-		$this->assertSame( array( 'jane@example.social' ), array_column( Contacts::handles( $id ), 'handle' ) );
+		$this->assertSame( array( 'john@social.example' ), array_column( Contacts::handles( $new_id ), 'handle' ) );
+		$this->assertSame( array( 'jane@social.example' ), array_column( Contacts::handles( $id ), 'handle' ) );
 		$this->assertSame( array(), Mentions::choices( $variant ), 'A choice of a handle that moved is dropped.' );
 		$this->assertStringContainsString( '{{contact:' . $id . '}}', (string) get_post_field( 'post_content', $variant ), 'Mentions keep pointing at the original contact.' );
 	}
 
 	public function test_split_leaves_at_least_one_handle(): void {
 		$fedi    = $this->network();
-		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $fedi, 'john@example.social' ) ) );
+		$id      = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $fedi, 'john@social.example' ) ) );
 		$all     = array_column( Contacts::handles( $id ), 'id' );
-		$another = $this->contact( 'Other', array( array( $fedi, 'other@example.social' ) ) );
+		$another = $this->contact( 'Other', array( array( $fedi, 'other@social.example' ) ) );
 		$this->assertWPError( Contacts::split( $id, $all, 'John Doe' ) );
 		$this->assertWPError( Contacts::split( $id, array(), 'John Doe' ) );
 		$this->assertWPError( Contacts::split( $id, array_column( Contacts::handles( $another ), 'id' ), 'John Doe' ), 'Only its own handles.' );
@@ -211,15 +211,15 @@ class ContactsTest extends Outbound_TestCase {
 
 	public function test_deleting_a_contact_takes_its_handles_along(): void {
 		$fedi = $this->network();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
 		wp_delete_post( $id, true );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@example.social' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@social.example' ) );
 		$this->assertSame( array(), Contacts::handles( $id ) );
 	}
 
 	public function test_handles_count_as_uses_of_a_network(): void {
 		$fedi = $this->network();
-		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $fedi, 'john@example.social' ) ) );
+		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $fedi, 'john@social.example' ) ) );
 		$this->assertSame( 5, Contacts::count_network_uses( 3, $fedi ) );
 		$this->assertSame( 3, Contacts::count_network_uses( 3, $this->bluesky() ) );
 		$this->assertGreaterThanOrEqual( 2, apply_filters( 'flaghoist_log_network_other_uses', 0, $fedi ), 'Hooked for Log.' );

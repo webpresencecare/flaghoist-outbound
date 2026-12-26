@@ -94,7 +94,7 @@ class AccountsRestTest extends Outbound_TestCase {
 		$retired = $this->account(
 			array(
 				'label'  => 'Listed, retired',
-				'handle' => 'old@example.social',
+				'handle' => 'old@social.example',
 			)
 		);
 		$this->assertTrue( Accounts::set_retired( $retired, true ) );

@@ -32,10 +32,10 @@ class PrivacyTest extends Outbound_TestCase {
 	public function test_the_export_finds_the_contact_holding_the_address_as_a_handle(): void {
 		$fedi = $this->network();
 		$bsky = $this->bluesky();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $bsky, 'jane.bsky.social' ) ), array( 'Janie' ) );
-		$this->contact( 'John Roe', array( array( $fedi, 'john@example.social' ) ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $bsky, 'jane.example' ) ), array( 'Janie' ) );
+		$this->contact( 'John Roe', array( array( $fedi, 'john@social.example' ) ) );
 
-		$export = Privacy::export( 'JANE@example.social' );
+		$export = Privacy::export( 'JANE@social.example' );
 
 		$this->assertTrue( $export['done'] );
 		$this->assertCount( 1, $export['data'] );
@@ -44,21 +44,21 @@ class PrivacyTest extends Outbound_TestCase {
 		$values = array_column( $item['data'], 'value', 'name' );
 		$this->assertSame( 'Jane Doe', $values['Name'] );
 		$this->assertSame( 'Janie', $values['Alternative names'] );
-		$this->assertSame( 'Bluesky: jane.bsky.social, Fediverse: jane@example.social', $values['Handles'] );
+		$this->assertSame( 'Bluesky: jane.example, Fediverse: jane@social.example', $values['Handles'] );
 
-		$this->assertSame( array(), Privacy::export( 'jane@example.social', 2 )['data'], 'One page holds them all.' );
-		$this->assertSame( array(), Privacy::export( 'nobody@example.social' )['data'] );
-		$this->assertSame( array(), Privacy::contacts_with_handle( 'jane.bsky.social' ), 'Only an address shape matches.' );
+		$this->assertSame( array(), Privacy::export( 'jane@social.example', 2 )['data'], 'One page holds them all.' );
+		$this->assertSame( array(), Privacy::export( 'nobody@social.example' )['data'] );
+		$this->assertSame( array(), Privacy::contacts_with_handle( 'jane.example' ), 'Only an address shape matches.' );
 	}
 
 	public function test_the_eraser_deletes_the_contact_and_keeps_the_texts_whole(): void {
 		$fedi      = $this->network();
-		$id        = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
-		$other     = $this->contact( 'John Roe', array( array( $fedi, 'john@example.social' ) ) );
+		$id        = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
+		$other     = $this->contact( 'John Roe', array( array( $fedi, 'john@social.example' ) ) );
 		$broadcast = $this->broadcast( 'Thanks {{contact:' . $id . '|first}} and {{contact:' . $other . '}}' );
 		$variant   = $this->variant( $broadcast, $this->account() );
 
-		$result = Privacy::erase( 'jane@example.social' );
+		$result = Privacy::erase( 'jane@social.example' );
 
 		$this->assertTrue( $result['items_removed'] );
 		$this->assertFalse( $result['items_retained'] );
@@ -66,12 +66,12 @@ class PrivacyTest extends Outbound_TestCase {
 		$this->assertCount( 1, $result['messages'] );
 		$this->assertStringContainsString( '2 texts', $result['messages'][0] );
 		$this->assertFalse( Contacts::exists( $id ) );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@example.social' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'jane@social.example' ) );
 		$this->assertTrue( Contacts::exists( $other ) );
 		$this->assertSame( 'Thanks Jane and {{contact:' . $other . '}}', get_post_field( 'post_content', $broadcast ) );
 		$this->assertSame( 'Thanks Jane and {{contact:' . $other . '}}', get_post_field( 'post_content', $variant ) );
 
-		$again = Privacy::erase( 'jane@example.social' );
+		$again = Privacy::erase( 'jane@social.example' );
 		$this->assertFalse( $again['items_removed'] );
 		$this->assertSame( array(), $again['messages'] );
 	}

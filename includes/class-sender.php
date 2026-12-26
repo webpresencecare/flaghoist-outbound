@@ -1,6 +1,6 @@
 <?php
 /**
- * Sends one variant (after the queue claimed and checked it) and turns it into an ordinary wall entry: the text as
+ * Sends one variant (after the queue claimed and checked it) and turns it into an ordinary timeline entry: the text as
  * sent, in paragraph blocks with its links, hashtags and the @handles linked to their profiles; the platform's address
  * and id; the send time. Then the first comment, then `flaghoist_outbound_sent`.
  *
@@ -102,7 +102,7 @@ final class Sender {
 		self::forget_mentions( $id );
 
 		/**
-		 * Fires after a variant was sent and became a wall entry (also after "Mark as posted").
+		 * Fires after a variant was sent and became a timeline entry (also after "Mark as posted").
 		 *
 		 * @param int $variant_id Variant id.
 		 */
@@ -111,9 +111,9 @@ final class Sender {
 	}
 
 	/**
-	 * Makes a variant a sent wall entry: final HTML, title, status `publish` dated now, the platform's address and ids,
-	 * the send time and origin; its platform id in Log's duplicate index; its terms (hashtags of the final text). Used
-	 * after a send and by Manual::mark_posted() (no platform id there).
+	 * Makes a variant a sent timeline entry: final HTML, title, status `publish` dated now, the platform's address and
+	 * ids, the send time and origin; its platform id in Log's duplicate index; its terms (hashtags of the final text).
+	 * Used after a send and by Manual::mark_posted() (no platform id there).
 	 *
 	 * @param int                   $id       Variant id.
 	 * @param array<string, string> $result   remote_url, remote_id, remote_local_id (each optional).
@@ -234,10 +234,10 @@ final class Sender {
 	}
 
 	/**
-	 * The sent text as the wall keeps it: Flaghoist Log's paragraph blocks (links and line breaks), each sent @handle
-	 * linked to its profile. Handles are swapped for markers in the plain text before Log builds the HTML (so its link
-	 * maker never reads `@user@server` as an e-mail address), then the markers for the links, which are built from
-	 * escaped parts: no expression ever reads the HTML.
+	 * The sent text as the timeline keeps it: Flaghoist Log's paragraph blocks (links and line breaks), each
+	 * sent @handle linked to its profile. Handles are swapped for markers in the plain text before Log builds the HTML
+	 * (so its link maker never reads `@user@server` as an e-mail address), then the markers for the links, which are
+	 * built from escaped parts: no expression ever reads the HTML.
 	 *
 	 * @param string                                                 $text     Plain text as sent.
 	 * @param array<int, array{handle: string, profile_url: string}> $mentions Handles used and their profiles.

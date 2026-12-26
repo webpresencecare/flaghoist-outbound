@@ -1,6 +1,6 @@
 <?php
 /**
- * Other walls: the model (address, projects, password encrypted and bound to its host), the queue after a
+ * Other timelines: the model (address, projects, password encrypted and bound to its host), the queue after a
  * send, pushing (pictures once with their alt text, then the entry; one push at a time), the waiting mark, failures,
  * retries and replanning, the cross-post group, and Test. Every remote answer is faked with pre_http_request.
  *
@@ -59,7 +59,7 @@ class WallsTest extends Outbound_TestCase {
 	}
 
 	/**
-	 * Answers requests to walls.
+	 * Answers requests to timelines.
 	 *
 	 * @param mixed                $pre  Short-circuit value.
 	 * @param array<string, mixed> $args Request arguments.
@@ -105,7 +105,7 @@ class WallsTest extends Outbound_TestCase {
 	}
 
 	/**
-	 * A wall for the main project.
+	 * A timeline for the main project.
 	 *
 	 * @param array<string, mixed> $data Fields to change.
 	 * @return array<string, mixed>
@@ -158,8 +158,8 @@ class WallsTest extends Outbound_TestCase {
 				'post_content' => '<!-- wp:paragraph --><p>Hello walls</p><!-- /wp:paragraph -->',
 			)
 		);
-		update_post_meta( $id, Log::meta_key( 'remote_id' ), 'https://example.social/objects/1' );
-		update_post_meta( $id, Log::meta_key( 'remote_url' ), 'https://example.social/@me/1' );
+		update_post_meta( $id, Log::meta_key( 'remote_id' ), 'https://social.example/objects/1' );
+		update_post_meta( $id, Log::meta_key( 'remote_url' ), 'https://social.example/@me/1' );
 		update_post_meta( $id, Log::meta_key( 'sent_at' ), '2026-11-10 08:00:00' );
 		return $id;
 	}
@@ -278,11 +278,11 @@ class WallsTest extends Outbound_TestCase {
 		$this->assertCount( 1, $incoming );
 		$item = json_decode( $incoming[0][1]['body'], true );
 		$this->assertSame( 'fedi', $item['network_key'] );
-		$this->assertSame( 'me@example.social', $item['handle'] );
+		$this->assertSame( 'me@social.example', $item['handle'] );
 		$this->assertSame( '<!-- wp:paragraph --><p>Hello walls</p><!-- /wp:paragraph -->', $item['content_html'] );
 		$this->assertSame( '2026-11-10T08:00:00Z', $item['published_gmt'] );
-		$this->assertSame( 'https://example.social/objects/1', $item['remote_post_id'] );
-		$this->assertSame( 'https://example.social/@me/1', $item['remote_post_url'] );
+		$this->assertSame( 'https://social.example/objects/1', $item['remote_post_id'] );
+		$this->assertSame( 'https://social.example/@me/1', $item['remote_post_url'] );
 		$this->assertSame( Walls::group( Variants::broadcast_of( $variant ) ), $item['group'] );
 		$this->assertSame( 'publish', $item['status'] );
 		$picture = Log::media_ids( $variant )[0];
@@ -344,11 +344,11 @@ class WallsTest extends Outbound_TestCase {
 			422,
 			array(
 				'code'    => 'flaghoist_log_no_matching_account',
-				'message' => 'This wall has no account @me@example.social on the network “fedi”.',
+				'message' => 'This timeline has no account @me@social.example on the network “fedi”.',
 			),
 		);
 		$record                                     = Walls::push_now( $variant, $wall['id'] );
-		$this->assertStringContainsString( 'no account @me@example.social', (string) ( $record['error'] ?? '' ) );
+		$this->assertStringContainsString( 'no account @me@social.example', (string) ( $record['error'] ?? '' ) );
 		$this->assertFalse( wp_next_scheduled( Walls::PUSH_HOOK, array( $variant, $wall['id'] ) ), 'A refusal is not retried by itself.' );
 
 		$this->assertSame( 1, Walls::retry( $wall['id'] ) );
@@ -422,7 +422,7 @@ class WallsTest extends Outbound_TestCase {
 		$this->assertSame( 1, Walls::retry( $wall['id'] ) );
 		$this->assertSame( '1', get_post_meta( $variant, Walls::META_FAILING, true ) );
 
-		// A wall paused while a push waited: planned again when it comes back.
+		// A timeline paused while a push waited: planned again when it comes back.
 		Walls::save( array( 'active' => false ), $wall['id'] );
 		wp_unschedule_hook( Walls::PUSH_HOOK );
 		$this->assertNull( Walls::push_now( $variant, $wall['id'] ) );
@@ -434,7 +434,7 @@ class WallsTest extends Outbound_TestCase {
 		$this->assertSame( 78, Walls::push_now( $variant, $wall['id'] )['post_id'] ?? 0 );
 		$this->assertSame( '', get_post_meta( $variant, Walls::META_FAILING, true ) );
 
-		// A deleted wall's record never keeps the mark.
+		// A deleted timeline's record never keeps the mark.
 		$gone  = $this->wall( array( 'label' => 'Gone soon' ) );
 		$other = $this->sent_variant();
 		do_action( 'flaghoist_outbound_sent', $other );
@@ -483,7 +483,7 @@ class WallsTest extends Outbound_TestCase {
 		$missing                                    = $this->account(
 			array(
 				'label'  => 'Bluesky',
-				'handle' => 'me.bsky.social',
+				'handle' => 'me.example',
 			)
 		);
 		$this->answers['flaghoist-log/v1/incoming'] = array(
@@ -494,7 +494,7 @@ class WallsTest extends Outbound_TestCase {
 				'accounts' => array(
 					array(
 						'network_key' => 'fedi',
-						'handle'      => 'ME@example.social',
+						'handle'      => 'ME@social.example',
 						'label'       => 'Me',
 					),
 				),

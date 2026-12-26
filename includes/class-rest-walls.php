@@ -1,13 +1,13 @@
 <?php
 /**
- * REST routes of the Other walls screen (`flaghoist-outbound/v1`):
+ * REST routes of the Other timelines screen (`flaghoist-outbound/v1`; an other timeline is a `wall` in the code):
  *
  * - `walls` (list, create), `walls/<id>` (change, delete): the application password is write-only, answers only say
  *   `password_saved`.
  * - `walls/<id>/test`: the password works, and which accounts have a match there.
- * - `walls/<id>/retry`: pushes again what failed for that wall (or one `variant_id`).
+ * - `walls/<id>/retry`: pushes again what failed for that timeline (or one `variant_id`).
  * - `walls/setup`: Log's projects for the form.
- * - `walls/failures`: recent failures, every wall.
+ * - `walls/failures`: recent failures, every timeline.
  *
  * @package Flaghoist\Outbound
  */
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Other walls' routes.
+ * Other timelines' routes.
  */
 final class Rest_Walls {
 
@@ -130,9 +130,9 @@ final class Rest_Walls {
 	}
 
 	/**
-	 * A wall's arguments.
+	 * A timeline's arguments.
 	 *
-	 * @param bool $create Whether the wall is being created (name, address and user name required).
+	 * @param bool $create Whether the timeline is being created (name, address and user name required).
 	 * @return array<string, array<string, mixed>>
 	 */
 	private static function wall_args( bool $create ): array {
@@ -161,7 +161,7 @@ final class Rest_Walls {
 	}
 
 	/**
-	 * A wall as the screen sees it (never its password).
+	 * A timeline as the screen sees it (never its password).
 	 *
 	 * @param array<string, mixed> $wall Wall.
 	 * @return array<string, mixed>
@@ -276,7 +276,7 @@ final class Rest_Walls {
 	}
 
 	/**
-	 * The wall fields given.
+	 * The timeline fields given.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return array<string, mixed>

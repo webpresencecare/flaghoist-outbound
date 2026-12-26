@@ -164,7 +164,7 @@ abstract class Outbound_TestCase extends WP_UnitTestCase {
 			array_merge(
 				array(
 					'label'  => 'Me on the Fediverse',
-					'handle' => 'me@example.social',
+					'handle' => 'me@social.example',
 				),
 				$data
 			)

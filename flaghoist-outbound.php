@@ -3,7 +3,7 @@
  * Plugin Name:       Flaghoist Outbound - Social Media Publisher
  * Plugin URI:        https://www.webpresencecare.com/plugins
  * Description:       Write once, then publish or schedule to your social networks and sites, with private contacts for mentions. Everything sent goes on Flaghoist Log.
- * Version:           0.1.7
+ * Version:           0.1.8
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Requires Plugins:  flaghoist-log
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FLAGHOIST_OUTBOUND_VERSION', '0.1.7' );
+define( 'FLAGHOIST_OUTBOUND_VERSION', '0.1.8' );
 define( 'FLAGHOIST_OUTBOUND_FILE', __FILE__ );
 define( 'FLAGHOIST_OUTBOUND_DIR', __DIR__ );
 

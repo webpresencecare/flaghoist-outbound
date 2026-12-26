@@ -15,6 +15,8 @@ broadcast's other variants.
    For a name of two words or more, when the contact has no handle on one of the networks the text goes to, the list also
    offers **Only the first of the names** (`{{contact:12|first}}`): only the first name is written there ("Murtagh" for
    "Murtagh Fitzgibbons Fraser"). Where the contact has a handle, the handle is written either way.
+   The example names are characters from the Outlander television series and the novels by Diana Gabaldon. They are
+   examples only: Flaghoist Outbound is not affiliated with or endorsed by the author, Starz or Sony Pictures Television.
 2. **Send to**: tick the accounts, grouped by project. Retired accounts are not offered. A video account (YouTube, PeerTube)
    gets its video address on its own variant.
 3. **Preview**: one box per ticked account shows the text as that network gets it, with its character count against the

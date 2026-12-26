@@ -132,7 +132,7 @@ class VariantsRestTest extends Outbound_TestCase {
 		$this->set_state( $scheduled, Variants::SCHEDULED, time() + DAY_IN_SECONDS );
 		$this->set_state( $recent, 'publish', time() - 5 * DAY_IN_SECONDS );
 		$this->set_state( $old, 'publish', time() - 40 * DAY_IN_SECONDS );
-		// A wall entry Outbound did not make (imported or logged): never in Outbound's list.
+		// A timeline entry Outbound did not make (imported or logged): never in Outbound's list.
 		$other = self::factory()->post->create(
 			array(
 				'post_type'   => Post_Type::NAME,
@@ -158,7 +158,7 @@ class VariantsRestTest extends Outbound_TestCase {
 			array(
 				'network_id' => $network,
 				'label'      => 'Me on Bluesky',
-				'handle'     => 'me.bsky.social',
+				'handle'     => 'me.example',
 			)
 		);
 		$ada       = $this->contact( 'Ada Lovelace', array( array( $network, 'ada.example' ) ) );
@@ -204,7 +204,7 @@ class VariantsRestTest extends Outbound_TestCase {
 				'network_id'   => $this->bluesky(),
 				'workspace_id' => $other_project,
 				'label'        => 'Filters on Bluesky',
-				'handle'       => 'filters.bsky.social',
+				'handle'       => 'filters.example',
 			)
 		);
 		$first         = $this->broadcast( 'Apples and pears' );
@@ -290,7 +290,7 @@ class VariantsRestTest extends Outbound_TestCase {
 
 		$this->assertSame( 409, $this->call( 'POST', 'variants/' . $draft . '/retry' )->get_status(), 'Only a failed variant is retried.' );
 		$this->assertSame( 409, $this->call( 'POST', 'variants/' . $draft . '/to-draft' )->get_status(), 'Already a draft.' );
-		$this->assertSame( 409, $this->call( 'POST', 'variants/' . $draft . '/posted', array( 'url' => 'https://example.social/@me/1' ) )->get_status() );
+		$this->assertSame( 409, $this->call( 'POST', 'variants/' . $draft . '/posted', array( 'url' => 'https://social.example/@me/1' ) )->get_status() );
 		$this->assertSame( 404, $this->call( 'POST', 'variants/999999/retry' )->get_status() );
 		$this->assertSame( 404, $this->call( 'POST', 'variants/' . $draft . '/publish' )->get_status(), 'No such action.' );
 

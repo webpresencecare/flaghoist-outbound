@@ -2,7 +2,7 @@
 /**
  * Broadcasts: what is written once. A broadcast is a private post: its text (with mention tokens) in `post_content`,
  * its language and project in meta, the broadcast it translates in `post_parent`, its tags in a private taxonomy. Each
- * account it goes to gets a variant (Variants), an entry of Flaghoist Log's wall.
+ * account it goes to gets a variant (Variants), an entry of Flaghoist Log's timeline.
  *
  * @package Flaghoist\Outbound
  */
@@ -273,7 +273,7 @@ final class Broadcasts {
 	}
 
 	/**
-	 * Deletes a broadcast and its variants not sent yet (sent ones stay on the wall, they are records).
+	 * Deletes a broadcast and its variants not sent yet (sent ones stay on the timeline, they are records).
 	 *
 	 * @param int $id Broadcast id.
 	 * @return void

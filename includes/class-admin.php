@@ -2,9 +2,9 @@
 /**
  * The admin menu. Outbound's screens sit in the Flaghoist menu, shared with Flaghoist Log and the other Flaghoist
  * plugins (each makes it when it is missing): Write, Outbound posts (tabs: List, Calendar) and Contacts among the daily
- * screens, then Outbound settings (tabs: Accounts, Other walls, Settings) after Log settings. Each screen is a React app
- * (built in build/admin/<screen>.js from src/admin/<screen>/) drawn into a root element and talking to the plugin's
- * REST routes. Network admins get a Network Admin screen only when the plugin is active for the whole network.
+ * screens, then Outbound settings (tabs: Accounts, Other timelines, Settings) after Log settings. Each screen is a
+ * React app (built in build/admin/<screen>.js from src/admin/<screen>/) drawn into a root element and talking to the
+ * plugin's REST routes. Network admins get a Network Admin screen only when the plugin is active for the whole network.
  *
  * @package Flaghoist\Outbound
  */
@@ -34,7 +34,7 @@ final class Admin {
 	/** Contacts. */
 	public const PAGE_CONTACTS = 'flaghoist-outbound-contacts';
 
-	/** Outbound settings (tabs: Accounts, Other walls, Settings). */
+	/** Outbound settings (tabs: Accounts, Other timelines, Settings). */
 	public const PAGE_SETTINGS = 'flaghoist-outbound-settings';
 
 	/** Screen key => its page and tab ('' for a page without tabs). */

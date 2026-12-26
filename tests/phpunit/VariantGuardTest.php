@@ -1,9 +1,9 @@
 <?php
 /**
- * A variant not sent yet needs both the wall's right and Outbound's capability: an Editor (who may edit every wall
- * entry) cannot read, change, publish or delete it without Outbound's capability, through WordPress's rights, core's
- * REST routes or the list screen; someone given Outbound's capability whose role may not edit that entry cannot
- * either; with both it works; a sent variant is a wall entry like any other; the queue, which runs without a user,
+ * A variant not sent yet needs both the timeline's right and Outbound's capability: an Editor (who may edit every
+ * timeline entry) cannot read, change, publish or delete it without Outbound's capability, through WordPress's rights,
+ * core's REST routes or the list screen; someone given Outbound's capability whose role may not edit that entry cannot
+ * either; with both it works; a sent variant is a timeline entry like any other; the queue, which runs without a user,
  * still sends.
  *
  * @package Flaghoist\Outbound
@@ -50,7 +50,7 @@ class VariantGuardTest extends Sending_TestCase {
 	}
 
 	/**
-	 * A request to core's route of the wall's post type.
+	 * A request to core's route of the timeline's post type.
 	 *
 	 * @param string               $method Method.
 	 * @param string               $path   Path after the collection ('' for the collection).

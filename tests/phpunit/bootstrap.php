@@ -38,7 +38,7 @@ if ( '' !== $flaghoist_outbound_polyfills ) {
 
 require_once $flaghoist_outbound_tests_dir . '/includes/functions.php';
 
-// Flaghoist Log first (this plugin sends onto its wall): the sibling clone locally, FLAGHOIST_LOG_DIR in CI.
+// Flaghoist Log first (this plugin sends onto its timeline): the sibling clone locally, FLAGHOIST_LOG_DIR in CI.
 $flaghoist_outbound_log_dir = getenv( 'FLAGHOIST_LOG_DIR' ) ? getenv( 'FLAGHOIST_LOG_DIR' ) : dirname( __DIR__, 3 ) . '/flaghoist-log';
 
 tests_add_filter(

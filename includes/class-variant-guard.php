@@ -1,9 +1,9 @@
 <?php
 /**
- * Who may touch a variant before it is sent. A variant is an entry of Flaghoist Log's wall, and the wall's entries
- * follow the rules of posts: an Editor may read, change, publish and delete them. A variant not sent yet is also
- * Outbound's (its text is what will go out on an account), so until it is sent it needs both: the wall's own right on
- * that entry, as for any post, and Outbound's capability (Access). Neither is enough alone: an Editor without
+ * Who may touch a variant before it is sent. A variant is an entry of Flaghoist Log's timeline, and the timeline's
+ * entries follow the rules of posts: an Editor may read, change, publish and delete them. A variant not sent yet is
+ * also Outbound's (its text is what will go out on an account), so until it is sent it needs both: the timeline's own
+ * right on that entry, as for any post, and Outbound's capability (Access). Neither is enough alone: an Editor without
  * Outbound's capability is refused, and so is someone given Outbound's capability (through its filter) whose role may
  * not edit that entry. An administrator has both. This holds wherever WordPress asks (the block editor, Quick Edit,
  * the bulk actions, core's REST routes) and in Outbound's own routes, which ask WordPress for the right on each
@@ -11,14 +11,14 @@
  *
  * Two rules WordPress has for its own posts are kept for variants, whose statuses it does not know. Past `draft`
  * (scheduled, being sent, stopped for review, failed, ready to post by hand) someone with the right to publish sent
- * the variant on its way: changing or deleting it then takes that right too (the wall's `publish_posts`), as for a
+ * the variant on its way: changing or deleting it then takes that right too (the timeline's `publish_posts`), as for a
  * scheduled post of WordPress, so a Contributor writes drafts and cannot rewrite one that was approved. And sending
  * takes the right to edit that variant besides the right to publish (WordPress's `publish_post` never looks at whose
  * post it is): an Author sends their own only.
  *
  * Lists leave an unsent variant out for everyone without
- * Outbound's capability, and so do the list screen's counts. Once sent (published, or kept private) it is a wall entry
- * like any other and Log's rules alone apply again, also when it is later put in the trash, restored (WordPress
+ * Outbound's capability, and so do the list screen's counts. Once sent (published, or kept private) it is a timeline
+ * entry like any other and Log's rules alone apply again, also when it is later put in the trash, restored (WordPress
  * restores as a draft) or switched back to draft: the time it was sent stays on it (Variants::is_sent()).
  *
  * Known limit. The title of a variant in `draft` (the first words of its text) can
@@ -49,7 +49,7 @@ final class Variant_Guard {
 	/** The rights on one post that an unsent variant gives only with Outbound's capability too. */
 	private const RIGHTS = array( 'read_post', 'edit_post', 'delete_post', 'publish_post' );
 
-	/** Statuses of a sent variant: a wall entry like any other. */
+	/** Statuses of a sent variant: a timeline entry like any other. */
 	private const SENT = array( 'publish', 'private' );
 
 	/** Statuses past `draft`: someone with the right to publish sent the variant on its way (Scheduler). */
@@ -97,8 +97,8 @@ final class Variant_Guard {
 
 	/**
 	 * `map_meta_cap`: reading, editing, deleting or publishing an unsent variant needs Outbound's capability on top of
-	 * what the wall asks for that entry (the rights on its fields follow, WordPress derives them from `edit_post`).
-	 * Editing or deleting one that is past `draft` needs the wall's `publish_posts` too.
+	 * what the timeline asks for that entry (the rights on its fields follow, WordPress derives them from `edit_post`).
+	 * Editing or deleting one that is past `draft` needs the timeline's `publish_posts` too.
 	 *
 	 * @param mixed $caps    Capabilities required so far.
 	 * @param mixed $cap     The right asked for.
@@ -128,9 +128,9 @@ final class Variant_Guard {
 	/**
 	 * Whether the current user has one of WordPress's rights on a variant, for Outbound's own routes (which have
 	 * checked Access already): `read`, `edit`, `delete` or `publish`. On an unsent variant map_meta_cap() above makes
-	 * it both the wall's right and Outbound's capability; on a sent one it is the wall's right. `publish` also takes
-	 * the right to edit that variant: WordPress's `publish_post` is the right to publish posts in general, whoever
-	 * wrote this one.
+	 * it both the timeline's right and Outbound's capability; on a sent one it is the timeline's right. `publish` also
+	 * takes the right to edit that variant: WordPress's `publish_post` is the right to publish posts in general,
+	 * whoever wrote this one.
 	 *
 	 * @param string $right `read`, `edit`, `delete` or `publish`.
 	 * @param int    $id    Variant id.
@@ -141,7 +141,8 @@ final class Variant_Guard {
 	}
 
 	/**
-	 * Whether the current user may add entries to the wall, as a new variant is one (the post type's `create_posts`).
+	 * Whether the current user may add entries to the timeline, as a new variant is one (the post type's
+	 * `create_posts`).
 	 *
 	 * @return bool
 	 */
@@ -151,9 +152,9 @@ final class Variant_Guard {
 	}
 
 	/**
-	 * `posts_where`: a signed-in person who may not use Outbound gets no unsent variant in any list (the wall's list
-	 * screen, core's REST collection, a search). Visitors never get them (the statuses are not public), and Outbound's
-	 * own lists are for people who may use it.
+	 * `posts_where`: a signed-in person who may not use Outbound gets no unsent variant in any list (the timeline's
+	 * list screen, core's REST collection, a search). Visitors never get them (the statuses are not public), and
+	 * Outbound's own lists are for people who may use it.
 	 *
 	 * @param mixed $where WHERE clause.
 	 * @param mixed $query Query.
@@ -185,7 +186,7 @@ final class Variant_Guard {
 			return $counts;
 		}
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- core's tables; the condition is prepared in unsent_sql(); only on the wall's list screen, for people who may not use Outbound.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- core's tables; the condition is prepared in unsent_sql(); only on the timeline's list screen, for people who may not use Outbound.
 		$rows = $wpdb->get_results( "SELECT post_status, COUNT(*) AS hidden FROM {$wpdb->posts} WHERE " . self::unsent_sql() . ' GROUP BY post_status' );
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 			$status = (string) $row->post_status;
@@ -206,7 +207,7 @@ final class Variant_Guard {
 	}
 
 	/**
-	 * The SQL condition matching covers(): a wall entry with a broadcast that was not sent (no time it went out; in
+	 * The SQL condition matching covers(): a timeline entry with a broadcast that was not sent (no time it went out; in
 	 * the trash: not published before it went there).
 	 *
 	 * @return string

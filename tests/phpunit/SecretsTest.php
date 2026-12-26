@@ -31,7 +31,7 @@ class SecretsTest extends Outbound_TestCase {
 	}
 
 	/**
-	 * A wall, with the password or without.
+	 * A timeline, with the password or without.
 	 *
 	 * @param string $password Password ('' for none).
 	 * @return int Wall id.

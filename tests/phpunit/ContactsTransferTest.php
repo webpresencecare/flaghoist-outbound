@@ -56,8 +56,8 @@ class ContactsTransferTest extends Outbound_TestCase {
 	public function test_records_hold_names_handles_by_network_key_and_the_text_mark(): void {
 		$fedi = $this->network();
 		$bsky = $this->bluesky();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ), array( $bsky, 'jane.bsky.social' ) ), array( 'Janie', 'J. Doe' ) );
-		Contacts::add_handle( $id, $fedi, 'other@example.social', 'https://example.social/users/other' );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ), array( $bsky, 'jane.example' ) ), array( 'Janie', 'J. Doe' ) );
+		Contacts::add_handle( $id, $fedi, 'other@social.example', 'https://social.example/users/other' );
 		update_post_meta( $id, Contacts::META_FROM_TEXT, '2026-11-12 10:00:00' );
 
 		$record = $this->exported( $id );
@@ -69,18 +69,18 @@ class ContactsTransferTest extends Outbound_TestCase {
 			array(
 				array(
 					'network'     => 'bluesky',
-					'handle'      => 'jane.bsky.social',
+					'handle'      => 'jane.example',
 					'profile_url' => '',
 				),
 				array(
 					'network'     => 'fedi',
-					'handle'      => 'jane@example.social',
+					'handle'      => 'jane@social.example',
 					'profile_url' => '',
 				),
 				array(
 					'network'     => 'fedi',
-					'handle'      => 'other@example.social',
-					'profile_url' => 'https://example.social/users/other',
+					'handle'      => 'other@social.example',
+					'profile_url' => 'https://social.example/users/other',
 				),
 			),
 			$record['handles']
@@ -108,12 +108,12 @@ class ContactsTransferTest extends Outbound_TestCase {
 				'handles'         => array(
 					array(
 						'network'     => 'fedi',
-						'handle'      => '-dash@example.social',
+						'handle'      => '-dash@social.example',
 						'profile_url' => '',
 					),
 					array(
 						'network'     => 'fedi',
-						'handle'      => 'second@example.social',
+						'handle'      => 'second@social.example',
 						'profile_url' => '',
 					),
 				),
@@ -134,8 +134,8 @@ class ContactsTransferTest extends Outbound_TestCase {
 		$this->assertCount( 4, $lines );
 		$this->assertSame( 'contact,name,alternative_names,network,handle,profile_url', $lines[0] );
 		$rows = array_map( static fn( string $line ): array => str_getcsv( $line, ',', '"', '' ), $lines );
-		$this->assertSame( array( '7', '\'=HYPERLINK("https://evil.example")', '\'+1 Fan, @home', 'fedi', '\'-dash@example.social', '' ), $rows[1] );
-		$this->assertSame( 'second@example.social', $rows[2][4] );
+		$this->assertSame( array( '7', '\'=HYPERLINK("https://evil.example")', '\'+1 Fan, @home', 'fedi', '\'-dash@social.example', '' ), $rows[1] );
+		$this->assertSame( 'second@social.example', $rows[2][4] );
 		$this->assertSame( array( '8', 'No Handle', '', '', '', '' ), $rows[3] );
 	}
 
@@ -151,24 +151,24 @@ class ContactsTransferTest extends Outbound_TestCase {
 
 	public function test_a_csv_file_is_read_back_with_either_separator(): void {
 		$csv     = "\xEF\xBB\xBFcontact;name;alternative_names;network;handle;profile_url\n"
-			. "1;Jane Doe;Janie, J. Doe;fedi;jane@example.social;\n"
-			. "1;Jane Doe;;bluesky;jane.bsky.social;\n"
+			. "1;Jane Doe;Janie, J. Doe;fedi;jane@social.example;\n"
+			. "1;Jane Doe;;bluesky;jane.example;\n"
 			. "\n"
-			. "2;'=Odd Name;;fedi;'-odd@example.social;https://example.social/@odd\n";
+			. "2;'=Odd Name;;fedi;'-odd@social.example;https://social.example/@odd\n";
 		$records = Contacts_Transfer::parse( $csv );
 
 		$this->assertIsArray( $records );
 		$this->assertCount( 2, $records );
 		$this->assertSame( 'Jane Doe', $records[0]['name'] );
 		$this->assertSame( array( 'Janie', 'J. Doe' ), $records[0]['aliases'] );
-		$this->assertSame( array( 'jane@example.social', 'jane.bsky.social' ), array_column( $records[0]['handles'], 'handle' ) );
+		$this->assertSame( array( 'jane@social.example', 'jane.example' ), array_column( $records[0]['handles'], 'handle' ) );
 		$this->assertSame( '=Odd Name', $records[1]['name'] );
-		$this->assertSame( '-odd@example.social', $records[1]['handles'][0]['handle'] );
-		$this->assertSame( 'https://example.social/@odd', $records[1]['handles'][0]['profile_url'] );
+		$this->assertSame( '-odd@social.example', $records[1]['handles'][0]['handle'] );
+		$this->assertSame( 'https://social.example/@odd', $records[1]['handles'][0]['profile_url'] );
 	}
 
 	public function test_csv_rows_without_a_contact_column_group_by_name(): void {
-		$records = Contacts_Transfer::parse( "Name,Network,Handle\nJane Doe,fedi,jane@example.social\njane doe,bluesky,jane.bsky.social\nJohn Roe,fedi,john@example.social\n" );
+		$records = Contacts_Transfer::parse( "Name,Network,Handle\nJane Doe,fedi,jane@social.example\njane doe,bluesky,jane.example\nJohn Roe,fedi,john@social.example\n" );
 		$this->assertIsArray( $records );
 		$this->assertSame( array( 'Jane Doe', 'John Roe' ), array_column( $records, 'name' ) );
 		$this->assertCount( 2, $records[0]['handles'] );
@@ -202,7 +202,7 @@ class ContactsTransferTest extends Outbound_TestCase {
 							'handles' => array(
 								array(
 									'network' => 'fedi',
-									'handle'  => 'jane@example.social',
+									'handle'  => 'jane@social.example',
 								),
 								'not a handle',
 							),
@@ -228,8 +228,8 @@ class ContactsTransferTest extends Outbound_TestCase {
 	public function test_import_completes_a_contact_found_by_handle_on_the_same_network(): void {
 		$fedi = $this->network();
 		$bsky = $this->bluesky();
-		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ), array( 'Janie' ) );
-		$file = array( $this->record( 'Jane D.', array( array( 'fedi', 'JANE@example.social' ), array( 'bluesky', 'jane.bsky.social' ) ), array( 'janie', 'J. D.' ) ) );
+		$id   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ), array( 'Janie' ) );
+		$file = array( $this->record( 'Jane D.', array( array( 'fedi', 'JANE@social.example' ), array( 'bluesky', 'jane.example' ) ), array( 'janie', 'J. D.' ) ) );
 
 		$check = Contacts_Transfer::import( $file, true );
 		$this->assertSame( 1, $check['updated'] );
@@ -245,7 +245,7 @@ class ContactsTransferTest extends Outbound_TestCase {
 		$this->assertSame( $check, $done, 'The check says what the import does.' );
 		$this->assertSame( 'Jane Doe', Contacts::name( $id ), 'Nothing is renamed.' );
 		$this->assertSame( array( 'Janie', 'Jane D.', 'J. D.' ), Contacts::aliases( $id ) );
-		$this->assertSame( $id, Contacts::find_by_handle( $bsky, 'jane.bsky.social' ) );
+		$this->assertSame( $id, Contacts::find_by_handle( $bsky, 'jane.example' ) );
 
 		$again = Contacts_Transfer::import( $file, false );
 		$this->assertSame( 1, $again['unchanged'] );
@@ -261,23 +261,23 @@ class ContactsTransferTest extends Outbound_TestCase {
 			array(
 				$this->record( 'jose perez', array(), array( 'Pepe' ) ),
 				$this->record( 'Twin Name' ),
-				$this->record( 'jose perez', array( array( 'fedi', 'jose@example.social' ) ) ),
+				$this->record( 'jose perez', array( array( 'fedi', 'jose@social.example' ) ) ),
 			),
 			false
 		);
 		$this->assertSame( 1, $report['updated'], 'Accents, case and spaces ignored.' );
 		$this->assertSame( 2, $report['created'], 'Two people with that name; a record with handles never matches by name.' );
 		$this->assertSame( array( 'Pepe' ), Contacts::aliases( $single ), 'The name it already has is not added again.' );
-		$this->assertNotSame( $single, Contacts::find_by_handle( $fedi, 'jose@example.social' ) );
+		$this->assertNotSame( $single, Contacts::find_by_handle( $fedi, 'jose@social.example' ) );
 	}
 
 	public function test_import_leaves_handles_held_by_another_contact_and_skips_unknown_networks(): void {
 		$fedi   = $this->network();
-		$jane   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ) );
-		$john   = $this->contact( 'John Roe', array( array( $fedi, 'john@example.social' ) ) );
+		$jane   = $this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ) );
+		$john   = $this->contact( 'John Roe', array( array( $fedi, 'john@social.example' ) ) );
 		$report = Contacts_Transfer::import(
 			array(
-				$this->record( 'Jane Doe', array( array( 'fedi', 'jane@example.social' ), array( 'fedi', 'john@example.social' ), array( 'nowhere', 'jane' ), array( 'nowhere', 'jane2' ), array( '', 'x' ) ) ),
+				$this->record( 'Jane Doe', array( array( 'fedi', 'jane@social.example' ), array( 'fedi', 'john@social.example' ), array( 'nowhere', 'jane' ), array( 'nowhere', 'jane2' ), array( '', 'x' ) ) ),
 				$this->record( '', array() ),
 				$this->record( '', array( array( 'fedi', str_repeat( 'x', 256 ) ) ) ),
 			),
@@ -293,21 +293,21 @@ class ContactsTransferTest extends Outbound_TestCase {
 		);
 		$this->assertSame( 2, $report['invalid'], 'No name and no (usable) handle.' );
 		$this->assertSame( 1, $report['invalid_handles'] );
-		$this->assertSame( $john, Contacts::find_by_handle( $fedi, 'john@example.social' ), 'Left with its contact.' );
+		$this->assertSame( $john, Contacts::find_by_handle( $fedi, 'john@social.example' ), 'Left with its contact.' );
 		$this->assertCount( 1, Contacts::handles( $jane ) );
 	}
 
 	public function test_import_counts_only_the_handles_it_saved(): void {
 		$fedi   = $this->network();
-		$record = $this->record( 'Long Profile', array( array( 'fedi', 'long@example.social' ), array( 'fedi', 'short@example.social' ) ) );
+		$record = $this->record( 'Long Profile', array( array( 'fedi', 'long@social.example' ), array( 'fedi', 'short@social.example' ) ) );
 
-		$record['handles'][0]['profile_url'] = 'https://example.social/' . str_repeat( 'a', 2100 );
+		$record['handles'][0]['profile_url'] = 'https://social.example/' . str_repeat( 'a', 2100 );
 
 		$report = Contacts_Transfer::import( array( $record ), false );
 		$this->assertSame( 1, $report['invalid_handles'], 'Longer than the column: refused, never reported as added.' );
 		$this->assertSame( 1, $report['handles'] );
-		$this->assertSame( array( 'short@example.social' ), array_column( Contacts::handles( (int) $report['created_ids'][0] ), 'handle' ) );
-		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'long@example.social' ) );
+		$this->assertSame( array( 'short@social.example' ), array_column( Contacts::handles( (int) $report['created_ids'][0] ), 'handle' ) );
+		$this->assertSame( 0, Contacts::find_by_handle( $fedi, 'long@social.example' ) );
 	}
 
 	public function test_a_name_with_signs_comes_back_as_it_was(): void {
@@ -322,9 +322,9 @@ class ContactsTransferTest extends Outbound_TestCase {
 	public function test_records_of_one_file_find_each_other_in_a_check_too(): void {
 		$fedi = $this->network();
 		$file = array(
-			$this->record( 'Qwx New Person', array( array( 'fedi', 'new@example.social' ) ) ),
-			$this->record( 'Qwx N. Person', array( array( 'fedi', 'new@example.social' ), array( 'fedi', 'new2@example.social' ) ) ),
-			$this->record( '', array( array( 'fedi', 'nameless@example.social' ) ) ),
+			$this->record( 'Qwx New Person', array( array( 'fedi', 'new@social.example' ) ) ),
+			$this->record( 'Qwx N. Person', array( array( 'fedi', 'new@social.example' ), array( 'fedi', 'new2@social.example' ) ) ),
+			$this->record( '', array( array( 'fedi', 'nameless@social.example' ) ) ),
 		);
 
 		$check = Contacts_Transfer::import( $file, true );
@@ -335,15 +335,15 @@ class ContactsTransferTest extends Outbound_TestCase {
 		$this->assertCount( 2, $done['created_ids'] );
 		unset( $check['created_ids'], $done['created_ids'] );
 		$this->assertSame( $check, $done );
-		$person = Contacts::find_by_handle( $fedi, 'new2@example.social' );
+		$person = Contacts::find_by_handle( $fedi, 'new2@social.example' );
 		$this->assertSame( 'Qwx New Person', Contacts::name( $person ) );
 		$this->assertSame( array( 'Qwx N. Person' ), Contacts::aliases( $person ) );
-		$this->assertSame( 'nameless@example.social', Contacts::name( Contacts::find_by_handle( $fedi, 'nameless@example.social' ) ), 'No name: the handle.' );
+		$this->assertSame( 'nameless@social.example', Contacts::name( Contacts::find_by_handle( $fedi, 'nameless@social.example' ) ), 'No name: the handle.' );
 	}
 
 	public function test_an_export_imported_again_changes_nothing_and_keeps_the_text_mark(): void {
 		$fedi = $this->network();
-		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@example.social' ) ), array( 'Janie' ) );
+		$this->contact( 'Jane Doe', array( array( $fedi, 'jane@social.example' ) ), array( 'Janie' ) );
 		$this->contact( 'No Handle' );
 		$records = Contacts_Transfer::parse( Contacts_Transfer::to_json( Contacts_Transfer::records() ) );
 		$this->assertIsArray( $records );
@@ -356,11 +356,11 @@ class ContactsTransferTest extends Outbound_TestCase {
 		$this->assertIsArray( $csv );
 		$this->assertSame( count( $records ), Contacts_Transfer::import( $csv, true )['unchanged'] );
 
-		$typed = $this->record( 'Typed Person', array( array( 'fedi', 'typed@example.social' ) ) );
+		$typed = $this->record( 'Typed Person', array( array( 'fedi', 'typed@social.example' ) ) );
 
 		$typed['added_from_text'] = '2026-11-12T10:00:00+00:00';
 		Contacts_Transfer::import( array( $typed ), false );
-		$this->assertSame( '2026-11-12 10:00:00', get_post_meta( Contacts::find_by_handle( $fedi, 'typed@example.social' ), Contacts::META_FROM_TEXT, true ) );
+		$this->assertSame( '2026-11-12 10:00:00', get_post_meta( Contacts::find_by_handle( $fedi, 'typed@social.example' ), Contacts::META_FROM_TEXT, true ) );
 	}
 
 	public function test_the_file_name_names_the_site_and_the_day(): void {

@@ -24,8 +24,8 @@ const JANE = `E2E Jane ${ STAMP }`;
 const JANE_EDITED = `E2E Jane Q ${ STAMP }`;
 const OTHER = `E2E Other ${ STAMP }`;
 const IMPORTED = `E2E Imported ${ STAMP }`;
-const JANE_HANDLE = `jane${ STAMP }@example.social`;
-const OTHER_HANDLE = `other${ STAMP }@example.social`;
+const JANE_HANDLE = `jane${ STAMP }@social.example`;
+const OTHER_HANDLE = `other${ STAMP }@social.example`;
 const WP_PATH = process.env.E2E_WP_PATH
 	? [ `--path=${ process.env.E2E_WP_PATH }` ]
 	: [];
@@ -204,7 +204,7 @@ test( 'add a contact with two handles, linked to their profiles', async ( {
 	await expect( row.getByText( `Janie ${ STAMP }` ) ).toBeVisible();
 	await expect(
 		row.getByRole( 'link', { name: new RegExp( JANE_HANDLE ) } )
-	).toHaveAttribute( 'href', `https://example.social/@jane${ STAMP }` );
+	).toHaveAttribute( 'href', `https://social.example/@jane${ STAMP }` );
 	await expectAccessible( page );
 } );
 
@@ -304,7 +304,7 @@ test( 'import a CSV file: checked first, written after confirming', async ( {
 	await page.goto( SCREEN );
 	const file = [
 		'contact,name,alternative_names,network,handle,profile_url',
-		`1,${ IMPORTED },,${ NETWORK_KEY },imported${ STAMP }@example.social,`,
+		`1,${ IMPORTED },,${ NETWORK_KEY },imported${ STAMP }@social.example,`,
 		`2,Someone,,${ NETWORK_KEY },${ JANE_HANDLE },`,
 		`3,Nobody ${ STAMP },,no-such-network-${ STAMP },nobody,`,
 	].join( '\n' );
