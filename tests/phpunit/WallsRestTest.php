@@ -66,7 +66,7 @@ class WallsRestTest extends Outbound_TestCase {
 	 * @return WP_REST_Response
 	 */
 	private function call( string $method, string $route, array $body = array() ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/' . Rest::NAMESPACE . '/' . ltrim( $route, '/' ) );
+		$request = new WP_REST_Request( $method, '/' . Rest::REST_NAMESPACE . '/' . ltrim( $route, '/' ) );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( (string) wp_json_encode( $body ) );

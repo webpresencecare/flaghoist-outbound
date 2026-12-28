@@ -48,7 +48,7 @@ final class Rest_Contacts {
 		);
 		$fields = self::contact_args();
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts',
 			array(
 				array(
@@ -119,7 +119,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/(?P<id>\d+)',
 			array(
 				array(
@@ -143,7 +143,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/merge',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -165,7 +165,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/(?P<id>\d+)/split',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -188,7 +188,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/networks',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -197,7 +197,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/export',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -213,7 +213,7 @@ final class Rest_Contacts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/contacts/import',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,

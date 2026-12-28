@@ -355,7 +355,7 @@ final class Admin {
 		}
 		return array(
 			'screen'       => $screen,
-			'rest'         => Rest::NAMESPACE,
+			'rest'         => Rest::REST_NAMESPACE,
 			'urls'         => $urls,
 			'wallAccounts' => Log::accounts_screen_url(),
 			'scope'        => is_network_admin() ? 'network' : 'site',

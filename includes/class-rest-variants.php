@@ -78,7 +78,7 @@ final class Rest_Variants {
 			),
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/variants',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -120,7 +120,7 @@ final class Rest_Variants {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/variants/filters',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -136,7 +136,7 @@ final class Rest_Variants {
 			),
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/variants/(?P<id>\d+)',
 			array(
 				array(
@@ -154,7 +154,7 @@ final class Rest_Variants {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/variants/(?P<id>\d+)/(?P<action>send-now|to-draft|retry|posted)',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -178,7 +178,7 @@ final class Rest_Variants {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/calendar',
 			array(
 				'methods'             => WP_REST_Server::READABLE,

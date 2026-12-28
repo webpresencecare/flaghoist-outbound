@@ -90,7 +90,7 @@ PHPUnit runs on its own test database, never on a site's data.
 wp i18n make-pot . languages/flaghoist-outbound.pot --exclude=node_modules,vendor,tests,src,bin,stubs,dist --headers='{"Report-Msgid-Bugs-To":"https://github.com/webpresencecare/flaghoist-outbound/issues"}'
 ```
 
-**On GitHub** (`.github/workflows/ci.yml`): php -l on PHP 8.4 and 8.5, PHPCS, PHPStan, lint and a fresh build equal to the committed `build/`, PHPUnit on PHP 8.4 and 8.5 against the newest WordPress release and the nightly, with Flaghoist Log checked out next to this plugin. Playwright stays local (it needs a running WordPress site). Wait for the green tick before tagging: a tag `vX.Y.Z` builds `flaghoist-outbound.zip` and publishes the release.
+**On GitHub** (`.github/workflows/ci.yml`): php -l on PHP 8.4, 8.5 and 8.6, PHPCS, PHPStan, lint and a fresh build equal to the committed `build/`, PHPUnit on PHP 8.4, 8.5 and 8.6 against the newest WordPress release and the nightly, with Flaghoist Log checked out next to this plugin. Playwright stays local (it needs a running WordPress site). Wait for the green tick before tagging: a tag `vX.Y.Z` builds `flaghoist-outbound.zip` and publishes the release.
 
 ## Security
 

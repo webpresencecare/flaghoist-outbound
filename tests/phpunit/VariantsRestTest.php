@@ -33,7 +33,7 @@ class VariantsRestTest extends Outbound_TestCase {
 	 * @return WP_REST_Response
 	 */
 	private function call( string $method, string $route, array $params = array() ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/' . Rest::NAMESPACE . '/' . ltrim( $route, '/' ) );
+		$request = new WP_REST_Request( $method, '/' . Rest::REST_NAMESPACE . '/' . ltrim( $route, '/' ) );
 		if ( 'GET' === $method ) {
 			$request->set_query_params( $params );
 		} elseif ( $params ) {
@@ -94,7 +94,7 @@ class VariantsRestTest extends Outbound_TestCase {
 	 */
 	private function request( string $method, string $route ): WP_REST_Request {
 		$parts   = explode( '?', $route, 2 );
-		$request = new WP_REST_Request( $method, '/' . Rest::NAMESPACE . '/' . $parts[0] );
+		$request = new WP_REST_Request( $method, '/' . Rest::REST_NAMESPACE . '/' . $parts[0] );
 		if ( isset( $parts[1] ) ) {
 			parse_str( $parts[1], $query );
 			$request->set_query_params( $query );

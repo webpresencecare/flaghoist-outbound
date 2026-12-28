@@ -104,9 +104,9 @@ class PluginTest extends Outbound_TestCase {
 
 	public function test_routes_are_registered(): void {
 		$GLOBALS['wp_rest_server'] = null;
-		$routes                    = rest_get_server()->get_routes( Rest::NAMESPACE );
+		$routes                    = rest_get_server()->get_routes( Rest::REST_NAMESPACE );
 		foreach ( array( '/settings', '/variants', '/variants/filters', '/variants/(?P<id>\d+)', '/calendar', '/accounts', '/accounts/(?P<id>\d+)', '/accounts/(?P<id>\d+)/test', '/networks/(?P<id>\d+)' ) as $route ) {
-			$this->assertArrayHasKey( '/' . Rest::NAMESPACE . $route, $routes, $route );
+			$this->assertArrayHasKey( '/' . Rest::REST_NAMESPACE . $route, $routes, $route );
 		}
 		foreach ( $routes as $route => $handlers ) {
 			foreach ( $handlers as $handler ) {

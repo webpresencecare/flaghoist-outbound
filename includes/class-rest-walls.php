@@ -46,7 +46,7 @@ final class Rest_Walls {
 		);
 
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls',
 			array(
 				array(
@@ -63,7 +63,7 @@ final class Rest_Walls {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls/(?P<id>\d+)',
 			array(
 				array(
@@ -81,7 +81,7 @@ final class Rest_Walls {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls/(?P<id>\d+)/test',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -91,7 +91,7 @@ final class Rest_Walls {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls/(?P<id>\d+)/retry',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -110,7 +110,7 @@ final class Rest_Walls {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls/setup',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -119,7 +119,7 @@ final class Rest_Walls {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/walls/failures',
 			array(
 				'methods'             => WP_REST_Server::READABLE,

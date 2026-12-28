@@ -61,7 +61,7 @@ final class Rest_Composer {
 	 * @return void
 	 */
 	public static function routes(): void {
-		$ns         = Rest::NAMESPACE;
+		$ns         = Rest::REST_NAMESPACE;
 		$permission = array( Rest::class, 'can_use' );
 		$adding     = array( Rest::class, 'can_add_variants' );
 		$text       = array(

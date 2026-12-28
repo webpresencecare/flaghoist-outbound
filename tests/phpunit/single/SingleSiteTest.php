@@ -61,9 +61,9 @@ class SingleSiteTest extends Outbound_TestCase {
 	public function test_no_network_settings_route_on_a_single_site(): void {
 		$GLOBALS['wp_rest_server'] = null;
 		$this->user();
-		$request = new WP_REST_Request( 'GET', '/' . Rest::NAMESPACE . '/settings' );
+		$request = new WP_REST_Request( 'GET', '/' . Rest::REST_NAMESPACE . '/settings' );
 		$this->assertSame( 200, rest_do_request( $request )->get_status() );
-		$request = new WP_REST_Request( 'GET', '/' . Rest::NAMESPACE . '/network-settings' );
+		$request = new WP_REST_Request( 'GET', '/' . Rest::REST_NAMESPACE . '/network-settings' );
 		$this->assertNotSame( 200, rest_do_request( $request )->get_status() );
 	}
 

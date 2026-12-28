@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Rest {
 
 	/** Namespace. */
-	public const NAMESPACE = 'flaghoist-outbound/v1';
+	public const REST_NAMESPACE = 'flaghoist-outbound/v1';
 
 	/** Classes with a static routes() method, registered in this order. */
 	public const ROUTE_CLASSES = array(
@@ -54,7 +54,7 @@ final class Rest {
 	public static function routes(): void {
 		$flag = array( 'type' => 'boolean' );
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/settings',
 			array(
 				array(
@@ -77,7 +77,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/network-settings',
 			array(
 				array(

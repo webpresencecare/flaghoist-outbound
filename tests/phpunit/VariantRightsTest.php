@@ -34,7 +34,7 @@ class VariantRightsTest extends Outbound_TestCase {
 	 * @return WP_REST_Response
 	 */
 	private function call( string $method, string $route, array $params = array() ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/' . Rest::NAMESPACE . '/' . ltrim( $route, '/' ) );
+		$request = new WP_REST_Request( $method, '/' . Rest::REST_NAMESPACE . '/' . ltrim( $route, '/' ) );
 		if ( 'GET' === $method ) {
 			$request->set_query_params( $params );
 		} elseif ( $params ) {

@@ -55,7 +55,7 @@ final class Rest_Accounts {
 			'maxLength' => 4000,
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/accounts',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -64,7 +64,7 @@ final class Rest_Accounts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/networks/(?P<id>\d+)',
 			array(
 				'methods'             => WP_REST_Server::EDITABLE,
@@ -88,7 +88,7 @@ final class Rest_Accounts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/accounts/(?P<id>\d+)',
 			array(
 				'methods'             => WP_REST_Server::EDITABLE,
@@ -128,7 +128,7 @@ final class Rest_Accounts {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/accounts/(?P<id>\d+)/test',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
